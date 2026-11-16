@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "418";
+	app.meta.h["build"] = "419";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "26.14.8";
+	app.meta.h["version"] = "26.14.9";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -19186,6 +19186,11 @@ var GameplayChangersSubstate = function() {
 	}
 	this.changeSelection();
 	this.reloadCheckboxes();
+	this.overlayCamera = new flixel_FlxCamera();
+	this.overlayCamera.bgColor &= 16777215;
+	this.overlayCamera.bgColor |= 0;
+	flixel_FlxG.cameras.add(this.overlayCamera,false);
+	this.set_cameras([this.overlayCamera]);
 };
 $hxClasses["GameplayChangersSubstate"] = GameplayChangersSubstate;
 GameplayChangersSubstate.__name__ = "GameplayChangersSubstate";
@@ -19199,6 +19204,7 @@ GameplayChangersSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 	,grpTexts: null
 	,gamemodeMap: null
 	,gamemodeArray: null
+	,overlayCamera: null
 	,getOptions: function() {
 		var goption = new GameplayOption("Scroll Type","scrolltype","string","multiplicative",["multiplicative","constant"]);
 		this.optionsArray.push(goption);
@@ -19288,6 +19294,10 @@ GameplayChangersSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 			this.close();
 			ClientPrefs.saveSettings();
 			flixel_FlxG.sound.play(Paths.sound("cancelMenu"));
+			if(GameplayChangersSubstate.inGame) {
+				PauseSubState.restartSong();
+				GameplayChangersSubstate.inGame = false;
+			}
 		}
 		if(this.nextAccept <= 0) {
 			var usesCheckbox = true;
@@ -19515,6 +19525,11 @@ GameplayChangersSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 			var checkbox1 = checkbox.next();
 			checkbox1.set_daValue(this.optionsArray[checkbox1.ID].getValue() == true);
 		}
+	}
+	,close: function() {
+		MusicBeatSubstate.prototype.close.call(this);
+		flixel_FlxG.cameras.remove(this.overlayCamera,true);
+		this.overlayCamera.destroy();
 	}
 	,__class__: GameplayChangersSubstate
 });
@@ -23758,10 +23773,9 @@ var PauseSubState = function() {
 	this.difficultyChoices = [];
 	this.menuItems = [];
 	MusicBeatSubstate.call(this);
+	this.menuItemsOG = ["Resume","Restart Song","Change Difficulty","Options","Gameplay Changer","Exit to menu"];
 	if(ClientPrefs.dragonW) {
-		this.menuItemsOG = ["Dragonflight","Reignite Melody","Scale Challenge","Return to Lair"];
-	} else {
-		this.menuItemsOG = ["Resume","Restart Song","Change Difficulty","Exit to menu"];
+		this.menuItemsOG = ["Dragonflight","Reignite Melody","Scale Challenge","Options","Gameplay Changer","Return to Lair"];
 	}
 	if(CoolUtil.difficulties.length < 2) {
 		HxOverrides.remove(this.menuItemsOG,ClientPrefs.dragonW ? "Scale Challenge" : "Change Difficulty");
@@ -23924,47 +23938,7 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 		}
 		var daSelected = this.menuItems[this.curSelected];
 		switch(daSelected) {
-		case "Skip Time":
-			var _this = dge_input_Controls.instance;
-			var state = dge_input_InputState.JP;
-			if(dge_input_device_KeyboardControls.checkKey("ui_left",state) || dge_input_device_GamepadControls.checkButton("ui_left",state)) {
-				flixel_FlxG.sound.play(Paths.sound("scrollMenu"),0.4);
-				this.curTime -= 1000;
-				this.holdTime = 0;
-			}
-			var _this = dge_input_Controls.instance;
-			var state = dge_input_InputState.JP;
-			if(dge_input_device_KeyboardControls.checkKey("ui_right",state) || dge_input_device_GamepadControls.checkButton("ui_right",state)) {
-				flixel_FlxG.sound.play(Paths.sound("scrollMenu"),0.4);
-				this.curTime += 1000;
-				this.holdTime = 0;
-			}
-			var tmp;
-			var _this = dge_input_Controls.instance;
-			var state = dge_input_InputState.P;
-			if(!(dge_input_device_KeyboardControls.checkKey("ui_left",state) || dge_input_device_GamepadControls.checkButton("ui_left",state))) {
-				var _this = dge_input_Controls.instance;
-				var state = dge_input_InputState.P;
-				tmp = dge_input_device_KeyboardControls.checkKey("ui_right",state) || dge_input_device_GamepadControls.checkButton("ui_right",state);
-			} else {
-				tmp = true;
-			}
-			if(tmp) {
-				this.holdTime += elapsed;
-				if(this.holdTime > 0.5) {
-					var _this = dge_input_Controls.instance;
-					var state = dge_input_InputState.P;
-					this.curTime += 45000 * elapsed * (dge_input_device_KeyboardControls.checkKey("ui_left",state) || dge_input_device_GamepadControls.checkButton("ui_left",state) ? -1 : 1);
-				}
-				if(this.curTime >= flixel_FlxG.sound.music._length) {
-					this.curTime -= flixel_FlxG.sound.music._length;
-				} else if(this.curTime < 0) {
-					this.curTime += flixel_FlxG.sound.music._length;
-				}
-				this.updateSkipTimeText();
-			}
-			break;
-		case "Time Control":
+		case "Skip Time":case "Time Control":
 			var _this = dge_input_Controls.instance;
 			var state = dge_input_InputState.JP;
 			if(dge_input_device_KeyboardControls.checkKey("ui_left",state) || dge_input_device_GamepadControls.checkButton("ui_left",state)) {
@@ -24024,9 +23998,9 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 							Chance = 50;
 						}
 						if(flixel_FlxG.random.float(0,100) < Chance) {
-							haxe_Log.trace("PAUSE MENU REFUSE CHANGE DIFFICULT BECAUSE YOU DIDT GAVE A JSON FILE",{ fileName : "source/PauseSubState.hx", lineNumber : 271, className : "PauseSubState", methodName : "update"});
+							haxe_Log.trace("PAUSE MENU REFUSE CHANGE DIFFICULT BECAUSE YOU DIDT GAVE A JSON FILE",{ fileName : "source/PauseSubState.hx", lineNumber : 245, className : "PauseSubState", methodName : "update"});
 						} else {
-							haxe_Log.trace("PAUSE MENU HAS BEEN CRASHED BECAUSE OF MISSING SONG DATA",{ fileName : "source/PauseSubState.hx", lineNumber : 273, className : "PauseSubState", methodName : "update"});
+							haxe_Log.trace("PAUSE MENU HAS BEEN CRASHED BECAUSE OF MISSING SONG DATA",{ fileName : "source/PauseSubState.hx", lineNumber : 247, className : "PauseSubState", methodName : "update"});
 						}
 						this.close();
 					}
@@ -24036,26 +24010,29 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 				this.regenMenu();
 			}
 			switch(daSelected) {
-			case "Change Difficulty":
-				this.menuItems = this.difficultyChoices;
-				this.deleteSkipTimeText();
-				this.regenMenu();
-				break;
-			case "Chart Editor":
-				PlayState.instance.openChartEditor();
-				break;
-			case "Dragonflight":
-				this.close();
-				break;
-			case "End Melody":
+			case "End Melody":case "End Song":
 				this.close();
 				PlayState.instance.finishSong(true);
 				break;
-			case "End Song":
-				this.close();
-				PlayState.instance.finishSong(true);
+			case "Gameplay Changer":
+				GameplayChangersSubstate.inGame = true;
+				this.openSubState(new GameplayChangersSubstate());
 				break;
-			case "Exit to menu":
+			case "Leave Charting Mode":case "Left Forge":
+				PauseSubState.restartSong();
+				PlayState.chartingMode = false;
+				break;
+			case "Options":
+				options_MainOptionsState.inGame = true;
+				MusicBeatState.switchState(LoadingState.getNextState(new options_MainOptionsState(),false),false);
+				break;
+			case "Reignite Melody":case "Restart Song":
+				PauseSubState.restartSong();
+				break;
+			case "Dragonflight":case "Resume":
+				this.close();
+				break;
+			case "Exit to menu":case "Return to Lair":
 				PlayState.deathCounter = 0;
 				PlayState.seenCutscene = false;
 				if(PlayState.isStoryMode) {
@@ -24070,44 +24047,12 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 				PlayState.changedDifficulty = false;
 				PlayState.chartingMode = false;
 				break;
-			case "Leave Charting Mode":
-				PauseSubState.restartSong();
-				PlayState.chartingMode = false;
-				break;
-			case "Left Forge":
-				PauseSubState.restartSong();
-				PlayState.chartingMode = false;
-				break;
-			case "Reignite Melody":
-				PauseSubState.restartSong();
-				break;
-			case "Restart Song":
-				PauseSubState.restartSong();
-				break;
-			case "Resume":
-				this.close();
-				break;
-			case "Return to Lair":
-				PlayState.deathCounter = 0;
-				PlayState.seenCutscene = false;
-				if(PlayState.isStoryMode) {
-					MusicBeatState.switchState(new StoryMenuState());
-				} else {
-					MusicBeatState.switchState(new FreeplayState());
-				}
-				PlayState.cancelMusicFadeTween();
-				var tmp = flixel_FlxG.sound;
-				var file = Paths.returnSound("music","freakyMenu",null);
-				tmp.playMusic(file);
-				PlayState.changedDifficulty = false;
-				PlayState.chartingMode = false;
-				break;
-			case "Scale Challenge":
+			case "Change Difficulty":case "Scale Challenge":
 				this.menuItems = this.difficultyChoices;
 				this.deleteSkipTimeText();
 				this.regenMenu();
 				break;
-			case "Skip Time":
+			case "Skip Time":case "Time Control":
 				if(this.curTime < Conductor.songPosition) {
 					PlayState.startOnTime = this.curTime;
 					PauseSubState.restartSong(true);
@@ -24119,38 +24064,14 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 					this.close();
 				}
 				break;
-			case "Time Control":
-				if(this.curTime < Conductor.songPosition) {
-					PlayState.startOnTime = this.curTime;
-					PauseSubState.restartSong(true);
-				} else {
-					if(this.curTime != Conductor.songPosition) {
-						PlayState.instance.clearNotesBefore(this.curTime);
-						PlayState.instance.setSongTime(this.curTime);
-					}
-					this.close();
-				}
-				break;
-			case "Toggle Autoflight":
+			case "Toggle Autoflight":case "Toggle Botplay":
 				PlayState.instance.cpuControlled = !PlayState.instance.cpuControlled;
 				PlayState.changedDifficulty = true;
 				PlayState.instance.botplayTxt.set_visible(PlayState.instance.cpuControlled);
 				PlayState.instance.botplayTxt.set_alpha(1);
 				PlayState.instance.botplaySine = 0;
 				break;
-			case "Toggle Botplay":
-				PlayState.instance.cpuControlled = !PlayState.instance.cpuControlled;
-				PlayState.changedDifficulty = true;
-				PlayState.instance.botplayTxt.set_visible(PlayState.instance.cpuControlled);
-				PlayState.instance.botplayTxt.set_alpha(1);
-				PlayState.instance.botplaySine = 0;
-				break;
-			case "Toggle Practice Mode":
-				PlayState.instance.practiceMode = !PlayState.instance.practiceMode;
-				PlayState.changedDifficulty = true;
-				this.practiceText.set_visible(PlayState.instance.practiceMode);
-				break;
-			case "Toggle Wyrm Training":
+			case "Toggle Practice Mode":case "Toggle Wyrm Training":
 				PlayState.instance.practiceMode = !PlayState.instance.practiceMode;
 				PlayState.changedDifficulty = true;
 				this.practiceText.set_visible(PlayState.instance.practiceMode);
@@ -24170,6 +24091,11 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 	,destroy: function() {
 		this.pauseMusic.destroy();
 		MusicBeatSubstate.prototype.destroy.call(this);
+	}
+	,close: function() {
+		MusicBeatSubstate.prototype.close.call(this);
+		flixel_FlxG.cameras.remove(this.pauseOverlay,true);
+		this.pauseOverlay.destroy();
 	}
 	,changeSelection: function(change) {
 		if(change == null) {
@@ -28544,52 +28470,45 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 								var noteHR = daNote.frameHeight;
 								var diff = (center - noteY) / scaleY;
 								var yPos = daNote.flipY ? noteHR - diff : diff;
-								var hPos = !daNote.flipY ? noteHR - diff : diff;
-								var _this = flixel_math_FlxRect._pool.get();
-								var X = 0;
-								var Y = 0;
-								var Width = 0;
-								var Height = 0;
-								if(Height == null) {
-									Height = 0;
-								}
-								if(Width == null) {
-									Width = 0;
-								}
-								if(Y == null) {
-									Y = 0;
-								}
-								if(X == null) {
-									X = 0;
-								}
-								_this.x = X;
-								_this.y = Y;
-								_this.width = Width;
-								_this.height = Height;
-								var rect = _this;
-								rect._inPool = false;
-								var swagRect = rect;
-								swagRect.x = 0;
-								swagRect.y = yPos;
-								swagRect.width = noteWR;
-								swagRect.height = hPos;
-								if(strumScroll) {
-									var edgeNote = noteY + offsetY * scaleY + noteHR;
-									if(edgeNote >= center) {
-										daNote.set_clipRect(swagRect);
-										needClip = true;
+								var hPos = noteHR - yPos;
+								var edgeNote = noteY + offsetY * scaleY + (strumScroll ? noteHR : 0);
+								var isClipped = strumScroll ? edgeNote >= center : edgeNote <= center;
+								if(isClipped) {
+									var _this = flixel_math_FlxRect._pool.get();
+									var X = 0;
+									var Y = 0;
+									var Width = 0;
+									var Height = 0;
+									if(Height == null) {
+										Height = 0;
 									}
-								} else {
-									var edgeNote = noteY + offsetY * scaleY;
-									if(edgeNote <= center) {
-										daNote.set_clipRect(swagRect);
-										needClip = true;
+									if(Width == null) {
+										Width = 0;
 									}
-								}
-								if(!swagRect._inPool) {
-									swagRect._inPool = true;
-									swagRect._weak = false;
-									flixel_math_FlxRect._pool.putUnsafe(swagRect);
+									if(Y == null) {
+										Y = 0;
+									}
+									if(X == null) {
+										X = 0;
+									}
+									_this.x = X;
+									_this.y = Y;
+									_this.width = Width;
+									_this.height = Height;
+									var rect = _this;
+									rect._inPool = false;
+									var swagRect = rect;
+									swagRect.x = 0;
+									swagRect.y = yPos;
+									swagRect.width = noteWR;
+									swagRect.height = hPos;
+									daNote.set_clipRect(swagRect);
+									needClip = true;
+									if(!swagRect._inPool) {
+										swagRect._inPool = true;
+										swagRect._weak = false;
+										flixel_math_FlxRect._pool.putUnsafe(swagRect);
+									}
 								}
 							}
 						}
@@ -29809,12 +29728,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					PlayState.changedDifficulty = false;
 				} else {
 					var difficulty = CoolUtil.getDifficultyFilePath();
-					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 5095, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 5088, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.storyPlaylist[0];
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
 					var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 5096, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 5089, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.SONG.song;
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
@@ -29850,7 +29769,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						if(Chance == null) {
 							Chance = 50;
 						}
-						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 5129, className : "PlayState", methodName : "endSong"});
+						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 5122, className : "PlayState", methodName : "endSong"});
 						if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 							CustomFadeTransition.nextCamera = null;
 						}
@@ -29861,7 +29780,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 				}
 			} else {
-				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 5140, className : "PlayState", methodName : "endSong"});
+				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 5133, className : "PlayState", methodName : "endSong"});
 				PlayState.cancelMusicFadeTween();
 				if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 					CustomFadeTransition.nextCamera = null;
@@ -29884,7 +29803,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.achievementObj = new AchievementObject(achieve,this.camOther);
 		this.achievementObj.onFinish = $bind(this,this.achievementEnd);
 		this.add(this.achievementObj);
-		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 5164, className : "PlayState", methodName : "startAchievement"});
+		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 5157, className : "PlayState", methodName : "startAchievement"});
 	}
 	,achievementEnd: function() {
 		this.achievementObj = null;
@@ -31938,7 +31857,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.customCameraZoomMap.h[name] = zoom;
 			}
 		} else {
-			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 7302, className : "PlayState", methodName : "addCamera"});
+			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 7295, className : "PlayState", methodName : "addCamera"});
 		}
 	}
 	,remCamera: function(name) {
@@ -31964,7 +31883,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				delete(_this.h[name]);
 			}
 		} else {
-			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 7315, className : "PlayState", methodName : "remCamera"});
+			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 7308, className : "PlayState", methodName : "remCamera"});
 		}
 	}
 	,set_privateData: function(value) {
@@ -130740,7 +130659,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 325295;
+	this.version = 959642;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -180748,7 +180667,12 @@ options_MainOptionsState.prototype = $extend(MusicBeatState.prototype,{
 		var state = dge_input_InputState.JP;
 		if(dge_input_device_KeyboardControls.checkKey("back",state) || dge_input_device_GamepadControls.checkButton("back",state)) {
 			flixel_FlxG.sound.play(Paths.sound("cancelMenu"));
-			MusicBeatState.switchState(new MainMenuState());
+			if(options_MainOptionsState.inGame) {
+				options_MainOptionsState.inGame = false;
+				MusicBeatState.switchState(LoadingState.getNextState(new PlayState(),false),false);
+			} else {
+				MusicBeatState.switchState(new MainMenuState());
+			}
 		}
 		var _this = dge_input_Controls.instance;
 		var state = dge_input_InputState.JP;
@@ -183166,6 +183090,7 @@ GameOverSubstate.characterName = "bf-dead";
 GameOverSubstate.deathSoundName = "fnf_loss_sfx";
 GameOverSubstate.loopSoundName = "gameOver";
 GameOverSubstate.endSoundName = "gameOverEnd";
+GameplayChangersSubstate.inGame = false;
 Highscore.weekScores = new haxe_ds_StringMap();
 Highscore.songScores = new haxe_ds_StringMap();
 Highscore.songRating = new haxe_ds_StringMap();
@@ -186971,6 +186896,7 @@ options_ControlsSubState.curSelected = 2;
 options_ControlsSubState.curAlt = false;
 options_ControlsSubState.defaultKey = "Reset to Default Keys";
 options_MainOptionsState.curSelected = 0;
+options_MainOptionsState.inGame = false;
 options_NotesSubState.curSelected = 0;
 options_NotesSubState.typeSelected = 0;
 options_PsychOptionsState.curSelected = 0;
