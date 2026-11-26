@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "419";
+	app.meta.h["build"] = "422";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "26.14.9";
+	app.meta.h["version"] = "26.14.10";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -14481,7 +14481,7 @@ FunkinLua.prototype = {
 	}
 	,initHaxeModule: function() {
 		if(FunkinLua.hscript == null) {
-			haxe_Log.trace("initializing haxe interp for: " + this.scriptName,{ fileName : "source/FunkinLua.hx", lineNumber : 4880, className : "FunkinLua", methodName : "initHaxeModule"});
+			haxe_Log.trace("initializing haxe interp for: " + this.scriptName,{ fileName : "source/FunkinLua.hx", lineNumber : 4882, className : "FunkinLua", methodName : "initHaxeModule"});
 			FunkinLua.hscript = new HScript();
 		}
 	}
@@ -19151,6 +19151,11 @@ var GameplayChangersSubstate = function() {
 	this.add(this.grpTexts);
 	this.checkboxGroup = new flixel_group_FlxTypedGroup();
 	this.add(this.checkboxGroup);
+	this.overlayCamera = new flixel_FlxCamera();
+	this.overlayCamera.bgColor &= 16777215;
+	this.overlayCamera.bgColor |= 0;
+	flixel_FlxG.cameras.add(this.overlayCamera,false);
+	this.set_cameras([this.overlayCamera]);
 	this.getOptions();
 	var _g = 0;
 	var _g1 = this.optionsArray.length;
@@ -19186,11 +19191,6 @@ var GameplayChangersSubstate = function() {
 	}
 	this.changeSelection();
 	this.reloadCheckboxes();
-	this.overlayCamera = new flixel_FlxCamera();
-	this.overlayCamera.bgColor &= 16777215;
-	this.overlayCamera.bgColor |= 0;
-	flixel_FlxG.cameras.add(this.overlayCamera,false);
-	this.set_cameras([this.overlayCamera]);
 };
 $hxClasses["GameplayChangersSubstate"] = GameplayChangersSubstate;
 GameplayChangersSubstate.__name__ = "GameplayChangersSubstate";
@@ -21610,6 +21610,7 @@ var Note = function(strumTime,noteData,prevNote,sustainNote,inEditor,mustPress,g
 	this.lastNoteScaleToo = 1;
 	this.holdCoverData = { shader : { colorSwap : { hue : 0, saturation : 0, brightness : 0}, singleColor : { r : 1, g : 1, b : 1}, invertColor : { r : true, g : true, b : true}, rgbSwap : { r : 0, g : 1, b : 2}, pixel : { size : 0}, posterize : { range : 0}, rgbPalette : { r : -65536, g : -16711936, b : -16776961}, grayscale : { mult : 1}, BAndW : { mult : 1, threshold : 0.5}}, shaderType : "swap", texture : "", angle : 0, alpha : ClientPrefs.holdCoverAlpha, camera : "", scale : 1, scrollFactor : { x : 1, y : 1}, offset : { x : 0, y : 0}, offsetOrigin : { x : 0, y : 0}, copyAlpha : true, disabled : false};
 	this.noteSplashData = { shader : { colorSwap : { hue : 0, saturation : 0, brightness : 0}, singleColor : { r : 1, g : 1, b : 1}, invertColor : { r : true, g : true, b : true}, rgbSwap : { r : 0, g : 1, b : 2}, pixel : { size : 0}, posterize : { range : 0}, rgbPalette : { r : -65536, g : -16711936, b : -16776961}, grayscale : { mult : 1}, BAndW : { mult : 1, threshold : 0.5}}, shaderType : "swap", texture : "", angle : 0, alpha : ClientPrefs.noteSplashAlpha, camera : "", scale : 1, scrollFactor : { x : 1, y : 1}, offset : { x : 0, y : 0}, offsetOrigin : { x : 0, y : 0}, copyAlpha : true, disabled : false};
+	this.shouldAffectSV = true;
 	this.downScrollOffset = 0;
 	this.numTexture = null;
 	this.comboTexture = null;
@@ -21919,6 +21920,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 	,comboTexture: null
 	,numTexture: null
 	,downScrollOffset: null
+	,shouldAffectSV: null
 	,noteSplashData: null
 	,holdCoverData: null
 	,set_y: function(value) {
@@ -22847,7 +22849,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
 					var e = haxe_Exception.caught(_g1).unwrap();
-					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1458, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1459, className : "Note", methodName : "setConfig"});
 				}
 			} else {
 				try {
@@ -22862,7 +22864,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g4 ) {
 					haxe_NativeStackTrace.lastError = _g4;
 					var e1 = haxe_Exception.caught(_g4).unwrap();
-					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1469, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1470, className : "Note", methodName : "setConfig"});
 					dge_backend_CacheTools.jsonParse.h[name] = { };
 				}
 			}
@@ -23259,19 +23261,19 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 			var color = _g++;
 			if(this.note != null && this.note.getActualDownscroll()) {
 				CoolUtil.addSpecialAnimation(this,"note" + color + "-" + 1,"note splash " + col[color] + " " + 1 + "_DownScroll","note splash " + col[color] + " " + 1,false,ClientPrefs.fpsStrumAnim);
-				if(this.animation != null && !this.animation.exists("note" + color + "-" + 1)) {
-					this.animation.addByPrefix("note" + color + "-" + 1,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + "0",ClientPrefs.fpsStrumAnim,false);
-				}
 			} else {
 				this.animation.addByPrefix("note" + color + "-" + 1,"note splash " + col[color] + " " + 1,ClientPrefs.fpsStrumAnim,false);
 			}
+			if(this.animation != null && !this.animation.exists("note" + color + "-" + 1)) {
+				this.animation.addByPrefix("note" + color + "-" + 1,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 1,ClientPrefs.fpsStrumAnim,false);
+			}
 			if(this.note != null && this.note.getActualDownscroll()) {
 				CoolUtil.addSpecialAnimation(this,"note" + color + "-" + 2,"note splash " + col[color] + " " + 2 + "_DownScroll","note splash " + col[color] + " " + 2,false,ClientPrefs.fpsStrumAnim);
-				if(this.animation != null && !this.animation.exists("note" + color + "-" + 2)) {
-					this.animation.addByPrefix("note" + color + "-" + 2,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + "0",ClientPrefs.fpsStrumAnim,false);
-				}
 			} else {
 				this.animation.addByPrefix("note" + color + "-" + 2,"note splash " + col[color] + " " + 2,ClientPrefs.fpsStrumAnim,false);
+			}
+			if(this.animation != null && !this.animation.exists("note" + color + "-" + 2)) {
+				this.animation.addByPrefix("note" + color + "-" + 2,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 2,ClientPrefs.fpsStrumAnim,false);
 			}
 		}
 	}
@@ -24311,7 +24313,6 @@ var PlayState = function(TransIn,TransOut) {
 	this.finishTimer = null;
 	this.dialogueCount = 0;
 	this.isSecOpt = false;
-	this.gamemodeMap = new haxe_ds_StringMap();
 	this.precacheList = new haxe_ds_StringMap();
 	this.introSoundsSuffix = "";
 	this.luaArray = [];
@@ -24333,7 +24334,6 @@ var PlayState = function(TransIn,TransOut) {
 	this.healthBarName = "healthBar";
 	this.limitCamZoom = false;
 	this.camGameMult = Math.max(flixel_FlxG.width / 1280,flixel_FlxG.height / 720);
-	this.keyCount = 4;
 	this.hintColorStrums = -65536;
 	this.showHintPlayableField = true;
 	this.playableField = [];
@@ -24438,8 +24438,6 @@ PlayState.__name__ = "PlayState";
 PlayState.prevCamFollow = null;
 PlayState.prevCamFollowPos = null;
 PlayState.instance = null;
-PlayState.lastRating = null;
-PlayState.lastCombo = null;
 PlayState.degToRad = function(deg) {
 	return deg * Math.PI / 180;
 };
@@ -24624,7 +24622,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,playableField: null
 	,showHintPlayableField: null
 	,hintColorStrums: null
-	,keyCount: null
 	,camGameMult: null
 	,limitCamZoom: null
 	,healthBarName: null
@@ -24648,11 +24645,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,introSoundsSuffix: null
 	,debugKeysChart: null
 	,debugKeysCharacter: null
+	,debugGamepadChart: null
+	,debugGamepadCharacter: null
 	,keysArray: null
 	,bindArray: null
 	,controlArray: null
 	,precacheList: null
-	,gamemodeMap: null
 	,isSecOpt: null
 	,create: function() {
 		var _gthis = this;
@@ -24676,10 +24674,13 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.colorOrder[i] = CoolUtil.hexStringToColor(colorString[i]);
 			}
 		} else {
-			this.colorOrder = dge_backend_EKUtil.keyPressColor[mc - 1];
+			var arrayColor = dge_backend_EKUtil.keyPressColor;
+			this.colorOrder = arrayColor[mc - 1 % arrayColor.length];
 		}
 		this.debugKeysChart = dge_input_device_KeyboardControls.getKeybind("debug_1");
 		this.debugKeysCharacter = dge_input_device_KeyboardControls.getKeybind("debug_2");
+		this.debugGamepadChart = dge_input_device_GamepadControls.getButtonbind("debug_1");
+		this.debugGamepadCharacter = dge_input_device_GamepadControls.getButtonbind("debug_2");
 		PauseSubState.songName = null;
 		this.set_playbackRate(Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"songspeed") ? ClientPrefs.gameplaySettings.h["songspeed"] : 1);
 		this.healthGain = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"healthgain") ? ClientPrefs.gameplaySettings.h["healthgain"] : 1;
@@ -25792,7 +25793,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		this.playbackRate = value;
 		flixel_animation_FlxAnimationController.globalSpeed = value;
-		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1766, className : "PlayState", methodName : "set_playbackRate"});
+		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1763, className : "PlayState", methodName : "set_playbackRate"});
 		Conductor.safeZoneOffset = ClientPrefs.safeFrames / 60 * 1000 * value;
 		this.setOnLuas("playbackRate",this.playbackRate);
 		return value;
@@ -25800,41 +25801,97 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,addTextToDebug: function(text,color) {
 	}
 	,reloadHealthBarColors: function() {
-		var tmp = this.healthBar;
-		var Red = Math.floor((this.dad.healthColorArray[0] + (this.mergeHealthColor && this.gf != null ? this.gf.healthColorArray[0] : 0)) / (this.mergeHealthColor && this.gf != null ? 2 : 1));
-		var Green = Math.floor((this.dad.healthColorArray[1] + (this.mergeHealthColor && this.gf != null ? this.gf.healthColorArray[1] : 0)) / (this.mergeHealthColor && this.gf != null ? 2 : 1));
-		var Blue = Math.floor((this.dad.healthColorArray[2] + (this.mergeHealthColor && this.gf != null ? this.gf.healthColorArray[2] : 0)) / (this.mergeHealthColor && this.gf != null ? 2 : 1));
-		var color = flixel_util_FlxColor._new();
-		var Alpha = 255;
-		if(Alpha == null) {
-			Alpha = 255;
+		var gfColor = this.getColorFromArray([165,0,77]);
+		if(this.gf != null) {
+			gfColor = this.getColorFromArray(this.gf.healthColorArray);
 		}
-		color &= -16711681;
-		color |= (Red > 255 ? 255 : Red < 0 ? 0 : Red) << 16;
-		color &= -65281;
-		color |= (Green > 255 ? 255 : Green < 0 ? 0 : Green) << 8;
-		color &= -256;
-		color |= Blue > 255 ? 255 : Blue < 0 ? 0 : Blue;
-		color &= 16777215;
-		color |= (Alpha > 255 ? 255 : Alpha < 0 ? 0 : Alpha) << 24;
-		var Red = this.boyfriend.healthColorArray[0];
-		var Green = this.boyfriend.healthColorArray[1];
-		var Blue = this.boyfriend.healthColorArray[2];
-		var color1 = flixel_util_FlxColor._new();
-		var Alpha = 255;
-		if(Alpha == null) {
-			Alpha = 255;
+		var dadColor = this.getColorFromArray(this.dad.healthColorArray);
+		if(this.mergeHealthColor) {
+			var r = ((gfColor >> 16 & 255) - (dadColor >> 16 & 255)) * 0.5 + (dadColor >> 16 & 255) | 0;
+			var g = ((gfColor >> 8 & 255) - (dadColor >> 8 & 255)) * 0.5 + (dadColor >> 8 & 255) | 0;
+			var b = ((gfColor & 255) - (dadColor & 255)) * 0.5 + (dadColor & 255) | 0;
+			var a = ((gfColor >> 24 & 255) - (dadColor >> 24 & 255)) * 0.5 + (dadColor >> 24 & 255) | 0;
+			var Alpha = a;
+			if(Alpha == null) {
+				Alpha = 255;
+			}
+			var color = flixel_util_FlxColor._new();
+			var Alpha1 = Alpha;
+			if(Alpha1 == null) {
+				Alpha1 = 255;
+			}
+			color &= -16711681;
+			color |= (r > 255 ? 255 : r < 0 ? 0 : r) << 16;
+			color &= -65281;
+			color |= (g > 255 ? 255 : g < 0 ? 0 : g) << 8;
+			color &= -256;
+			color |= b > 255 ? 255 : b < 0 ? 0 : b;
+			color &= 16777215;
+			color |= (Alpha1 > 255 ? 255 : Alpha1 < 0 ? 0 : Alpha1) << 24;
+			dadColor = color;
 		}
-		color1 &= -16711681;
-		color1 |= (Red > 255 ? 255 : Red < 0 ? 0 : Red) << 16;
-		color1 &= -65281;
-		color1 |= (Green > 255 ? 255 : Green < 0 ? 0 : Green) << 8;
-		color1 &= -256;
-		color1 |= Blue > 255 ? 255 : Blue < 0 ? 0 : Blue;
-		color1 &= 16777215;
-		color1 |= (Alpha > 255 ? 255 : Alpha < 0 ? 0 : Alpha) << 24;
-		tmp.createFilledBar(color,color1);
+		var bfColor = this.getColorFromArray(this.boyfriend.healthColorArray);
+		this.healthBar.createFilledBar(dadColor,bfColor);
 		this.healthBar.updateBar();
+	}
+	,getColorFromArray: function(col) {
+		if(col != null) {
+			if(col.length >= 3) {
+				var Red = col[0];
+				var Green = col[1];
+				var Blue = col[2];
+				var color = flixel_util_FlxColor._new();
+				var Alpha = 255;
+				if(Alpha == null) {
+					Alpha = 255;
+				}
+				color &= -16711681;
+				color |= (Red > 255 ? 255 : Red < 0 ? 0 : Red) << 16;
+				color &= -65281;
+				color |= (Green > 255 ? 255 : Green < 0 ? 0 : Green) << 8;
+				color &= -256;
+				color |= Blue > 255 ? 255 : Blue < 0 ? 0 : Blue;
+				color &= 16777215;
+				color |= (Alpha > 255 ? 255 : Alpha < 0 ? 0 : Alpha) << 24;
+				return color;
+			}
+			if(col.length >= 2) {
+				var Red = col[0];
+				var Green = col[1];
+				var color = flixel_util_FlxColor._new();
+				var Alpha = 255;
+				if(Alpha == null) {
+					Alpha = 255;
+				}
+				color &= -16711681;
+				color |= (Red > 255 ? 255 : Red < 0 ? 0 : Red) << 16;
+				color &= -65281;
+				color |= (Green > 255 ? 255 : Green < 0 ? 0 : Green) << 8;
+				color &= -256;
+				color |= 255;
+				color &= 16777215;
+				color |= (Alpha > 255 ? 255 : Alpha < 0 ? 0 : Alpha) << 24;
+				return color;
+			}
+			if(col.length >= 1) {
+				var Red = col[0];
+				var color = flixel_util_FlxColor._new();
+				var Alpha = 255;
+				if(Alpha == null) {
+					Alpha = 255;
+				}
+				color &= -16711681;
+				color |= (Red > 255 ? 255 : Red < 0 ? 0 : Red) << 16;
+				color &= -65281;
+				color |= 65280;
+				color &= -256;
+				color |= 255;
+				color &= 16777215;
+				color |= (Alpha > 255 ? 255 : Alpha < 0 ? 0 : Alpha) << 24;
+				return color;
+			}
+		}
+		return -1;
 	}
 	,addCharacterToList: function(newCharacter,type) {
 		switch(type) {
@@ -26905,9 +26962,10 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				var songNotes = _g2[_g1];
 				++_g1;
 				var daStrumTime = songNotes[0];
-				var daNoteData = songNotes[1] % stuff | 0;
+				var rawNoteData = songNotes[1];
+				var daNoteData = rawNoteData % stuff | 0;
 				var gottaHitNote = section.mustHitSection;
-				if(songNotes[1] >= stuff && songNotes[1] < stuff * 2) {
+				if(rawNoteData >= stuff && rawNoteData < stuff * 2) {
 					gottaHitNote = !section.mustHitSection;
 				}
 				var oldNote;
@@ -26916,7 +26974,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				} else {
 					oldNote = null;
 				}
-				var noteDataSet = daNoteData;
 				var _g3 = 0;
 				var _g4 = this.multNote;
 				while(_g3 < _g4) {
@@ -26940,8 +26997,8 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					if(check_gf != null) {
 						should_gf = noteTypeData.indexOf("-gf");
 					}
-					var gfSec = section.gfSection && songNotes[1] < stuff || should_gf != -1 || !section.gfSection && songNotes[1] >= stuff * 2;
-					var swagNote = new Note(daStrumTime + i * (100 / this.multNote),noteDataSet,oldNote,null,null,songNotes[3] == "GF Sing Force Opponent" || should_opt != -1 ? false : should_ply != -1 ? true : gottaHitNote,gfSec,noteTypeData);
+					var gfSec = section.gfSection && rawNoteData < stuff || should_gf != -1 || !section.gfSection && rawNoteData >= stuff * 2;
+					var swagNote = new Note(daStrumTime + i * (100 / this.multNote),daNoteData,oldNote,null,null,songNotes[3] == "GF Sing Force Opponent" || should_opt != -1 ? false : should_ply != -1 ? true : gottaHitNote,gfSec,noteTypeData);
 					swagNote.sustainLength = songNotes[2];
 					if(this.modcharttype == "random flip scroll") {
 						var Chance = 50;
@@ -27944,7 +28001,8 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.openPauseMenu();
 			}
 		}
-		if(flixel_FlxG.keys.checkKeyArrayState(this.debugKeysChart,2) && !this.endingSong && !this.inCutscene) {
+		var gamepadKey = flixel_FlxG.gamepads.lastActive;
+		if((flixel_FlxG.keys.checkKeyArrayState(this.debugKeysChart,2) || gamepadKey != null && gamepadKey.checkButtonArrayState(this.debugGamepadChart,2)) && !this.endingSong && !this.inCutscene) {
 			this.openChartEditor();
 		}
 		var mult = 1 + Math.max(0,Math.min(1,1 - elapsed * 9 * this.playbackRate)) * (this.iconP1.scale.x - 1);
@@ -28039,7 +28097,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				}
 			}
 		}
-		if(flixel_FlxG.keys.checkKeyArrayState(this.debugKeysCharacter,2) && !this.endingSong && !this.inCutscene) {
+		if((flixel_FlxG.keys.checkKeyArrayState(this.debugKeysCharacter,2) || gamepadKey != null && gamepadKey.checkButtonArrayState(this.debugGamepadCharacter,2)) && !this.endingSong && !this.inCutscene) {
 			this.persistentUpdate = false;
 			this.paused = true;
 			PlayState.cancelMusicFadeTween();
@@ -28112,7 +28170,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		if(tmp && this.canReset && !this.inCutscene && this.startedCountdown && !this.endingSong) {
 			this.health = 0;
-			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3862, className : "PlayState", methodName : "update"});
+			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3869, className : "PlayState", methodName : "update"});
 		}
 		this.doDeathCheck();
 		var noteCount = this.unspawnNotes.length;
@@ -29728,12 +29786,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					PlayState.changedDifficulty = false;
 				} else {
 					var difficulty = CoolUtil.getDifficultyFilePath();
-					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 5088, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 5095, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.storyPlaylist[0];
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
 					var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 5089, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 5096, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.SONG.song;
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
@@ -29769,7 +29827,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						if(Chance == null) {
 							Chance = 50;
 						}
-						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 5122, className : "PlayState", methodName : "endSong"});
+						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 5129, className : "PlayState", methodName : "endSong"});
 						if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 							CustomFadeTransition.nextCamera = null;
 						}
@@ -29780,7 +29838,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 				}
 			} else {
-				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 5133, className : "PlayState", methodName : "endSong"});
+				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 5140, className : "PlayState", methodName : "endSong"});
 				PlayState.cancelMusicFadeTween();
 				if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 					CustomFadeTransition.nextCamera = null;
@@ -29803,7 +29861,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.achievementObj = new AchievementObject(achieve,this.camOther);
 		this.achievementObj.onFinish = $bind(this,this.achievementEnd);
 		this.add(this.achievementObj);
-		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 5157, className : "PlayState", methodName : "startAchievement"});
+		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 5164, className : "PlayState", methodName : "startAchievement"});
 	}
 	,achievementEnd: function() {
 		this.achievementObj = null;
@@ -31849,7 +31907,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(!insertMode) {
 				flixel_FlxG.cameras.add(isTemp,false);
 			} else {
-				dge_frontend_CameraZOrder.insert(isTemp,insertIndex,false);
+				dubenderdragon_flxcamera_ZOrder.insert(isTemp,insertIndex,false);
 			}
 			this.variables.h["camera:" + name] = isTemp;
 			this.customCameraMap.h[name] = isTemp;
@@ -31857,7 +31915,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.customCameraZoomMap.h[name] = zoom;
 			}
 		} else {
-			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 7295, className : "PlayState", methodName : "addCamera"});
+			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 7137, className : "PlayState", methodName : "addCamera"});
 		}
 	}
 	,remCamera: function(name) {
@@ -31883,7 +31941,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				delete(_this.h[name]);
 			}
 		} else {
-			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 7308, className : "PlayState", methodName : "remCamera"});
+			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 7150, className : "PlayState", methodName : "remCamera"});
 		}
 	}
 	,set_privateData: function(value) {
@@ -33172,7 +33230,7 @@ Song.onLoadJson = function(songJson) {
 	if(songJson.mania == null) {
 		songJson.mania = 4;
 	} else if(songJson.mania < 1) {
-		songJson.mania = 0;
+		songJson.mania = 1;
 	} else if(songJson.mania > 9) {
 		songJson.mania = 9;
 	}
@@ -40689,152 +40747,6 @@ dge_frontend_BetterFPSCounter.prototype = $extend(openfl_display_Sprite.prototyp
 	}
 	,__class__: dge_frontend_BetterFPSCounter
 });
-var dge_frontend_CameraZOrder = function() { };
-$hxClasses["dge.frontend.CameraZOrder"] = dge_frontend_CameraZOrder;
-dge_frontend_CameraZOrder.__name__ = "dge.frontend.CameraZOrder";
-dge_frontend_CameraZOrder.moveOrderCamera = function(camera,targetCamera,behind) {
-	if(behind == null) {
-		behind = true;
-	}
-	if(camera == null || targetCamera == null || dge_frontend_CameraZOrder.getCameraOrder(camera) == -1 || dge_frontend_CameraZOrder.getCameraOrder(targetCamera) == -1) {
-		return;
-	}
-	if(behind) {
-		dge_frontend_CameraZOrder.setCameraOrder(camera,dge_frontend_CameraZOrder.getCameraOrder(targetCamera));
-	} else {
-		dge_frontend_CameraZOrder.setCameraOrder(camera,dge_frontend_CameraZOrder.getCameraOrder(targetCamera) + 1);
-	}
-};
-dge_frontend_CameraZOrder.moveVeryTop = function(camera) {
-	if(camera == null || dge_frontend_CameraZOrder.getCameraOrder(camera) == -1) {
-		return;
-	}
-	flixel_FlxG.game.removeChild(camera.flashSprite);
-	HxOverrides.remove(flixel_FlxG.cameras.list,camera);
-	flixel_FlxG.game.addChildAt(camera.flashSprite,flixel_FlxG.game.getChildIndex(flixel_FlxG.game._inputContainer));
-	flixel_FlxG.cameras.list.push(camera);
-	dge_frontend_CameraZOrder.reloadIDs();
-};
-dge_frontend_CameraZOrder.moveVeryBehind = function(camera) {
-	if(camera == null || dge_frontend_CameraZOrder.getCameraOrder(camera) == -1) {
-		return;
-	}
-	var childIdx = -1;
-	var _g = 0;
-	var _g1 = flixel_FlxG.cameras.list;
-	while(_g < _g1.length) {
-		var cam = _g1[_g];
-		++_g;
-		if(cam != null) {
-			childIdx = flixel_FlxG.game.getChildIndex(cam.flashSprite);
-			break;
-		}
-	}
-	var _g = 0;
-	var _g1 = flixel_FlxG.cameras.list;
-	while(_g < _g1.length) {
-		var cam = _g1[_g];
-		++_g;
-		if(cam != null) {
-			if(childIdx > flixel_FlxG.game.getChildIndex(cam.flashSprite) && flixel_FlxG.game.getChildIndex(cam.flashSprite) > -1) {
-				childIdx = flixel_FlxG.game.getChildIndex(cam.flashSprite);
-			}
-		}
-	}
-	if(childIdx > -1) {
-		flixel_FlxG.game.removeChild(camera.flashSprite);
-		HxOverrides.remove(flixel_FlxG.cameras.list,camera);
-		flixel_FlxG.cameras.list.splice(0,0,camera);
-		flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
-		dge_frontend_CameraZOrder.reloadIDs();
-	}
-};
-dge_frontend_CameraZOrder.reorderCamera = function(cameraList) {
-	var camList = flixel_FlxG.cameras.list;
-	var _g = 0;
-	while(_g < camList.length) {
-		var camera = camList[_g];
-		++_g;
-		if(camera == null || cameraList.indexOf(camera) == -1) {
-			continue;
-		}
-		flixel_FlxG.game.removeChild(camera.flashSprite);
-		HxOverrides.remove(flixel_FlxG.cameras.list,camera);
-	}
-	var _g = 0;
-	while(_g < cameraList.length) {
-		var camera = cameraList[_g];
-		++_g;
-		if(camera == null || camList.indexOf(camera) == -1) {
-			continue;
-		}
-		flixel_FlxG.game.addChildAt(camera.flashSprite,flixel_FlxG.game.getChildIndex(flixel_FlxG.game._inputContainer));
-		flixel_FlxG.cameras.list.push(camera);
-	}
-	dge_frontend_CameraZOrder.reloadIDs();
-};
-dge_frontend_CameraZOrder.setCameraOrder = function(camera,index) {
-	if(index < 0) {
-		dge_frontend_CameraZOrder.moveVeryBehind(camera);
-		return;
-	} else if(index >= flixel_FlxG.cameras.list.length) {
-		dge_frontend_CameraZOrder.moveVeryTop(camera);
-		return;
-	}
-	var camObj = flixel_FlxG.cameras.list[index];
-	if(camObj == null || camera == null || dge_frontend_CameraZOrder.getCameraOrder(camera) == -1) {
-		return;
-	}
-	var childIdx = flixel_FlxG.game.getChildIndex(camObj.flashSprite);
-	flixel_FlxG.game.removeChild(camera.flashSprite);
-	HxOverrides.remove(flixel_FlxG.cameras.list,camera);
-	flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
-	flixel_FlxG.cameras.list.splice(index,0,camera);
-	dge_frontend_CameraZOrder.reloadIDs();
-};
-dge_frontend_CameraZOrder.insert = function(camera,index,DefaultDrawTarget) {
-	if(DefaultDrawTarget == null) {
-		DefaultDrawTarget = true;
-	}
-	if(camera == null) {
-		return null;
-	}
-	if(index >= flixel_FlxG.cameras.list.length) {
-		return flixel_FlxG.cameras.add(camera,DefaultDrawTarget);
-	} else {
-		while(index < 0) index += flixel_FlxG.cameras.list.length;
-		var camObj = flixel_FlxG.cameras.list[index];
-		if(camObj == null) {
-			return flixel_FlxG.cameras.add(camera,DefaultDrawTarget);
-		} else {
-			var childIdx = flixel_FlxG.game.getChildIndex(camObj.flashSprite);
-			flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
-			flixel_FlxG.cameras.list.splice(index,0,camera);
-			if(DefaultDrawTarget) {
-				flixel_FlxG.cameras.defaults.push(camera);
-			}
-			dge_frontend_CameraZOrder.reloadIDs();
-			flixel_FlxG.cameras.cameraAdded.dispatch(camera);
-		}
-	}
-	return camera;
-};
-dge_frontend_CameraZOrder.getCameraOrder = function(camera) {
-	if(camera != null) {
-		return flixel_FlxG.cameras.list.indexOf(camera);
-	}
-	return -1;
-};
-dge_frontend_CameraZOrder.reloadIDs = function() {
-	var _g = 0;
-	var _g1 = flixel_FlxG.cameras.list.length;
-	while(_g < _g1) {
-		var i = _g++;
-		if(flixel_FlxG.cameras.list[i] != null) {
-			flixel_FlxG.cameras.list[i].ID = i;
-		}
-	}
-};
 var dge_frontend_MP4Order = function() { };
 $hxClasses["dge.frontend.MP4Order"] = dge_frontend_MP4Order;
 dge_frontend_MP4Order.__name__ = "dge.frontend.MP4Order";
@@ -40898,7 +40810,7 @@ dge_frontend_MP4Order.setVideoOrder = function(obj,index) {
 		return;
 	}
 	var camObj = flixel_FlxG.cameras.list[index];
-	if(camObj == null || dge_frontend_CameraZOrder.getCameraOrder(camObj) == -1) {
+	if(camObj == null || dubenderdragon_flxcamera_ZOrder.getCameraOrder(camObj) == -1) {
 		return;
 	}
 	var childIdx = flixel_FlxG.game.getChildIndex(camObj.flashSprite);
@@ -45147,7 +45059,7 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 	colorKeyPress: null
 	,mustRestart: null
 	,close: function() {
-		if(this.mustRestart) {
+		if(this.mustRestart && !options_MainOptionsState.inGame) {
 			TitleState.initialized = false;
 			TitleState.closedState = false;
 			var _this = flixel_FlxG.sound.music;
@@ -45258,6 +45170,152 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 	}
 	,__class__: dge_states_options_VisualUISubState
 });
+var dubenderdragon_flxcamera_ZOrder = function() { };
+$hxClasses["dubenderdragon.flxcamera.ZOrder"] = dubenderdragon_flxcamera_ZOrder;
+dubenderdragon_flxcamera_ZOrder.__name__ = "dubenderdragon.flxcamera.ZOrder";
+dubenderdragon_flxcamera_ZOrder.moveOrderCamera = function(camera,targetCamera,behind) {
+	if(behind == null) {
+		behind = true;
+	}
+	if(camera == null || targetCamera == null || dubenderdragon_flxcamera_ZOrder.getCameraOrder(camera) == -1 || dubenderdragon_flxcamera_ZOrder.getCameraOrder(targetCamera) == -1) {
+		return;
+	}
+	if(behind) {
+		dubenderdragon_flxcamera_ZOrder.setCameraOrder(camera,dubenderdragon_flxcamera_ZOrder.getCameraOrder(targetCamera));
+	} else {
+		dubenderdragon_flxcamera_ZOrder.setCameraOrder(camera,dubenderdragon_flxcamera_ZOrder.getCameraOrder(targetCamera) + 1);
+	}
+};
+dubenderdragon_flxcamera_ZOrder.moveVeryTop = function(camera) {
+	if(camera == null || dubenderdragon_flxcamera_ZOrder.getCameraOrder(camera) == -1) {
+		return;
+	}
+	flixel_FlxG.game.removeChild(camera.flashSprite);
+	HxOverrides.remove(flixel_FlxG.cameras.list,camera);
+	flixel_FlxG.game.addChildAt(camera.flashSprite,flixel_FlxG.game.getChildIndex(flixel_FlxG.game._inputContainer));
+	flixel_FlxG.cameras.list.push(camera);
+	dubenderdragon_flxcamera_ZOrder.reloadIDs();
+};
+dubenderdragon_flxcamera_ZOrder.moveVeryBehind = function(camera) {
+	if(camera == null || dubenderdragon_flxcamera_ZOrder.getCameraOrder(camera) == -1) {
+		return;
+	}
+	var childIdx = -1;
+	var _g = 0;
+	var _g1 = flixel_FlxG.cameras.list;
+	while(_g < _g1.length) {
+		var cam = _g1[_g];
+		++_g;
+		if(cam != null) {
+			childIdx = flixel_FlxG.game.getChildIndex(cam.flashSprite);
+			break;
+		}
+	}
+	var _g = 0;
+	var _g1 = flixel_FlxG.cameras.list;
+	while(_g < _g1.length) {
+		var cam = _g1[_g];
+		++_g;
+		if(cam != null) {
+			if(childIdx > flixel_FlxG.game.getChildIndex(cam.flashSprite) && flixel_FlxG.game.getChildIndex(cam.flashSprite) > -1) {
+				childIdx = flixel_FlxG.game.getChildIndex(cam.flashSprite);
+			}
+		}
+	}
+	if(childIdx > -1) {
+		flixel_FlxG.game.removeChild(camera.flashSprite);
+		HxOverrides.remove(flixel_FlxG.cameras.list,camera);
+		flixel_FlxG.cameras.list.splice(0,0,camera);
+		flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
+		dubenderdragon_flxcamera_ZOrder.reloadIDs();
+	}
+};
+dubenderdragon_flxcamera_ZOrder.reorderCamera = function(cameraList) {
+	var camList = flixel_FlxG.cameras.list;
+	var _g = 0;
+	while(_g < camList.length) {
+		var camera = camList[_g];
+		++_g;
+		if(camera == null || cameraList.indexOf(camera) == -1) {
+			continue;
+		}
+		flixel_FlxG.game.removeChild(camera.flashSprite);
+		HxOverrides.remove(flixel_FlxG.cameras.list,camera);
+	}
+	var _g = 0;
+	while(_g < cameraList.length) {
+		var camera = cameraList[_g];
+		++_g;
+		if(camera == null || camList.indexOf(camera) == -1) {
+			continue;
+		}
+		flixel_FlxG.game.addChildAt(camera.flashSprite,flixel_FlxG.game.getChildIndex(flixel_FlxG.game._inputContainer));
+		flixel_FlxG.cameras.list.push(camera);
+	}
+	dubenderdragon_flxcamera_ZOrder.reloadIDs();
+};
+dubenderdragon_flxcamera_ZOrder.setCameraOrder = function(camera,index) {
+	if(index < 0) {
+		dubenderdragon_flxcamera_ZOrder.moveVeryBehind(camera);
+		return;
+	} else if(index >= flixel_FlxG.cameras.list.length) {
+		dubenderdragon_flxcamera_ZOrder.moveVeryTop(camera);
+		return;
+	}
+	var camObj = flixel_FlxG.cameras.list[index];
+	if(camObj == null || camera == null || dubenderdragon_flxcamera_ZOrder.getCameraOrder(camera) == -1) {
+		return;
+	}
+	var childIdx = flixel_FlxG.game.getChildIndex(camObj.flashSprite);
+	flixel_FlxG.game.removeChild(camera.flashSprite);
+	HxOverrides.remove(flixel_FlxG.cameras.list,camera);
+	flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
+	flixel_FlxG.cameras.list.splice(index,0,camera);
+	dubenderdragon_flxcamera_ZOrder.reloadIDs();
+};
+dubenderdragon_flxcamera_ZOrder.insert = function(camera,index,DefaultDrawTarget) {
+	if(DefaultDrawTarget == null) {
+		DefaultDrawTarget = true;
+	}
+	if(camera == null) {
+		return null;
+	}
+	if(index >= flixel_FlxG.cameras.list.length) {
+		return flixel_FlxG.cameras.add(camera,DefaultDrawTarget);
+	} else {
+		while(index < 0) index += flixel_FlxG.cameras.list.length;
+		var camObj = flixel_FlxG.cameras.list[index];
+		if(camObj == null) {
+			return flixel_FlxG.cameras.add(camera,DefaultDrawTarget);
+		} else {
+			var childIdx = flixel_FlxG.game.getChildIndex(camObj.flashSprite);
+			flixel_FlxG.game.addChildAt(camera.flashSprite,childIdx);
+			flixel_FlxG.cameras.list.splice(index,0,camera);
+			if(DefaultDrawTarget) {
+				flixel_FlxG.cameras.defaults.push(camera);
+			}
+			dubenderdragon_flxcamera_ZOrder.reloadIDs();
+			flixel_FlxG.cameras.cameraAdded.dispatch(camera);
+		}
+	}
+	return camera;
+};
+dubenderdragon_flxcamera_ZOrder.getCameraOrder = function(camera) {
+	if(camera != null) {
+		return flixel_FlxG.cameras.list.indexOf(camera);
+	}
+	return -1;
+};
+dubenderdragon_flxcamera_ZOrder.reloadIDs = function() {
+	var _g = 0;
+	var _g1 = flixel_FlxG.cameras.list.length;
+	while(_g < _g1) {
+		var i = _g++;
+		if(flixel_FlxG.cameras.list[i] != null) {
+			flixel_FlxG.cameras.list[i].ID = i;
+		}
+	}
+};
 var editors_CharacterEditorState = function(daAnim,goToPlayState) {
 	if(goToPlayState == null) {
 		goToPlayState = true;
@@ -46558,7 +46616,7 @@ var editors_ChartingState = function(TransIn,TransOut) {
 	this.CAM_OFFSET = 360 + (Math.max(20,ClientPrefs.chartEditorGridSize) | 0) * 4;
 	this.amountSteps = 0;
 	this.curSong = "Test";
-	this.eventStuff = [["","Nothing. Yep, that's right."],["Dadbattle Spotlight","Used in Dad Battle,\nValue 1: 0/1 = ON/OFF,\n2 = Target Dad\n3 = Target BF"],["Hey!","Plays the \"Hey!\" animation from Bopeebo,\nValue 1: BF = Only Boyfriend, GF = Only Girlfriend,\nSomething else = Both.\nValue 2: Custom animation duration,\nleave it blank for 0.6s"],["Set GF Speed","Sets GF head bopping speed,\nValue 1: 1 = Normal speed,\n2 = 1/2 speed, 4 = 1/4 speed etc.\nUsed on Fresh during the beatbox parts.\n\nWarning: Value must be integer!"],["Philly Glow","Exclusive to Week 3\nValue 1: 0/1/2 = OFF/ON/Reset Gradient\n \nNo, i won't add it to other weeks."],["Kill Henchmen","For Mom's songs, don't use this please, i love them :("],["Add Camera Zoom","Used on MILF on that one \"hard\" part\nValue 1: Camera zoom add (Default: 0.015)\nValue 2: UI zoom add (Default: 0.03)\nLeave the values blank if you want to use Default."],["BG Freaks Expression","Should be used only in \"school\" Stage!"],["Trigger BG Ghouls","Should be used only in \"schoolEvil\" Stage!"],["Play Animation","Plays an animation on a Character,\nonce the animation is completed,\nthe animation changes to Idle\n\nValue 1: Animation to play.\nValue 2: Character (Dad, BF, GF)"],["Camera Follow Pos","Value 1: X\nValue 2: Y\n\nThe camera won't change the follow point\nafter using this, for getting it back\nto normal, leave both values blank."],["Alt Idle Animation","Sets a specified suffix after the idle animation name.\nYou can use this to trigger 'idle-alt' if you set\nValue 2 to -alt\n\nValue 1: Character to set (Dad, BF or GF)\nValue 2: New suffix (Leave it blank to disable)"],["Screen Shake","Value 1: Camera shake\nValue 2: HUD shake\n\nEvery value works as the following example: \"1, 0.05\".\nThe first number (1) is the duration.\nThe second number (0.05) is the intensity."],["Change Character","Value 1: Character to change (Dad, BF, GF)\nValue 2: New character's name"],["Change Scroll Speed","Value 1: Scroll Speed Multiplier (1 is default)\nValue 2: Time it takes to change fully in seconds."],["Set Property","Value 1: Variable name\nValue 2: New value"],["Change Gamemode","Value 1: Name of gamemode to change.\nValue 2: transition(1 = true 0 = false)"],["Change Second Strums","Value 1: should use 2nd strums mode(1 = true 0 = false).\nValue 2: transition(1 is true 0 is false)\n\nexample: \"1, 0\". the first number(1) is a transition for\nplayer side. The second number(0) is a disable\nopponent strums transition"],["Alert","Value1: content of alert.\nValue2: title of alert."],["Freeze Note","Freeze the notes on the screen for a duration.\nValue 1: Duration in seconds(Default 1).\nValue 2: Should destroy after freeze (1 = true 0 = false)\n(default 1)."]];
+	this.eventStuff = [["","Nothing. Yep, that's right."],["Dadbattle Spotlight","Used in Dad Battle,\nValue 1: 0/1 = ON/OFF,\n2 = Target Dad\n3 = Target BF"],["Hey!","Plays the \"Hey!\" animation from Bopeebo,\nValue 1: BF = Only Boyfriend, GF = Only Girlfriend,\nSomething else = Both.\nValue 2: Custom animation duration,\nleave it blank for 0.6s"],["Set GF Speed","Sets GF head bopping speed,\nValue 1: 1 = Normal speed,\n2 = 1/2 speed, 4 = 1/4 speed etc.\nUsed on Fresh during the beatbox parts.\n\nWarning: Value must be integer!"],["Philly Glow","Exclusive to Week 3\nValue 1: 0/1/2 = OFF/ON/Reset Gradient\n \nNo, i won't add it to other weeks."],["Kill Henchmen","For Mom's songs, don't use this please, i love them :("],["Add Camera Zoom","Used on MILF on that one \"hard\" part\nValue 1: Camera zoom add (Default: 0.015)\nValue 2: UI zoom add (Default: 0.03)\nLeave the values blank if you want to use Default."],["BG Freaks Expression","Should be used only in \"school\" Stage!"],["Trigger BG Ghouls","Should be used only in \"schoolEvil\" Stage!"],["Play Animation","Plays an animation on a Character,\nonce the animation is completed,\nthe animation changes to Idle\n\nValue 1: Animation to play.\nValue 2: Character (Dad, BF, GF)"],["Camera Follow Pos","Value 1: X\nValue 2: Y\n\nThe camera won't change the follow point\nafter using this, for getting it back\nto normal, leave both values blank."],["Alt Idle Animation","Sets a specified suffix after the idle animation name.\nYou can use this to trigger 'idle-alt' if you set\nValue 2 to -alt\n\nValue 1: Character to set (Dad, BF or GF)\nValue 2: New suffix (Leave it blank to disable)"],["Screen Shake","Value 1: Camera shake\nValue 2: HUD shake\n\nEvery value works as the following example: \"1, 0.05\".\nThe first number (1) is the duration.\nThe second number (0.05) is the intensity."],["Change Character","Value 1: Character to change (Dad, BF, GF)\nValue 2: New character's name"],["Change Scroll Speed","Value 1: Scroll Speed Multiplier (1 is default)\nValue 2: Time it takes to change fully in seconds."],["Set Property","Value 1: Variable name\nValue 2: New value"],["Change Gamemode","Value 1: Name of gamemode to change.\nValue 2: transition(1 = true 0 = false)"],["Change Second Strums","Value 1: should use 2nd strums mode(1 = true 0 = false).\nValue 2: transition(1 is true 0 is false)\n\nexample: \"1, 0\". the first number(1) is a transition for\nplayer side. The second number(0) is a disable\nopponent strums transition"],["Alert","Value1: content of alert.\nValue2: title of alert."],["Freeze Note","Freeze the notes on the screen for a duration.\nValue 1: Duration in seconds(Default 1).\nValue 2: Should destroy after freeze (1 = true 0 = false)\n(default 1)."],["SV Modifier","Modified Scroll Velocity as touch `this` event.\nValue 1: Multiple speed to move."]];
 	this.redos = [];
 	this.undos = [];
 	this.ignoreWarnings = false;
@@ -49497,7 +49555,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 			}
 		}
 		var noteDataToCheck = actualNoteData;
-		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3697, className : "editors.ChartingState", methodName : "deleteNote"});
+		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3698, className : "editors.ChartingState", methodName : "deleteNote"});
 		if(note.noteData > -1) {
 			var _g = 0;
 			var _g1 = this._song.notes[editors_ChartingState.curSec].sectionNotes;
@@ -49595,7 +49653,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				}
 			}
 		}
-		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3803, className : "editors.ChartingState", methodName : "addNote"});
+		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3804, className : "editors.ChartingState", methodName : "addNote"});
 		if(type != null) {
 			daType = type;
 		}
@@ -130659,7 +130717,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 959642;
+	this.version = 112449;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -183129,7 +183187,6 @@ PlayState.campaignMisses = 0;
 PlayState.seenCutscene = false;
 PlayState.deathCounter = 0;
 PlayState.daPixelZoom = 6;
-PlayState.lastScore = [];
 PlayState.startOnTime = 0;
 Section.COPYCAT = 0;
 Song.eggs = ["Json file went vacation.","Json file is missing, probably hiding from you.","Json file not found. Did it run away?","Json file is playing hide and seek.","Json file got stolen by dragon.","Json file is lost in the void.","Json file got burned by a fire spell.","Json file forgot the map.","Json file is on a secret mission.","Json file got abducted by aliens.","Json file is missing, maybe check under the couch.","Json file got stolen by a sneaky protogen.","Json file got blow up by a creeper."];
