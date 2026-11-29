@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "422";
+	app.meta.h["build"] = "423";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "26.14.10";
+	app.meta.h["version"] = "26.14.11";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -26544,9 +26544,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.skipArrowStartTween = true;
 			}
 			if(this.gamemode != "bothside") {
-				this.generateStaticArrows(0);
+				this.generateStaticArrows(0,!PlayState.isStoryMode && !this.skipArrowStartTween);
 			}
-			this.generateStaticArrows(1);
+			this.generateStaticArrows(1,!PlayState.isStoryMode && !this.skipArrowStartTween);
 			if(this.playerStrums.length > 0) {
 				var _g = 0;
 				var _g1 = this.playerStrums.length;
@@ -27350,7 +27350,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 				}
 				babyArrow.downScroll = ClientPrefs.downScroll;
-				if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+				if(t) {
 					babyArrow.set_alpha(0);
 					if(this.oldTransitionNotes) {
 						babyArrow.set_y(babyArrow.y + 20);
@@ -27381,7 +27381,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
-					if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+					if(t) {
 						babyArrow.set_alpha(0);
 						if(this.oldTransitionNotes) {
 							babyArrow.set_y(babyArrow.y + 20);
@@ -27413,7 +27413,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
-					if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+					if(t) {
 						babyArrow.set_alpha(0);
 						if(this.oldTransitionNotes) {
 							babyArrow.set_y(babyArrow.y + 20);
@@ -27449,7 +27449,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				if(this.isSecOpt) {
 					babyArrow.set_y(babyArrow.y - this.strumYOffsetSecondOpt);
 				}
-				if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+				if(t) {
 					babyArrow.set_alpha(0);
 					if(this.oldTransitionNotes) {
 						babyArrow.set_y(babyArrow.y + 20);
@@ -27482,7 +27482,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 					babyArrow.downScroll = ClientPrefs.downScroll;
 					babyArrow.set_y(babyArrow.y + this.strumYOffsetSecondOpt);
-					if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+					if(t) {
 						babyArrow.set_alpha(0);
 						if(this.oldTransitionNotes) {
 							babyArrow.set_y(babyArrow.y + 20);
@@ -27515,7 +27515,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 				}
 				babyArrow.downScroll = ClientPrefs.downScroll;
-				if(!PlayState.isStoryMode && !this.skipArrowStartTween && t) {
+				if(t) {
 					babyArrow.set_alpha(0);
 					if(this.oldTransitionNotes) {
 						babyArrow.set_y(babyArrow.y + 20);
@@ -33296,10 +33296,10 @@ Song.parseJSONshit = function(rawJson) {
 	try {
 		var jsonParse = JSON.parse(rawJson);
 		var swagShit;
-		if(jsonParse.song == null) {
-			swagShit = jsonParse;
-		} else {
+		if(jsonParse.song != null && typeof(jsonParse.song) != "string") {
 			swagShit = jsonParse.song;
+		} else {
+			swagShit = jsonParse;
 		}
 		swagShit.validScore = true;
 		return swagShit;
@@ -42679,11 +42679,13 @@ var dge_obj_ui_MenuItem = function(x,y,title,icon,texture) {
 	this.add(this.iconPanel);
 	this.songPanel = new dge_obj_ui_NinesliceSprite(this.iconPanel.x + this.iconPanel.get_width() + 25,0,870 * (flixel_FlxG.width / 1280) | 0,150,texture);
 	this.add(this.songPanel);
-	this.icon = new dge_obj_ui_HealthIcon(icon);
-	this.icon.setGraphicSize(105,105);
-	this.icon.updateHitboxNoOffset();
-	CoolUtil.alignItem(this.iconPanel,this.icon);
-	this.add(this.icon);
+	if(icon != null || icon.length > 0) {
+		this.icon = new dge_obj_ui_HealthIcon(icon);
+		this.icon.setGraphicSize(105,105);
+		this.icon.updateHitboxNoOffset();
+		CoolUtil.alignItem(this.iconPanel,this.icon);
+		this.add(this.icon);
+	}
 	this.songName = new flixel_text_FlxText(0,0,0,title.toUpperCase(),60);
 	this.songName.setFormat("assets/fonts/" + "vcr.ttf",60,ClientPrefs.darkmode ? -1 : -16777216,"left");
 	this.cutText(this.songName,title.toUpperCase(),this.songPanel.get_width() - 40);
@@ -42743,6 +42745,9 @@ dge_obj_ui_MenuItem.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototy
 		this.set_y(this.targetY * this.distancePerItem.y + this.startPoint.y);
 	}
 	,changeIcon: function(char) {
+		if(this.icon == null) {
+			return;
+		}
 		this.icon.changeIcon(char);
 		this.icon.setGraphicSize(105,105);
 		this.icon.updateHitboxNoOffset();
@@ -130717,7 +130722,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 112449;
+	this.version = 386065;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
