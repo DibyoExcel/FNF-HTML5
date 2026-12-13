@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "426";
+	app.meta.h["build"] = "427";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.0";
+	app.meta.h["version"] = "27.0.1";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -23161,23 +23161,23 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 			noteSplashOffsetOriginX = splashData.offsetOrigin.x;
 			noteSplashOffsetOriginY = splashData.offsetOrigin.y;
 		}
-		this.loadAnims(texture);
+		this.loadAnims(texture,note);
 		var mania = dge_backend_EKUtil.getCurrentMania();
 		var animIndex = dge_backend_EKUtil.getColorIndex(note) % dge_backend_EKUtil.colArray.length;
 		this.setGraphicSize(this.get_width() * (scale * (ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(mania))) | 0,this.get_height() * (scale * (ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(mania))) | 0);
 		this.setPosition(x + noteWidth / 2 - this.get_width() / 2 + noteSplashOffsetX,y + noteHeight / 2 - this.get_height() / 2 + noteSplashOffsetY);
 		var animNum = flixel_FlxG.random.int(1,2);
 		this.animation.play("note" + animIndex + "-" + animNum,true);
-		if(this.animation._curAnim != null) {
-			this.animation._curAnim.set_frameRate(ClientPrefs.fpsStrumAnim + flixel_FlxG.random.int(-2,2));
-		}
 		this.origin.set(this.frameWidth * 0.5,this.frameHeight * 0.5);
 		var fh = this.origin;
 		fh.set_x(fh.x + noteSplashOffsetOriginX);
 		var fh = this.origin;
 		fh.set_y(fh.y + noteSplashOffsetOriginY);
 	}
-	,loadAnims: function(skin) {
+	,loadAnims: function(skin,data) {
+		if(data == null) {
+			data = 0;
+		}
 		var library = null;
 		var skins;
 		var this1 = dge_backend_CacheTools.cacheAtlas;
@@ -23203,11 +23203,8 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 			var key = Paths.currentModDirectory + skin + Paths.darkModeReturn();
 			skins = this1.h[key];
 		}
-		if(skins != null) {
-			this.set_frames(skins);
-		} else {
+		if(skins == null) {
 			var library = null;
-			var tmp;
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "noteSplashes" + Paths.darkModeReturn();
 			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
@@ -23217,43 +23214,40 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "noteSplashes" + Paths.darkModeReturn();
 					this1.h[key] = atlas;
-					tmp = atlas;
+					skins = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
 					haxe_Log.trace("Broken Sparrow Atlas of \"" + "noteSplashes" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "noteSplashes" + Paths.darkModeReturn();
 					this1.h[key] = null;
-					tmp = null;
+					skins = null;
 				}
 			} else {
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "noteSplashes" + Paths.darkModeReturn();
-				tmp = this1.h[key];
+				skins = this1.h[key];
 			}
-			this.set_frames(tmp);
 		}
+		this.set_frames(skins);
 		var col = dge_backend_EKUtil.colArray;
-		var _g = 0;
-		var _g1 = col.length;
-		while(_g < _g1) {
-			var color = _g++;
-			if(this.note != null && this.note.getActualDownscroll()) {
-				CoolUtil.addSpecialAnimation(this,"note" + color + "-" + 1,"note splash " + col[color] + " " + 1 + "_DownScroll","note splash " + col[color] + " " + 1,false,ClientPrefs.fpsStrumAnim);
-			} else {
-				this.animation.addByPrefix("note" + color + "-" + 1,"note splash " + col[color] + " " + 1,ClientPrefs.fpsStrumAnim,false);
-			}
-			if(this.animation != null && !this.animation.exists("note" + color + "-" + 1)) {
-				this.animation.addByPrefix("note" + color + "-" + 1,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 1,ClientPrefs.fpsStrumAnim,false);
-			}
-			if(this.note != null && this.note.getActualDownscroll()) {
-				CoolUtil.addSpecialAnimation(this,"note" + color + "-" + 2,"note splash " + col[color] + " " + 2 + "_DownScroll","note splash " + col[color] + " " + 2,false,ClientPrefs.fpsStrumAnim);
-			} else {
-				this.animation.addByPrefix("note" + color + "-" + 2,"note splash " + col[color] + " " + 2,ClientPrefs.fpsStrumAnim,false);
-			}
-			if(this.animation != null && !this.animation.exists("note" + color + "-" + 2)) {
-				this.animation.addByPrefix("note" + color + "-" + 2,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 2,ClientPrefs.fpsStrumAnim,false);
-			}
+		var animIndex = dge_backend_EKUtil.getColorIndex(data) % col.length;
+		var colorAnim = col[animIndex];
+		if(this.note != null && this.note.getActualDownscroll()) {
+			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1 + "_DownScroll","note splash " + colorAnim + " " + 1,false,ClientPrefs.fpsStrumAnim);
+		} else {
+			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1,ClientPrefs.fpsStrumAnim,false);
+		}
+		if(this.animation != null && !this.animation.exists("note" + animIndex + "-" + 1)) {
+			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 1,ClientPrefs.fpsStrumAnim,false);
+		}
+		if(this.note != null && this.note.getActualDownscroll()) {
+			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2 + "_DownScroll","note splash " + colorAnim + " " + 2,false,ClientPrefs.fpsStrumAnim);
+		} else {
+			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2,ClientPrefs.fpsStrumAnim,false);
+		}
+		if(this.animation != null && !this.animation.exists("note" + animIndex + "-" + 2)) {
+			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 2,ClientPrefs.fpsStrumAnim,false);
 		}
 	}
 	,update: function(elapsed) {
@@ -41470,7 +41464,7 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 		}
 		this.reset(0,0);
 		this.set_alpha(1);
-		this.loadAnims(texture);
+		this.loadAnims(texture,anim);
 		this.initSize(scale);
 		this.animation.play(anim,true);
 		this.moveSetup(startMult);
@@ -41493,7 +41487,10 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 			this.tweenAlpha = null;
 		}
 	}
-	,loadAnims: function(texture) {
+	,loadAnims: function(texture,anim) {
+		if(anim == null) {
+			anim = "shit";
+		}
 		var library = null;
 		var fr;
 		var this1 = dge_backend_CacheTools.cacheAtlas;
@@ -41519,11 +41516,8 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 			var key = Paths.currentModDirectory + texture + Paths.darkModeReturn();
 			fr = this1.h[key];
 		}
-		if(fr != null) {
-			this.set_frames(fr);
-		} else {
+		if(fr == null) {
 			var library = null;
-			var tmp;
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
@@ -41533,39 +41527,23 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 					this1.h[key] = atlas;
-					tmp = atlas;
+					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
 					haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 					this1.h[key] = null;
-					tmp = null;
+					fr = null;
 				}
 			} else {
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
-				tmp = this1.h[key];
+				fr = this1.h[key];
 			}
-			this.set_frames(tmp);
 		}
-		var list = ["combo","shit","bad","good","sick"];
-		var _g = 0;
-		while(_g < list.length) {
-			var anim = list[_g];
-			++_g;
-			this.animation.addByPrefix(anim,anim,24);
-		}
-		this.animation.addByPrefix("num" + 0,"num" + 0,24);
-		this.animation.addByPrefix("num" + 1,"num" + 1,24);
-		this.animation.addByPrefix("num" + 2,"num" + 2,24);
-		this.animation.addByPrefix("num" + 3,"num" + 3,24);
-		this.animation.addByPrefix("num" + 4,"num" + 4,24);
-		this.animation.addByPrefix("num" + 5,"num" + 5,24);
-		this.animation.addByPrefix("num" + 6,"num" + 6,24);
-		this.animation.addByPrefix("num" + 7,"num" + 7,24);
-		this.animation.addByPrefix("num" + 8,"num" + 8,24);
-		this.animation.addByPrefix("num" + 9,"num" + 9,24);
+		this.set_frames(fr);
+		this.animation.addByPrefix(anim,anim,24);
 	}
 	,moveSetup: function(startMult) {
 		var _gthis = this;
@@ -41579,11 +41557,12 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 		}, startDelay : Conductor.crochet * (0.002 / startMult) / playBackSpeed});
 	}
 	,initSize: function(scale) {
+		var baseW = this.frameWidth > 0 ? this.frameWidth : this.get_width();
 		if(!PlayState.isPixelStage) {
-			this.setGraphicSize(this.get_width() * scale | 0);
+			this.setGraphicSize(baseW * scale | 0);
 			this.set_antialiasing(ClientPrefs.globalAntialiasing);
 		} else {
-			this.setGraphicSize(this.get_width() * PlayState.daPixelZoom * 0.85 * (scale / 0.7) | 0);
+			this.setGraphicSize(baseW * PlayState.daPixelZoom * 0.85 * (scale / 0.7) | 0);
 			this.set_antialiasing(false);
 		}
 		this.updateHitbox();
@@ -41628,7 +41607,10 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 	strum: null
 	,note: null
 	,timer: null
-	,loadAnims: function(skin) {
+	,loadAnims: function(skin,data) {
+		if(data == null) {
+			data = 0;
+		}
 		var library = null;
 		var fr;
 		var this1 = dge_backend_CacheTools.cacheAtlas;
@@ -41654,11 +41636,8 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 			var key = Paths.currentModDirectory + skin + Paths.darkModeReturn();
 			fr = this1.h[key];
 		}
-		if(fr != null) {
-			this.set_frames(fr);
-		} else {
+		if(fr == null) {
 			var library = null;
-			var tmp;
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "holdCover" + Paths.darkModeReturn();
 			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
@@ -41668,40 +41647,36 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "holdCover" + Paths.darkModeReturn();
 					this1.h[key] = atlas;
-					tmp = atlas;
+					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
 					haxe_Log.trace("Broken Sparrow Atlas of \"" + "holdCover" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "holdCover" + Paths.darkModeReturn();
 					this1.h[key] = null;
-					tmp = null;
+					fr = null;
 				}
 			} else {
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "holdCover" + Paths.darkModeReturn();
-				tmp = this1.h[key];
+				fr = this1.h[key];
 			}
-			this.set_frames(tmp);
 		}
+		this.set_frames(fr);
 		var colors = dge_backend_EKUtil.colArray;
-		var _g = 0;
-		var _g1 = colors.length;
-		while(_g < _g1) {
-			var i = _g++;
-			var nameColor = colors[i];
-			var specialAnim = CoolUtil.addSpecialAnimation;
-			var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
-			if(this.note != null && this.note.getActualDownscroll()) {
-				specialAnim(this,"hold" + i,"hold cover " + nameColor + "_DownScroll0","hold cover " + nameColor + "0",false,ClientPrefs.fpsStrumAnim);
-				specialAnim(this,"end" + i,"hold cover " + nameColor + " end_DownScroll0","hold cover " + nameColor + " end0",false,ClientPrefs.fpsStrumAnim);
-				if(this.animation != null && !this.animation.exists("hold")) {
-					this.animation.addByPrefix("hold","hold cover " + defaultColor + "0",ClientPrefs.fpsStrumAnim);
-				}
-			} else {
-				specialAnim(this,"hold" + i,"hold cover " + nameColor + "0","hold cover " + defaultColor + "0",false,ClientPrefs.fpsStrumAnim);
-				specialAnim(this,"end" + i,"hold cover " + nameColor + " end0","hold cover " + defaultColor + " end0",false,ClientPrefs.fpsStrumAnim);
+		var animIndex = dge_backend_EKUtil.getColorIndex(data) % colors.length;
+		var nameColor = colors[animIndex];
+		var specialAnim = CoolUtil.addSpecialAnimation;
+		var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
+		if(this.note != null && this.note.getActualDownscroll()) {
+			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "_DownScroll0","hold cover " + nameColor + "0",false,ClientPrefs.fpsStrumAnim);
+			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end_DownScroll0","hold cover " + nameColor + " end0",false,ClientPrefs.fpsStrumAnim);
+			if(this.animation != null && !this.animation.exists("hold")) {
+				this.animation.addByPrefix("hold","hold cover " + defaultColor + "0",ClientPrefs.fpsStrumAnim);
 			}
+		} else {
+			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "0","hold cover " + defaultColor + "0",false,ClientPrefs.fpsStrumAnim);
+			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end0","hold cover " + defaultColor + " end0",false,ClientPrefs.fpsStrumAnim);
 		}
 	}
 	,setupThis: function(x,y,noteData,strum,note) {
@@ -41761,7 +41736,7 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 		if(strum != null) {
 			this.setPosition(x + strum.get_width() / 2 - this.get_width() / 2,y + strum.get_height() / 2 - this.get_height() / 2);
 		}
-		this.loadAnims(texture);
+		this.loadAnims(texture,noteData);
 		var animIndex = dge_backend_EKUtil.getColorIndex(noteData) % dge_backend_EKUtil.colArray.length;
 		this.playAnim("hold" + animIndex);
 	}
@@ -130586,7 +130561,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 352085;
+	this.version = 342848;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
