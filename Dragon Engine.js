@@ -5669,7 +5669,7 @@ AlphaCharacter.prototype = $extend(flixel_FlxSprite.prototype,{
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + name + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + name + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + name + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "427";
+	app.meta.h["build"] = "428";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.1";
+	app.meta.h["version"] = "27.0.2";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -9274,7 +9274,7 @@ var AttachedSprite = function(file,anim,library,loop) {
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + file + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + file + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + file + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -9407,7 +9407,7 @@ var BGSprite = function(image,x,y,scrollX,scrollY,animArray,loop) {
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -9472,7 +9472,7 @@ var BackgroundDancer = function(x,y) {
 			tmp = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "limo/limoDancer" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "limo/limoDancer" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "limo/limoDancer" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -9522,7 +9522,7 @@ var BackgroundGirls = function(x,y) {
 			tmp = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/bgFreaks" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/bgFreaks" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "weeb/bgFreaks" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -9646,7 +9646,7 @@ var Character = function(x,y,character,isPlayer) {
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+				haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 				var this1 = dge_backend_CacheTools.cachePackerAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -9675,7 +9675,7 @@ var Character = function(x,y,character,isPlayer) {
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -9990,7 +9990,7 @@ var CheckboxThingie = function(x,y,checked) {
 			tmp = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "checkboxanim" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "checkboxanim" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "checkboxanim" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -11679,7 +11679,7 @@ var DialogueBox = function(talkingRight,dialogueList) {
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-senpaiMad" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-senpaiMad" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "weeb/pixelUI/dialogueBox-senpaiMad" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -11711,7 +11711,7 @@ var DialogueBox = function(talkingRight,dialogueList) {
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-pixel" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-pixel" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "weeb/pixelUI/dialogueBox-pixel" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -11743,7 +11743,7 @@ var DialogueBox = function(talkingRight,dialogueList) {
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-evil" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/pixelUI/dialogueBox-evil" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "weeb/pixelUI/dialogueBox-evil" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -11784,7 +11784,7 @@ var DialogueBox = function(talkingRight,dialogueList) {
 			tmp1 = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/senpaiPortrait" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/senpaiPortrait" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "weeb/senpaiPortrait" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -11818,7 +11818,7 @@ var DialogueBox = function(talkingRight,dialogueList) {
 			tmp1 = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/bfPortrait" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/bfPortrait" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "weeb/bfPortrait" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -12085,7 +12085,7 @@ var DialogueCharacter = function(x,y,character) {
 			tmp = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 			this1.h[key1] = null;
@@ -12259,7 +12259,7 @@ var DialogueBoxPsych = function(dialogueList,song) {
 			tmp1 = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "speech_bubble" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -13956,8 +13956,8 @@ FreeplayState.prototype = $extend(MusicBeatState.prototype,{
 			this.curDifficulty = 0;
 		}
 		FreeplayState.lastDifficultyName = CoolUtil.difficulties[this.curDifficulty];
-		this.intendedScore = Highscore.getScore(this.songs[FreeplayState.curSelected].songName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
-		this.intendedRating = Highscore.getRating(this.songs[FreeplayState.curSelected].songName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
+		this.intendedScore = Highscore.getScore(this.songs[FreeplayState.curSelected].songName,this.curDifficulty);
+		this.intendedRating = Highscore.getRating(this.songs[FreeplayState.curSelected].songName,this.curDifficulty);
 		PlayState.storyDifficulty = this.curDifficulty;
 		if(CoolUtil.difficulties.length > 0) {
 			this.diffText.set_text("< " + CoolUtil.difficultyString() + " >");
@@ -13999,8 +13999,8 @@ FreeplayState.prototype = $extend(MusicBeatState.prototype,{
 				}});
 			}
 		}
-		this.intendedScore = Highscore.getScore(this.songs[FreeplayState.curSelected].songName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
-		this.intendedRating = Highscore.getRating(this.songs[FreeplayState.curSelected].songName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
+		this.intendedScore = Highscore.getScore(this.songs[FreeplayState.curSelected].songName,this.curDifficulty);
+		this.intendedRating = Highscore.getRating(this.songs[FreeplayState.curSelected].songName,this.curDifficulty);
 		var bullShit = 0;
 		var _g = 0;
 		var _g1 = this.grpSongs.members;
@@ -14481,7 +14481,7 @@ FunkinLua.prototype = {
 	}
 	,initHaxeModule: function() {
 		if(FunkinLua.hscript == null) {
-			haxe_Log.trace("initializing haxe interp for: " + this.scriptName,{ fileName : "source/FunkinLua.hx", lineNumber : 4895, className : "FunkinLua", methodName : "initHaxeModule"});
+			haxe_Log.trace("initializing haxe interp for: " + this.scriptName,{ fileName : "source/FunkinLua.hx", lineNumber : 4890, className : "FunkinLua", methodName : "initHaxeModule"});
 			FunkinLua.hscript = new HScript();
 		}
 	}
@@ -14546,7 +14546,7 @@ FunkinLua.prototype = {
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Packer Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+					haxe_Log.trace("Broken Packer Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 					var this1 = dge_backend_CacheTools.cachePackerAtlas;
 					var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -14580,7 +14580,7 @@ FunkinLua.prototype = {
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -19136,8 +19136,6 @@ var GameplayChangersSubstate = function() {
 	this.holdValue = 0;
 	this.holdTime = 0;
 	this.nextAccept = 5;
-	this.gamemodeArray = ["none","bothside","opponent"];
-	this.gamemodeMap = new haxe_ds_StringMap();
 	this.optionsArray = [];
 	this.curSelected = 0;
 	this.curOption = null;
@@ -19202,8 +19200,6 @@ GameplayChangersSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 	,grpOptions: null
 	,checkboxGroup: null
 	,grpTexts: null
-	,gamemodeMap: null
-	,gamemodeArray: null
 	,overlayCamera: null
 	,getOptions: function() {
 		var goption = new GameplayOption("Scroll Type","scrolltype","string","multiplicative",["multiplicative","constant"]);
@@ -19249,8 +19245,6 @@ GameplayChangersSubstate.prototype = $extend(MusicBeatSubstate.prototype,{
 		option.maxValue = 5;
 		option.changeValue = 0.1;
 		option.displayFormat = "%vX";
-		this.optionsArray.push(option);
-		var option = new GameplayOption("Game Mode","gamemode","string","none",this.gamemodeArray);
 		this.optionsArray.push(option);
 		var option = new GameplayOption("Modchart","modcharttype","string","none",["none","wave note","fade note","random flip scroll","random direction scroll "]);
 		this.optionsArray.push(option);
@@ -19774,7 +19768,7 @@ HealthIcon.prototype = $extend(flixel_FlxSprite.prototype,{
 						tmp = atlas;
 					} catch( _g ) {
 						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + name + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+						haxe_Log.trace("Broken Sparrow Atlas of \"" + name + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 						var this1 = dge_backend_CacheTools.cacheAtlas;
 						var key = Paths.currentModDirectory + name + Paths.darkModeReturn();
 						this1.h[key] = null;
@@ -20719,7 +20713,7 @@ MainMenuState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g2 ) {
 					haxe_NativeStackTrace.lastError = _g2;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this3 = dge_backend_CacheTools.cacheAtlas;
 					var key3 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this3.h[key3] = null;
@@ -21455,7 +21449,7 @@ MenuCharacter.prototype = $extend(flixel_FlxSprite.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -21517,7 +21511,7 @@ MenuCharacter.prototype = $extend(flixel_FlxSprite.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -21705,7 +21699,6 @@ var Note = function(strumTime,noteData,prevNote,sustainNote,inEditor,mustPress,g
 	this.tooLate = false;
 	this.canBeHit = false;
 	this.noteData = 0;
-	this.isDad = false;
 	this.mustPress = false;
 	this.strumTime = 0;
 	this.extraData = new haxe_ds_StringMap();
@@ -21791,7 +21784,6 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 	extraData: null
 	,strumTime: null
 	,mustPress: null
-	,isDad: null
 	,noteData: null
 	,canBeHit: null
 	,tooLate: null
@@ -22139,7 +22131,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + blahblah + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + blahblah + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -22165,7 +22157,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 					defaultSkin = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -22195,7 +22187,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 						tmp = atlas;
 					} catch( _g ) {
 						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 						var this1 = dge_backend_CacheTools.cacheAtlas;
 						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
 						this1.h[key] = null;
@@ -22823,7 +22815,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
 					var e = haxe_Exception.caught(_g1).unwrap();
-					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1453, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1452, className : "Note", methodName : "setConfig"});
 				}
 			} else {
 				try {
@@ -22838,7 +22830,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g4 ) {
 					haxe_NativeStackTrace.lastError = _g4;
 					var e1 = haxe_Exception.caught(_g4).unwrap();
-					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1464, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1463, className : "Note", methodName : "setConfig"});
 					dge_backend_CacheTools.jsonParse.h[name] = { };
 				}
 			}
@@ -22893,7 +22885,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + value + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + value + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + value + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -22928,7 +22920,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + value + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + value + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + value + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -23192,7 +23184,7 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 				skins = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + skin + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + skin + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + skin + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -23217,7 +23209,7 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 					skins = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "noteSplashes" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "noteSplashes" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "noteSplashes" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -23591,7 +23583,7 @@ Paths.getSparrowAtlas = function(key,library) {
 			return atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 			this1.h[key1] = null;
@@ -23615,7 +23607,7 @@ Paths.getPackerAtlas = function(key,library) {
 			return atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+			haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 			var this1 = dge_backend_CacheTools.cachePackerAtlas;
 			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 			this1.h[key1] = null;
@@ -23664,7 +23656,7 @@ Paths.returnGraphic = function(key,library) {
 			this1.h[key1] = Paths.currentTrackedAssets.h[path];
 			return Paths.currentTrackedAssets.h[path];
 		}
-		haxe_Log.trace("Missing image asset: " + key + ".",{ fileName : "source/Paths.hx", lineNumber : 550, className : "Paths", methodName : "returnGraphic"});
+		haxe_Log.trace("Missing image asset: " + key + ".",{ fileName : "source/Paths.hx", lineNumber : 549, className : "Paths", methodName : "returnGraphic"});
 		var this1 = dge_backend_CacheTools.cacheImage;
 		var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 		this1.h[key1] = null;
@@ -23818,13 +23810,6 @@ var PauseSubState = function() {
 	this.practiceText.updateHitbox();
 	this.practiceText.set_visible(PlayState.instance.practiceMode);
 	this.add(this.practiceText);
-	this.bothsideTxt = new flixel_text_FlxText(20,153,0,PlayState.instance.gamemode.toUpperCase() + " MODE",32);
-	this.bothsideTxt.scrollFactor.set();
-	this.bothsideTxt.setFormat("assets/fonts/" + "vcr.ttf",32);
-	this.bothsideTxt.set_x(flixel_FlxG.width - (this.bothsideTxt.get_width() + 20));
-	this.bothsideTxt.updateHitbox();
-	this.bothsideTxt.set_visible(PlayState.instance.gamemode != "none");
-	this.add(this.bothsideTxt);
 	var chartingText = new flixel_text_FlxText(20,116,0,"CHARTING MODE",32);
 	chartingText.scrollFactor.set();
 	chartingText.setFormat("assets/fonts/" + "vcr.ttf",32);
@@ -23880,7 +23865,6 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 	,curSelected: null
 	,pauseMusic: null
 	,practiceText: null
-	,bothsideTxt: null
 	,skipTimeText: null
 	,skipTimeTracker: null
 	,curTime: null
@@ -23973,9 +23957,9 @@ PauseSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 							Chance = 50;
 						}
 						if(flixel_FlxG.random.float(0,100) < Chance) {
-							haxe_Log.trace("PAUSE MENU REFUSE CHANGE DIFFICULT BECAUSE YOU DIDT GAVE A JSON FILE",{ fileName : "source/PauseSubState.hx", lineNumber : 245, className : "PauseSubState", methodName : "update"});
+							haxe_Log.trace("PAUSE MENU REFUSE CHANGE DIFFICULT BECAUSE YOU DIDT GAVE A JSON FILE",{ fileName : "source/PauseSubState.hx", lineNumber : 236, className : "PauseSubState", methodName : "update"});
 						} else {
-							haxe_Log.trace("PAUSE MENU HAS BEEN CRASHED BECAUSE OF MISSING SONG DATA",{ fileName : "source/PauseSubState.hx", lineNumber : 247, className : "PauseSubState", methodName : "update"});
+							haxe_Log.trace("PAUSE MENU HAS BEEN CRASHED BECAUSE OF MISSING SONG DATA",{ fileName : "source/PauseSubState.hx", lineNumber : 238, className : "PauseSubState", methodName : "update"});
 						}
 						this.close();
 					}
@@ -24310,7 +24294,6 @@ var PlayState = function(TransIn,TransOut) {
 	this.hintColorStrums = -65536;
 	this.showHintPlayableField = true;
 	this.playableField = [];
-	this.fieldNameAsPlayer = "";
 	this.oldTransitionNotes = false;
 	this.mergeHealthColor = false;
 	this.colorOrder = [];
@@ -24339,7 +24322,6 @@ var PlayState = function(TransIn,TransOut) {
 	this.practiceMode = false;
 	this.multNote = 1;
 	this.modcharttype = "none";
-	this.gamemode = "none";
 	this.healthdrain = false;
 	this.cpuControlled = false;
 	this.instakillOnMiss = false;
@@ -24517,7 +24499,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,instakillOnMiss: null
 	,cpuControlled: null
 	,healthdrain: null
-	,gamemode: null
 	,modcharttype: null
 	,multNote: null
 	,practiceMode: null
@@ -24591,7 +24572,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,colorOrder: null
 	,mergeHealthColor: null
 	,oldTransitionNotes: null
-	,fieldNameAsPlayer: null
 	,playableField: null
 	,showHintPlayableField: null
 	,hintColorStrums: null
@@ -24662,7 +24642,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.practiceMode = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"practice") && ClientPrefs.gameplaySettings.h["practice"];
 		this.cpuControlled = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"botplay") && ClientPrefs.gameplaySettings.h["botplay"];
 		this.healthdrain = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"healthdrain") && ClientPrefs.gameplaySettings.h["healthdrain"];
-		this.gamemode = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"gamemode") ? ClientPrefs.gameplaySettings.h["gamemode"] : "none";
 		this.modcharttype = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"modcharttype") ? ClientPrefs.gameplaySettings.h["modcharttype"] : "none";
 		this.multNote = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"multNote") ? ClientPrefs.gameplaySettings.h["multNote"] : 1;
 		this.disableLuaSong = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"disableLuaSong") && ClientPrefs.gameplaySettings.h["disableLuaSong"];
@@ -24934,7 +24913,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Packer Atlas of \"" + "weeb/weebTrees" + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+					haxe_Log.trace("Broken Packer Atlas of \"" + "weeb/weebTrees" + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 					var this1 = dge_backend_CacheTools.cachePackerAtlas;
 					var key = Paths.currentModDirectory + "weeb/weebTrees" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -25766,7 +25745,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		this.playbackRate = value;
 		flixel_animation_FlxAnimationController.globalSpeed = value;
-		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1763, className : "PlayState", methodName : "set_playbackRate"});
+		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1748, className : "PlayState", methodName : "set_playbackRate"});
 		Conductor.safeZoneOffset = ClientPrefs.safeFrames / 60 * 1000 * value;
 		this.setOnLuas("playbackRate",this.playbackRate);
 		return value;
@@ -26016,7 +25995,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/senpaiCrazy" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "weeb/senpaiCrazy" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "weeb/senpaiCrazy" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -26137,7 +26116,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -26241,7 +26220,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "cutscenes/stress2" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "cutscenes/stress2" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "cutscenes/stress2" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -26270,7 +26249,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						tmp = atlas;
 					} catch( _g ) {
 						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/gfTankmen" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+						haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/gfTankmen" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 						var this1 = dge_backend_CacheTools.cacheAtlas;
 						var key = Paths.currentModDirectory + "characters/gfTankmen" + Paths.darkModeReturn();
 						this1.h[key] = null;
@@ -26301,7 +26280,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "cutscenes/stressGF" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "cutscenes/stressGF" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "cutscenes/stressGF" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -26343,7 +26322,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/BOYFRIEND" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/BOYFRIEND" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "characters/BOYFRIEND" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -26516,9 +26495,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(this.skipCountdown || PlayState.startOnTime > 0) {
 				this.skipArrowStartTween = true;
 			}
-			if(this.gamemode != "bothside") {
-				this.generateStaticArrows(0,!PlayState.isStoryMode && !this.skipArrowStartTween);
-			}
+			this.generateStaticArrows(0,!PlayState.isStoryMode && !this.skipArrowStartTween);
 			this.generateStaticArrows(1,!PlayState.isStoryMode && !this.skipArrowStartTween);
 			if(this.playerStrums.length > 0) {
 				var _g = 0;
@@ -26750,7 +26727,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		while(i >= 0) {
 			var daNote = this.unspawnNotes[i];
 			if(daNote.strumTime - 350 < time) {
-				if(!daNote.mustPress || daNote.mustPress && daNote.isDad) {
+				if(!daNote.mustPress) {
 					this.camZooming = true;
 				}
 				this.destroyNote(daNote);
@@ -26761,7 +26738,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		while(i >= 0) {
 			var daNote = this.notes.members[i];
 			if(daNote.strumTime - 350 < time) {
-				if(!daNote.mustPress || daNote.mustPress && daNote.isDad) {
+				if(!daNote.mustPress) {
 					this.camZooming = true;
 				}
 				this.destroyNote(daNote);
@@ -27313,108 +27290,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				targetAlpha = 0.35;
 			}
 		}
-		if(this.gamemode == "bothside") {
+		if(player == 0) {
 			var _g = 0;
 			var _g1 = maniaCount;
 			while(_g < _g1) {
 				var i = _g++;
-				var babyArrow = new StrumNote(flixel_FlxG.width * this.strumPointMiddle - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,1);
-				if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
-					babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
-				}
-				babyArrow.downScroll = ClientPrefs.downScroll;
-				if(t) {
-					babyArrow.set_alpha(0);
-					if(this.oldTransitionNotes) {
-						babyArrow.set_y(babyArrow.y + 20);
-						flixel_tweens_FlxTween.tween(babyArrow,{ y : babyArrow.y - 20, alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-					} else {
-						flixel_tweens_FlxTween.tween(babyArrow,{ alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-					}
-				} else {
-					babyArrow.set_alpha(targetAlpha);
-				}
-				this.opponentStrums.add(babyArrow);
-				if(this.isSecOpt) {
-					this.gfStrums.add(babyArrow);
-				}
-				this.playerStrums.add(babyArrow);
-				this.bothStrums.add(babyArrow);
-				this.strumLineNotes.add(babyArrow);
-				babyArrow.postAddedToGroup();
-			}
-		} else if(this.gamemode == "opponent") {
-			if(player == 0) {
-				var _g = 0;
-				var _g1 = maniaCount;
-				while(_g < _g1) {
-					var i = _g++;
-					var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,0);
-					if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
-						babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if(t) {
-						babyArrow.set_alpha(0);
-						if(this.oldTransitionNotes) {
-							babyArrow.set_y(babyArrow.y + 20);
-							flixel_tweens_FlxTween.tween(babyArrow,{ y : babyArrow.y - 20, alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-						} else {
-							flixel_tweens_FlxTween.tween(babyArrow,{ alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-						}
-					} else {
-						babyArrow.set_alpha(targetAlpha);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							babyArrow.set_x(babyArrow.x + flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						} else {
-							babyArrow.set_x(babyArrow.x - flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						}
-					}
-					this.opponentStrums.add(babyArrow);
-					this.strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
-			} else if(player == 1) {
-				var _g = 0;
-				var _g1 = maniaCount;
-				while(_g < _g1) {
-					var i = _g++;
-					var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,1);
-					if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
-						babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
-					}
-					babyArrow.downScroll = ClientPrefs.downScroll;
-					if(t) {
-						babyArrow.set_alpha(0);
-						if(this.oldTransitionNotes) {
-							babyArrow.set_y(babyArrow.y + 20);
-							flixel_tweens_FlxTween.tween(babyArrow,{ y : babyArrow.y - 20, alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-						} else {
-							flixel_tweens_FlxTween.tween(babyArrow,{ alpha : targetAlpha},1,{ ease : flixel_tweens_FlxEase.circOut, startDelay : 0.5 + 0.2 * i});
-						}
-					} else {
-						babyArrow.set_alpha(targetAlpha);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							babyArrow.set_x(babyArrow.x + flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						} else {
-							babyArrow.set_x(babyArrow.x - flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						}
-					}
-					this.playerStrums.add(babyArrow);
-					this.strumLineNotes.add(babyArrow);
-					babyArrow.postAddedToGroup();
-				}
-			}
-		} else if(player == 0) {
-			var _g = 0;
-			var _g1 = maniaCount;
-			while(_g < _g1) {
-				var i = _g++;
-				var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,0);
+				var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,0);
 				if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
 					babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 				}
@@ -27449,7 +27330,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				var _g1 = maniaCount;
 				while(_g < _g1) {
 					var i = _g++;
-					var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,0,true);
+					var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,0,true);
 					if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
 						babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 					}
@@ -27483,7 +27364,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			var _g1 = maniaCount;
 			while(_g < _g1) {
 				var i = _g++;
-				var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,1);
+				var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,1);
 				if(this.modcharttype == "random flip scroll" || this.modcharttype == "random direction scroll ") {
 					babyArrow.set_y(flixel_FlxG.height / 2 - babyArrow.get_height() / 2);
 				}
@@ -28143,7 +28024,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		if(tmp && this.canReset && !this.inCutscene && this.startedCountdown && !this.endingSong) {
 			this.health = 0;
-			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3869, className : "PlayState", methodName : "update"});
+			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3754, className : "PlayState", methodName : "update"});
 		}
 		this.doDeathCheck();
 		var noteCount = this.unspawnNotes.length;
@@ -28231,21 +28112,15 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(this.gf != null && this.gf.animation._curAnim != null && this.gf.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.gf.singDuration && StringTools.startsWith(this.gf.animation._curAnim.name,"sing")) {
 				this.gf.dance();
 			}
-			if(!this.cpuControlled) {
-				this.keyShit();
-				if(this.gamemode == "opponent" && this.boyfriend != null && this.boyfriend.animation._curAnim != null && this.boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.boyfriend.singDuration && StringTools.startsWith(this.boyfriend.animation._curAnim.name,"sing")) {
-					this.boyfriend.dance();
-				}
-				if(this.gamemode != "opponent" && this.gamemode != "bothside" && this.dad != null && this.dad.animation._curAnim != null && this.dad.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.dad.singDuration && StringTools.startsWith(this.dad.animation._curAnim.name,"sing")) {
-					this.dad.dance();
-				}
-			} else {
+			if(this.dad != null && this.dad.animation._curAnim != null && this.dad.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.dad.singDuration && StringTools.startsWith(this.dad.animation._curAnim.name,"sing")) {
+				this.dad.dance();
+			}
+			if(this.cpuControlled) {
 				if(this.boyfriend.animation._curAnim != null && this.boyfriend != null && this.boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.boyfriend.singDuration && StringTools.startsWith(this.boyfriend.animation._curAnim.name,"sing") && !StringTools.endsWith(this.boyfriend.animation._curAnim.name,"miss")) {
 					this.boyfriend.dance();
 				}
-				if(this.dad != null && this.dad.animation._curAnim != null && this.dad.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.dad.singDuration && StringTools.startsWith(this.dad.animation._curAnim.name,"sing") && !StringTools.endsWith(this.dad.animation._curAnim.name,"miss")) {
-					this.dad.dance();
-				}
+			} else {
+				this.keyShit();
 			}
 			if(this.startedCountdown) {
 				var fakeCrochet = 60 / PlayState.SONG.bpm * 1000;
@@ -28262,7 +28137,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					} else {
 						daNote.fieldTarget = "";
 						if(!daNote.mustPress) {
-							if((daNote.gfNote || daNote.secondOpponent) && _gthis.isSecOpt && !(_gthis.gamemode == "bothside" || _gthis.gamemode == "opponent")) {
+							if((daNote.gfNote || daNote.secondOpponent) && _gthis.isSecOpt) {
 								strumGroup = _gthis.gfStrums;
 							} else {
 								strumGroup = _gthis.opponentStrums;
@@ -28384,7 +28259,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						var needClip = false;
 						if(!daNote.fakeNoHit) {
 							var center = strumY + actualStrum.get_height() * actualStrum.sustainReducePoint;
-							if(actualStrum.sustainReduce && daNote.isSustainNote && (_gthis.gamemodeManager(daNote) || !daNote.ignoreNote && !daNote.canFreeze) && (!_gthis.gamemodeManager(daNote) || (daNote.wasGoodHit || daNote.prevNote.wasGoodHit && (!daNote.canBeHit || _gthis.cpuControlled)))) {
+							if(actualStrum.sustainReduce && daNote.isSustainNote && (daNote.mustPress || !daNote.ignoreNote && !daNote.canFreeze) && (!daNote.mustPress || (daNote.wasGoodHit || daNote.prevNote.wasGoodHit && (!daNote.canBeHit || _gthis.cpuControlled)))) {
 								var scaleY = daNote.scale.y * daNote.scaleMult.x;
 								var offsetY = daNote.offset.y * daNote.scaleMult.y;
 								if(daNote.flipY) {
@@ -28498,17 +28373,10 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 					var botCanHit = (daNote.isSustainNote && daNote.strumTime + daNote.offsetStrumTime < Conductor.songPosition + Conductor.safeZoneOffset * daNote.earlyHitMult || !daNote.isSustainNote && daNote.strumTime + daNote.offsetStrumTime <= Conductor.songPosition) && (daNote.strumNote != null && !daNote.strumNote.isLocked || daNote.strumNote == null);
 					var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-					var fieldCheck = noteField.length > 0 ? _gthis.playableField.length > 0 && _gthis.playableField.indexOf(noteField) != -1 : _gthis.gamemodeManager(daNote);
+					var fieldCheck = noteField.length > 0 ? _gthis.playableField.length > 0 && _gthis.playableField.indexOf(noteField) != -1 : daNote.mustPress;
 					var blockHitField = noteField.length > 0 ? !daNote.blockHit : true;
 					var botP = fieldCheck && !daNote.blockHit;
 					var botO = !fieldCheck && blockHitField;
-					if(_gthis.gamemode == "opponent") {
-						botO = !fieldCheck && !daNote.blockHit;
-						botP = fieldCheck && blockHitField;
-					} else if(_gthis.gamemode == "bothside") {
-						botO = !fieldCheck && blockHitField;
-						botP = fieldCheck && !daNote.blockHit || !daNote.mustPress;
-					}
 					var botplayHit = botP && (_gthis.cpuControlled || daNote.autoPress);
 					if(!daNote.ignoreNote && !daNote.canFreeze && botCanHit) {
 						if(botO) {
@@ -28523,7 +28391,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						if(shouldMiss && fieldCheck) {
 							_gthis.noteMiss(daNote);
 						}
-						if(!daNote.hitByOpponent && !daNote.mustPress || !daNote.wasGoodHit && daNote.mustPress && daNote.isDad) {
+						if(!daNote.hitByOpponent && !daNote.mustPress) {
 							_gthis.camZooming = true;
 						}
 						_gthis.callOnLuas("onDespawnNote",[_gthis.notes.members.indexOf(daNote),daNote.noteData,daNote.noteType,daNote.isSustainNote]);
@@ -28800,16 +28668,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				break;
 			}
 			this.reloadHealthBarColors();
-			break;
-		case "Change Gamemode":
-			if(value1.length < 1 || value1 == null) {
-				value1 = "none";
-			}
-			if(value2.length < 1 || value2 == null) {
-				value2 = "1";
-			}
-			var cool = parseFloat(value2) | 0;
-			this.gamemodeChanger(value1,cool == 1);
 			break;
 		case "Change Scroll Speed":
 			if(this.songSpeedType == "constant") {
@@ -29615,7 +29473,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				if(isNaN(percent)) {
 					percent = 0;
 				}
-				Highscore.saveScore(PlayState.SONG.song + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.songScore,PlayState.storyDifficulty,percent);
+				Highscore.saveScore(PlayState.SONG.song,this.songScore,PlayState.storyDifficulty,percent);
 			}
 			this.set_playbackRate(1);
 			if(PlayState.chartingMode) {
@@ -29645,7 +29503,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					if(!(Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"practice") && ClientPrefs.gameplaySettings.h["practice"]) && !(Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"botplay") && ClientPrefs.gameplaySettings.h["botplay"])) {
 						StoryMenuState.weekCompleted.h[WeekData.weeksList[PlayState.storyWeek]] = true;
 						if(PlayState.SONG.validScore) {
-							Highscore.saveWeekScore(WeekData.getWeekFileName() + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),PlayState.campaignScore,PlayState.storyDifficulty);
+							Highscore.saveWeekScore(WeekData.getWeekFileName(),PlayState.campaignScore,PlayState.storyDifficulty);
 						}
 						flixel_FlxG.save.data.weekCompleted = StoryMenuState.weekCompleted;
 						flixel_FlxG.save.flush();
@@ -29653,12 +29511,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					PlayState.changedDifficulty = false;
 				} else {
 					var difficulty = CoolUtil.getDifficultyFilePath();
-					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 4983, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 4849, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.storyPlaylist[0];
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
 					var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 4984, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 4850, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.SONG.song;
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
@@ -29694,7 +29552,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						if(Chance == null) {
 							Chance = 50;
 						}
-						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 5017, className : "PlayState", methodName : "endSong"});
+						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 4883, className : "PlayState", methodName : "endSong"});
 						if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 							CustomFadeTransition.nextCamera = null;
 						}
@@ -29705,7 +29563,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 				}
 			} else {
-				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 5028, className : "PlayState", methodName : "endSong"});
+				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 4894, className : "PlayState", methodName : "endSong"});
 				PlayState.cancelMusicFadeTween();
 				if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 					CustomFadeTransition.nextCamera = null;
@@ -29728,7 +29586,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.achievementObj = new AchievementObject(achieve,this.camOther);
 		this.achievementObj.onFinish = $bind(this,this.achievementEnd);
 		this.add(this.achievementObj);
-		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 5052, className : "PlayState", methodName : "startAchievement"});
+		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 4918, className : "PlayState", methodName : "startAchievement"});
 	}
 	,achievementEnd: function() {
 		this.achievementObj = null;
@@ -30008,11 +29866,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(!this.boyfriend.stunned && this.generatedMusic && !this.endingSong) {
 				if(this.playableField.length < 1) {
 					var spr = this.playerStrums.members[key % this.playerStrums.length];
-					if(this.gamemode == "opponent") {
-						spr = this.opponentStrums.members[key % this.opponentStrums.length];
-					} else if(this.gamemode == "bothside") {
-						spr = this.bothStrums.members[key % this.bothStrums.length];
-					}
 					if(spr != null && !spr.isLocked) {
 						spr.playAnim("pressed");
 						spr.resetAnim = 0;
@@ -30026,11 +29879,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						var spr = null;
 						if(field == "") {
 							spr = this.playerStrums.members[key % this.playerStrums.length];
-							if(this.gamemode == "opponent") {
-								spr = this.opponentStrums.members[key % this.opponentStrums.length];
-							} else if(this.gamemode == "bothside") {
-								spr = this.bothStrums.members[key % this.bothStrums.length];
-							}
 						} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
 							spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
 						}
@@ -30101,11 +29949,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		if(!this.cpuControlled && this.startedCountdown && !this.paused && key > -1) {
 			if(this.playableField.length < 1) {
 				var spr = this.playerStrums.members[key % this.playerStrums.length];
-				if(this.gamemode == "opponent") {
-					spr = this.opponentStrums.members[key % this.opponentStrums.length];
-				} else if(this.gamemode == "bothside") {
-					spr = this.bothStrums.members[key % this.bothStrums.length];
-				}
 				if(spr != null && !spr.isLocked) {
 					spr.playAnim("static");
 					spr.resetAnim = 0;
@@ -30119,11 +29962,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					var spr = null;
 					if(field == "") {
 						spr = this.playerStrums.members[key % this.playerStrums.length];
-						if(this.gamemode == "opponent") {
-							spr = this.opponentStrums.members[key % this.opponentStrums.length];
-						} else if(this.gamemode == "bothside") {
-							spr = this.bothStrums.members[key % this.bothStrums.length];
-						}
 					} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
 						spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
 					}
@@ -30146,7 +29984,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			return false;
 		}
 		var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-		var fieldCheck = noteField.length > 0 ? this.playableField.length > 0 && this.playableField.indexOf(noteField) != -1 : this.gamemodeManager(daNote);
+		var fieldCheck = noteField.length > 0 ? this.playableField.length > 0 && this.playableField.indexOf(noteField) != -1 : daNote.mustPress;
 		var allowedPress = fieldCheck && !daNote.blockHit;
 		if(!daNote.mustPress && noteField.length < 1) {
 			allowedPress = fieldCheck && !daNote.ignoreNote;
@@ -30249,13 +30087,8 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				if(achieve != null) {
 					this.startAchievement(achieve);
 				}
-			} else {
-				if(this.gamemode != "opponent" && this.boyfriend.animation._curAnim != null && this.boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.boyfriend.singDuration && StringTools.startsWith(this.boyfriend.animation._curAnim.name,"sing") && !StringTools.endsWith(this.boyfriend.animation._curAnim.name,"miss")) {
-					this.boyfriend.dance();
-				}
-				if((this.gamemode == "opponent" || this.gamemode == "bothside") && this.dad.animation._curAnim != null && this.dad.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.dad.singDuration && StringTools.startsWith(this.dad.animation._curAnim.name,"sing") && !StringTools.endsWith(this.dad.animation._curAnim.name,"miss")) {
-					this.dad.dance();
-				}
+			} else if(this.boyfriend.animation._curAnim != null && this.boyfriend.holdTimer > Conductor.stepCrochet * (0.0011 / flixel_FlxG.sound.music._pitch) * this.boyfriend.singDuration && StringTools.startsWith(this.boyfriend.animation._curAnim.name,"sing") && !StringTools.endsWith(this.boyfriend.animation._curAnim.name,"miss")) {
+				this.boyfriend.dance();
 			}
 		}
 		if(ClientPrefs.controllerMode && gamepad != null || this.strumsBlocked.indexOf(true) != -1) {
@@ -30358,18 +30191,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,noteMiss: function(daNote) {
 		var _gthis = this;
 		this.notes.forEachAlive(function(note) {
-			if(daNote != note && (_gthis.gamemode != "opponent" ? _gthis.gamemode == "bothside" ? true : daNote.mustPress : !daNote.mustPress) && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs(daNote.strumTime + daNote.offsetStrumTime - (note.strumTime + note.offsetStrumTime)) < 1) {
+			if(daNote != note && daNote.mustPress && daNote.noteData == note.noteData && daNote.isSustainNote == note.isSustainNote && Math.abs(daNote.strumTime + daNote.offsetStrumTime - (note.strumTime + note.offsetStrumTime)) < 1) {
 				_gthis.destroyNote(daNote);
 			}
 		});
 		this.combo = 0;
-		if(!daNote.mustPress || daNote.isDad) {
-			if(this.healthdrain) {
-				this.health += daNote.missHealth * this.healthLoss;
-			}
-		} else {
-			this.health -= daNote.missHealth * this.healthLoss;
-		}
+		this.health -= daNote.missHealth * this.healthLoss;
 		if(this.instakillOnMiss) {
 			this.vocals.set_volume(0);
 			this.doDeathCheck(true);
@@ -30382,9 +30209,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.totalPlayed++;
 		this.RecalculateRating(true);
 		var char = this.boyfriend;
-		if(!daNote.mustPress || daNote.isDad) {
-			char = this.dad;
-		}
 		if(daNote.gfNote) {
 			char = this.gf;
 		}
@@ -30410,9 +30234,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			return;
 		}
 		var char = this.boyfriend;
-		if(this.gamemode == "opponent") {
-			char = this.dad;
-		}
 		if(!this.boyfriend.stunned) {
 			this.health -= 0.05 * this.healthLoss;
 			if(this.instakillOnMiss) {
@@ -30437,23 +30258,16 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			}
 			this.vocals.set_volume(0);
 		}
-		this.callOnLuas(this.gamemode == "opponent" ? "opponentNoteMissPress" : "noteMissPress",[direction]);
+		this.callOnLuas("noteMissPress",[direction]);
 	}
 	,opponentNoteHit: function(note) {
 		if(!note.hitByOpponent && !note.wasGoodHit) {
-			var noteDiff = Math.abs(note.strumTime + note.offsetStrumTime - Conductor.songPosition + ClientPrefs.ratingOffset);
-			var daRating = Conductor.judgeNote(note,noteDiff / this.playbackRate);
 			if(this.healthdrain) {
-				if(this.gamemode != "opponent") {
-					if(this.health > note.hitHealth * this.healthDrainMult) {
-						this.health -= note.hitHealth * this.healthDrainMult;
-					} else {
-						this.health = 0.001;
-					}
+				if(this.health > note.hitHealth * this.healthDrainMult) {
+					this.health -= note.hitHealth * this.healthDrainMult;
+				} else {
+					this.health = 0.001;
 				}
-			}
-			if(this.gamemode == "opponent") {
-				this.health += note.hitHealth * this.healthDrainMult;
 			}
 			if(!note.noteSplashData.disabled && !note.isSustainNote && !note.fakeNoHit || note.forceNoteSplash) {
 				this.spawnNoteSplashOnNote(note,note.mustPress);
@@ -30462,7 +30276,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			var invalidChars = new EReg("[~&\\\\;:<>#]","");
 			var hideChars = new EReg("[.,'\"%?!]","");
 			var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-			if(hideChars.split(path1).join("").toLowerCase() != "tutorial" && (!note.mustPress || note.mustPress && note.isDad)) {
+			if(hideChars.split(path1).join("").toLowerCase() != "tutorial" && !note.mustPress) {
 				this.camZooming = true;
 			}
 			if(!note.noAnimation) {
@@ -30478,12 +30292,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						this.gf.playAnim(animToPlay + animSuffix,true,false,0,note.isSustainNote);
 						this.gf.holdTimer = 0;
 					}
-				} else if(!note.mustPress) {
+				} else {
 					this.dad.playAnim(animToPlay + animSuffix,true,false,0,note.isSustainNote);
 					this.dad.holdTimer = 0;
-				} else {
-					this.boyfriend.playAnim(animToPlay + animSuffix,true,false,0,note.isSustainNote);
-					this.boyfriend.holdTimer = 0;
 				}
 				if(note.noteType == "Hey!") {
 					if(note.mustPress) {
@@ -30531,7 +30342,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(noteField.length > 0) {
 				this.callOnLuas("fieldNoteHit",[noteField,this.notes.members.indexOf(note),Math.abs(note.noteData),note.noteType,note.isSustainNote]);
 			} else {
-				this.callOnLuas(note.mustPress ? "goodNoteHit" : "opponentNoteHit",[this.notes.members.indexOf(note),Math.abs(note.noteData),note.noteType,note.isSustainNote]);
+				this.callOnLuas("opponentNoteHit",[this.notes.members.indexOf(note),Math.abs(note.noteData),note.noteType,note.isSustainNote]);
 			}
 			if(!note.holdCoverData.disabled && ClientPrefs.holdCoverOpt && !note.fakeNoHit && note.playStrumAnim) {
 				this.spawnHoldCover(note);
@@ -30590,29 +30401,16 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(ClientPrefs.hitsoundVolume > 0 && !note.hitsoundDisabled || note.forceHitsound) {
 				flixel_FlxG.sound.play(Paths.sound(note.hitsound),!note.forceHitsound ? ClientPrefs.hitsoundVolume : 1.0);
 			}
-			if(note.hitCausesMiss && this.gamemode != "opponent") {
+			if(note.hitCausesMiss) {
 				this.noteMiss(note);
 				if(!note.noteSplashData.disabled && !note.isSustainNote && !note.fakeNoHit || note.forceNoteSplash) {
 					this.spawnNoteSplashOnNote(note,note.mustPress);
 				}
 				if(!note.noMissAnimation) {
 					if(note.noteType == "Hurt Note") {
-						if(!note.isDad) {
-							if(this.gamemode == "bothside" && !note.mustPress || this.gamemode == "opponent") {
-								if(this.dad.animation.exists("hurt")) {
-									this.dad.playAnim("hurt",true,false,0,note.isSustainNote);
-									this.dad.specialAnim = true;
-								} else if(this.boyfriend.animation.exists("hurt")) {
-									this.boyfriend.playAnim("hurt",true,false,0,note.isSustainNote);
-									this.boyfriend.specialAnim = true;
-								}
-							} else if(this.boyfriend.animation.exists("hurt")) {
-								this.boyfriend.playAnim("hurt",true,false,0,note.isSustainNote);
-								this.boyfriend.specialAnim = true;
-							} else if(this.dad.animation.exists("hurt")) {
-								this.dad.playAnim("hurt",true,false,0,note.isSustainNote);
-								this.dad.specialAnim = true;
-							}
+						if(this.boyfriend.animation.exists("hurt")) {
+							this.boyfriend.playAnim("hurt",true,false,0,note.isSustainNote);
+							this.boyfriend.specialAnim = true;
 						}
 					}
 				}
@@ -30630,25 +30428,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(!note.isSustainNote && !note.ratingDisabled) {
 				this.popUpScore(note);
 			}
-			if(!note.mustPress || note.mustPress && note.isDad) {
-				var path = PlayState.SONG.song;
-				var invalidChars = new EReg("[~&\\\\;:<>#]","");
-				var hideChars = new EReg("[.,'\"%?!]","");
-				var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-				if(hideChars.split(path1).join("").toLowerCase() != "tutorial") {
-					this.camZooming = true;
-				}
-				if(this.healthdrain) {
-					if(this.health > note.hitHealth * this.healthDrainMult) {
-						this.health -= note.hitHealth * this.healthDrainMult;
-					} else {
-						this.health = 0.001;
-					}
-				}
-			}
-			if(note.mustPress && !note.isDad) {
-				this.health += note.hitHealth * this.healthGain;
-			}
+			this.health += note.hitHealth * this.healthGain;
 			if(!note.noAnimation) {
 				var animToPlay = this.singAnimations[Math.abs(note.noteData) | 0];
 				if(note.gfNote) {
@@ -30656,34 +30436,20 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						this.gf.playAnim(animToPlay + note.animSuffix,true,false,0,note.isSustainNote);
 						this.gf.holdTimer = 0;
 					}
-				} else if(!note.isDad) {
-					if(this.gamemode == "opponent" || this.gamemode == "bothside" && !note.mustPress) {
-						this.dad.playAnim(animToPlay + note.animSuffix,true,false,0,note.isSustainNote);
-						this.dad.holdTimer = 0;
-					} else {
-						this.boyfriend.playAnim(animToPlay + note.animSuffix,true,false,0,note.isSustainNote);
-						this.boyfriend.holdTimer = 0;
-					}
 				} else {
-					this.dad.playAnim(animToPlay + note.animSuffix,true,false,0,note.isSustainNote);
-					this.dad.holdTimer = 0;
+					this.boyfriend.playAnim(animToPlay + note.animSuffix,true,false,0,note.isSustainNote);
+					this.boyfriend.holdTimer = 0;
 				}
 				if(note.noteType == "Hey!") {
-					if(!note.isDad && !note.mustPress) {
-						if(Object.prototype.hasOwnProperty.call(this.boyfriend.animOffsets.h,"hey")) {
-							this.boyfriend.playAnim("hey",true,false,0,note.isSustainNote);
-							this.boyfriend.specialAnim = true;
-							this.boyfriend.heyTimer = 0.6;
-						}
-						if(this.gf != null && Object.prototype.hasOwnProperty.call(this.gf.animOffsets.h,"cheer")) {
-							this.gf.playAnim("cheer",true);
-							this.gf.specialAnim = true;
-							this.gf.heyTimer = 0.6;
-						}
-					} else if(Object.prototype.hasOwnProperty.call(this.dad.animOffsets.h,"hey")) {
-						this.dad.playAnim("hey",true);
-						this.dad.specialAnim = true;
-						this.dad.heyTimer = 0.6;
+					if(Object.prototype.hasOwnProperty.call(this.boyfriend.animOffsets.h,"hey")) {
+						this.boyfriend.playAnim("hey",true,false,0,note.isSustainNote);
+						this.boyfriend.specialAnim = true;
+						this.boyfriend.heyTimer = 0.6;
+					}
+					if(this.gf != null && Object.prototype.hasOwnProperty.call(this.gf.animOffsets.h,"cheer")) {
+						this.gf.playAnim("cheer",true);
+						this.gf.specialAnim = true;
+						this.gf.heyTimer = 0.6;
 					}
 				}
 			}
@@ -30743,7 +30509,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(noteField.length > 0) {
 				this.callOnLuas("fieldNoteHit",[noteField,this.notes.members.indexOf(note),leData,leType,isSus]);
 			} else {
-				this.callOnLuas(!note.mustPress || note.isDad ? "opponentNoteHit" : "goodNoteHit",[this.notes.members.indexOf(note),leData,leType,isSus]);
+				this.callOnLuas("goodNoteHit",[this.notes.members.indexOf(note),leData,leType,isSus]);
 			}
 			if(!note.holdCoverData.disabled && ClientPrefs.holdCover && !note.fakeNoHit && note.playStrumAnim) {
 				this.spawnHoldCover(note);
@@ -31437,12 +31203,8 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					obj.destroy();
 					obj = null;
 				}
-				if(this.gamemode != "bothside") {
-					this.generateStaticArrows(0,t2);
-					this.generateStaticArrows(1,t);
-				} else {
-					this.generateStaticArrows(1,t);
-				}
+				this.generateStaticArrows(0,t2);
+				this.generateStaticArrows(1,t);
 				var _g = 0;
 				var _g1 = this.playerStrums.length;
 				while(_g < _g1) {
@@ -31479,79 +31241,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.callOnLuas("onChangeOpponent",[value,t,t2]);
 			}
 		}
-	}
-	,gamemodeChanger: function(name,t) {
-		if(t == null) {
-			t = true;
-		}
-		if(name == null) {
-			name = "none";
-		}
-		while(this.opponentStrums.length > 0) {
-			var obj = this.opponentStrums.members[0];
-			obj.kill();
-			this.opponentStrums.remove(obj,true);
-			this.strumLineNotes.remove(obj,true);
-			obj.destroy();
-			obj = null;
-		}
-		while(this.playerStrums.length > 0) {
-			var obj = this.playerStrums.members[0];
-			obj.kill();
-			this.playerStrums.remove(obj,true);
-			this.strumLineNotes.remove(obj,true);
-			obj.destroy();
-			obj = null;
-		}
-		while(this.gfStrums.length > 0) {
-			var obj = this.gfStrums.members[0];
-			obj.kill();
-			this.gfStrums.remove(obj,true);
-			this.strumLineNotes.remove(obj,true);
-			obj.destroy();
-			obj = null;
-		}
-		if(this.gamemode != name) {
-			this.gamemode = name;
-		}
-		if(this.gamemode != "bothside") {
-			this.generateStaticArrows(0,t);
-		}
-		this.generateStaticArrows(1,t);
-		var _g = 0;
-		var _g1 = dge_backend_EKUtil.noteAnimIndex.length;
-		while(_g < _g1) {
-			var i = _g++;
-			this.setOnLuas("defaultPlayerStrumX" + i,0);
-			this.setOnLuas("defaultPlayerStrumY" + i,0);
-			if(this.playerStrums.length > 0 && i < this.playerStrums.length) {
-				this.setOnLuas("defaultPlayerStrumX" + i,this.playerStrums.members[i].x);
-				this.setOnLuas("defaultPlayerStrumY" + i,this.playerStrums.members[i].y - (this.oldTransitionNotes ? 20 : 0));
-			}
-		}
-		var _g = 0;
-		var _g1 = dge_backend_EKUtil.noteAnimIndex.length;
-		while(_g < _g1) {
-			var i = _g++;
-			this.setOnLuas("defaultOpponentStrumX" + i,0);
-			this.setOnLuas("defaultOpponentStrumY" + i,0);
-			if(this.opponentStrums.length > 0 && i < this.opponentStrums.length) {
-				this.setOnLuas("defaultOpponentStrumX" + i,this.opponentStrums.members[i].x);
-				this.setOnLuas("defaultOpponentStrumY" + i,this.opponentStrums.members[i].y - (this.oldTransitionNotes ? 20 : 0));
-			}
-		}
-		var _g = 0;
-		var _g1 = dge_backend_EKUtil.noteAnimIndex.length;
-		while(_g < _g1) {
-			var i = _g++;
-			this.setOnLuas("defaultGfStrumX" + i,0);
-			this.setOnLuas("defaultGfStrumY" + i,0);
-			if(this.gfStrums.length > 0 && i < this.gfStrums.length) {
-				this.setOnLuas("defaultGfStrumX" + i,this.gfStrums.members[i].x);
-				this.setOnLuas("defaultGfStrumY" + i,this.gfStrums.members[i].y - (this.oldTransitionNotes ? 20 : 0));
-			}
-		}
-		this.callOnLuas("onChangeGamemode",[this.gamemode,t]);
 	}
 	,createStrum: function(tag,data,camera,sfX,sfY,downScroll,player,gf) {
 		if(gf == null) {
@@ -31600,7 +31289,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				var _g1 = data;
 				while(_g < _g1) {
 					var i = _g++;
-					var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * (Math.min(flixel_FlxG.width,960) / 960) * 2 + Note.get_swagWidth() * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,player ? 1 : 0,gf);
+					var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * (Math.min(flixel_FlxG.width,960) / 960) * 2 + Note.get_swagWidth() * (Math.min(flixel_FlxG.width,960) / 960) * i,this.strumLine.y,i,player ? 1 : 0,gf);
 					babyArrow.scrollFactor.set(sfX,sfY);
 					babyArrow.downScroll = downScroll;
 					babyArrow.postAddedToGroup();
@@ -31779,7 +31468,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.customCameraZoomMap.h[name] = zoom;
 			}
 		} else {
-			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 7019, className : "PlayState", methodName : "addCamera"});
+			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 6739, className : "PlayState", methodName : "addCamera"});
 		}
 	}
 	,remCamera: function(name) {
@@ -31805,7 +31494,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				delete(_this.h[name]);
 			}
 		} else {
-			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 7032, className : "PlayState", methodName : "remCamera"});
+			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 6752, className : "PlayState", methodName : "remCamera"});
 		}
 	}
 	,set_privateData: function(value) {
@@ -31814,18 +31503,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			return value;
 		}
 		return this.privateData;
-	}
-	,gamemodeManager: function(note) {
-		if(note != null) {
-			if(this.gamemode == "opponent") {
-				return !note.mustPress;
-			} else if(this.gamemode == "bothside") {
-				return true;
-			} else {
-				return note.mustPress;
-			}
-		}
-		return false;
 	}
 	,freezeNote: function(second,destroy,songPos) {
 		if(destroy == null) {
@@ -31971,6 +31648,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.set_playableField([value]);
 		return value;
 	}
+	,get_fieldNameAsPlayer: function() {
+		return this.playableField[0];
+	}
 	,set_playableField: function(value) {
 		var ret = this.callOnLuas("onFieldHint",[value],false);
 		if(ret != FunkinLua.Function_Stop) {
@@ -31991,25 +31671,13 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 							}
 							if(field == "") {
 								var strumTarget = this.playerStrums;
-								if(this.gamemode == "opponent") {
-									strumTarget = this.opponentStrums;
-								}
-								if(this.gamemode == "bothside") {
-									strumTarget = this.strumLineNotes;
-								}
 								if(strumTarget != null) {
 									var _g2 = 0;
 									var _g3 = strumTarget.members;
 									while(_g2 < _g3.length) {
 										var spr = _g3[_g2];
 										++_g2;
-										var oriColor = spr.color;
-										var oriAlpha = spr.alpha;
-										var Value = Math.round(oriAlpha * 255);
-										oriColor &= 16777215;
-										oriColor |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 24;
-										spr.set_color(this.hintColorStrums);
-										flixel_tweens_FlxTween.color(spr,1,spr.color,oriColor,{ ease : flixel_tweens_FlxEase.quadOut});
+										spr.fieldHintAlpha = 1;
 									}
 								}
 							} else {
@@ -32023,25 +31691,13 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 									while(_g4 < _g5.length) {
 										var spr1 = _g5[_g4];
 										++_g4;
-										var oriColor1 = spr1.color;
-										var oriAlpha1 = spr1.alpha;
-										var Value1 = Math.round(oriAlpha1 * 255);
-										oriColor1 &= 16777215;
-										oriColor1 |= (Value1 > 255 ? 255 : Value1 < 0 ? 0 : Value1) << 24;
-										spr1.set_color(this.hintColorStrums);
-										flixel_tweens_FlxTween.color(spr1,1,spr1.color,oriColor1,{ ease : flixel_tweens_FlxEase.quadOut});
+										spr1.fieldHintAlpha = 1;
 									}
 								}
 							}
 						}
 					} else {
 						var strumTarget = this.playerStrums;
-						if(this.gamemode == "opponent") {
-							strumTarget = this.opponentStrums;
-						}
-						if(this.gamemode == "bothside") {
-							strumTarget = this.strumLineNotes;
-						}
 						if(strumTarget != null) {
 							var _g = 0;
 							var _g1 = strumTarget.members;
@@ -32061,12 +31717,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				}
 				if(this.playableField.indexOf("") == -1) {
 					var strumTarget = this.playerStrums;
-					if(this.gamemode == "opponent") {
-						strumTarget = this.opponentStrums;
-					}
-					if(this.gamemode == "bothside") {
-						strumTarget = this.strumLineNotes;
-					}
 					if(strumTarget != null) {
 						var _g = 0;
 						var _g1 = strumTarget.members;
@@ -32289,125 +31939,70 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		var maniaCount = dge_backend_EKUtil.getCurrentMania();
 		var maniaScale = dge_backend_EKUtil.getNoteScale(maniaCount);
-		if(this.gamemode == "bothside") {
-			if(this.strumLineNotes != null) {
-				var _g = 0;
-				var _g1 = this.strumLineNotes.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.strumLineNotes.members[i].set_x(flixel_FlxG.width * this.strumPointMiddle - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.strumLineNotes.members[i].set_y(this.strumLine.y);
+		if(this.opponentStrums != null) {
+			var _g = 0;
+			var _g1 = this.opponentStrums.length;
+			while(_g < _g1) {
+				var i = _g++;
+				this.opponentStrums.members[i].set_x((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
+				if(this.strumLine != null) {
+					this.opponentStrums.members[i].set_y(this.strumLine.y);
+				}
+				if(this.isSecOpt) {
+					var fh = this.opponentStrums.members[i];
+					fh.set_y(fh.y - this.strumYOffsetSecondOpt);
+				}
+				if(ClientPrefs.middleScroll) {
+					if(i >= maniaCount / 2) {
+						var fh1 = this.opponentStrums.members[i];
+						fh1.set_x(fh1.x + flixel_FlxG.width * this.strumMiddleDistanceOpponent);
+					} else {
+						var fh2 = this.opponentStrums.members[i];
+						fh2.set_x(fh2.x - flixel_FlxG.width * this.strumMiddleDistanceOpponent);
 					}
 				}
 			}
-		} else if(this.gamemode == "opponent") {
-			if(this.opponentStrums != null) {
-				var _g = 0;
-				var _g1 = this.opponentStrums.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.opponentStrums.members[i].set_x((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.opponentStrums.members[i].set_y(this.strumLine.y);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							var fh = this.opponentStrums.members[i];
-							fh.set_x(fh.x + flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						} else {
-							var fh1 = this.opponentStrums.members[i];
-							fh1.set_x(fh1.x - flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						}
+		}
+		if(this.isSecOpt && this.gfStrums != null) {
+			var _g = 0;
+			var _g1 = this.gfStrums.length;
+			while(_g < _g1) {
+				var i = _g++;
+				this.gfStrums.members[i].set_x((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
+				if(this.strumLine != null) {
+					this.gfStrums.members[i].set_y(this.strumLine.y);
+				}
+				if(this.isSecOpt) {
+					var fh = this.gfStrums.members[i];
+					fh.set_y(fh.y - this.strumYOffsetSecondOpt);
+				}
+				if(ClientPrefs.middleScroll) {
+					if(i >= maniaCount / 2) {
+						var fh1 = this.gfStrums.members[i];
+						fh1.set_x(fh1.x + flixel_FlxG.width * this.strumMiddleDistanceGf);
+					} else {
+						var fh2 = this.gfStrums.members[i];
+						fh2.set_x(fh2.x - flixel_FlxG.width * this.strumMiddleDistanceGf);
 					}
 				}
 			}
-			if(this.playerStrums != null) {
-				var _g = 0;
-				var _g1 = this.playerStrums.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.playerStrums.members[i].set_x((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.playerStrums.members[i].set_y(this.strumLine.y);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							var fh = this.playerStrums.members[i];
-							fh.set_x(fh.x + flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						} else {
-							var fh1 = this.playerStrums.members[i];
-							fh1.set_x(fh1.x - flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						}
-					}
+		}
+		if(this.playerStrums != null) {
+			var _g = 0;
+			var _g1 = this.playerStrums.length;
+			while(_g < _g1) {
+				var i = _g++;
+				this.playerStrums.members[i].set_x((ClientPrefs.middleScroll ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
+				if(this.strumLine != null) {
+					this.playerStrums.members[i].set_y(this.strumLine.y);
 				}
-			}
-		} else {
-			if(this.opponentStrums != null) {
-				var _g = 0;
-				var _g1 = this.opponentStrums.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.opponentStrums.members[i].set_x((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.opponentStrums.members[i].set_y(this.strumLine.y);
-					}
-					if(this.isSecOpt) {
-						var fh = this.opponentStrums.members[i];
-						fh.set_y(fh.y - this.strumYOffsetSecondOpt);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							var fh1 = this.opponentStrums.members[i];
-							fh1.set_x(fh1.x + flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						} else {
-							var fh2 = this.opponentStrums.members[i];
-							fh2.set_x(fh2.x - flixel_FlxG.width * this.strumMiddleDistanceOpponent);
-						}
-					}
-				}
-			}
-			if(this.isSecOpt && this.gfStrums != null) {
-				var _g = 0;
-				var _g1 = this.gfStrums.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.gfStrums.members[i].set_x((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointOpponent) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.gfStrums.members[i].set_y(this.strumLine.y);
-					}
-					if(this.isSecOpt) {
-						var fh = this.gfStrums.members[i];
-						fh.set_y(fh.y - this.strumYOffsetSecondOpt);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i >= maniaCount / 2) {
-							var fh1 = this.gfStrums.members[i];
-							fh1.set_x(fh1.x + flixel_FlxG.width * this.strumMiddleDistanceGf);
-						} else {
-							var fh2 = this.gfStrums.members[i];
-							fh2.set_x(fh2.x - flixel_FlxG.width * this.strumMiddleDistanceGf);
-						}
-					}
-				}
-			}
-			if(this.playerStrums != null) {
-				var _g = 0;
-				var _g1 = this.playerStrums.length;
-				while(_g < _g1) {
-					var i = _g++;
-					this.playerStrums.members[i].set_x((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * this.strumPointMiddle : flixel_FlxG.width * this.strumPointPlayer) - Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * (maniaCount / 2) + Note.get_swagWidth() * maniaScale * (Math.min(flixel_FlxG.width,960) / 960) * i);
-					if(this.strumLine != null) {
-						this.playerStrums.members[i].set_y(this.strumLine.y);
-					}
-					if(ClientPrefs.middleScroll) {
-						if(i > maniaCount / 2) {
-							var fh = this.playerStrums.members[i];
-							fh.set_x(fh.x + flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						} else {
-							var fh1 = this.playerStrums.members[i];
-							fh1.set_x(fh1.x - flixel_FlxG.width * this.strumMiddleDistancePlayer);
-						}
+				if(ClientPrefs.middleScroll) {
+					if(i > maniaCount / 2) {
+						var fh = this.playerStrums.members[i];
+						fh.set_x(fh.x + flixel_FlxG.width * this.strumMiddleDistancePlayer);
+					} else {
+						var fh1 = this.playerStrums.members[i];
+						fh1.set_x(fh1.x - flixel_FlxG.width * this.strumMiddleDistancePlayer);
 					}
 				}
 			}
@@ -32437,7 +32032,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		return name;
 	}
 	,__class__: PlayState
-	,__properties__: $extend(MusicBeatState.prototype.__properties__,{set_playableField:"set_playableField",set_fieldNameAsPlayer:"set_fieldNameAsPlayer",set_mergeHealthColor:"set_mergeHealthColor",set_playbackRate:"set_playbackRate",set_songSpeed:"set_songSpeed",set_privateData:"set_privateData"})
+	,__properties__: $extend(MusicBeatState.prototype.__properties__,{set_playableField:"set_playableField",set_fieldNameAsPlayer:"set_fieldNameAsPlayer",get_fieldNameAsPlayer:"get_fieldNameAsPlayer",set_mergeHealthColor:"set_mergeHealthColor",set_playbackRate:"set_playbackRate",set_songSpeed:"set_songSpeed",set_privateData:"set_privateData"})
 });
 var Prompt = function(promptText,defaultSelected,okCallback,cancelCallback,acceptOnDefault,option1,option2) {
 	if(acceptOnDefault == null) {
@@ -33016,9 +32611,9 @@ ResetScoreSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 			if(dge_input_device_KeyboardControls.checkKey("accept",state) || dge_input_device_GamepadControls.checkButton("accept",state)) {
 				if(this.onYes) {
 					if(this.week == -1) {
-						Highscore.resetSong(this.song + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.difficulty);
+						Highscore.resetSong(this.song,this.difficulty);
 					} else {
-						Highscore.resetWeek(WeekData.weeksList[this.week] + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.difficulty);
+						Highscore.resetWeek(WeekData.weeksList[this.week],this.difficulty);
 					}
 				}
 				flixel_FlxG.sound.play(Paths.sound("cancelMenu"),1);
@@ -33394,7 +32989,7 @@ StoryMenuState.prototype = $extend(MusicBeatState.prototype,{
 				ui_tex = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "campaign_menu_UI_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "campaign_menu_UI_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "campaign_menu_UI_assets" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -33776,7 +33371,7 @@ StoryMenuState.prototype = $extend(MusicBeatState.prototype,{
 			}});
 		}
 		StoryMenuState.lastDifficultyName = diff;
-		this.intendedScore = Highscore.getWeekScore(this.loadedWeeks[StoryMenuState.curWeek].fileName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
+		this.intendedScore = Highscore.getWeekScore(this.loadedWeeks[StoryMenuState.curWeek].fileName,this.curDifficulty);
 	}
 	,lerpScore: null
 	,intendedScore: null
@@ -33950,7 +33545,7 @@ StoryMenuState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		var fh = this.txtTracklist;
 		fh.set_x(fh.x - flixel_FlxG.width * 0.35);
-		this.intendedScore = Highscore.getWeekScore(this.loadedWeeks[StoryMenuState.curWeek].fileName + (ClientPrefs.gameplaySettings.h["gamemode"] == "none" ? "" : ClientPrefs.gameplaySettings.h["gamemode"]),this.curDifficulty);
+		this.intendedScore = Highscore.getWeekScore(this.loadedWeeks[StoryMenuState.curWeek].fileName,this.curDifficulty);
 	}
 	,__class__: StoryMenuState
 });
@@ -34100,6 +33695,7 @@ var StrumNote = function(x,y,leData,player,gf) {
 	if(gf == null) {
 		gf = false;
 	}
+	this.fieldHintAlpha = 0;
 	this.fakeStrumDownScroll = null;
 	this.fakeStrumDirection = null;
 	this.fakeStrumAlpha = null;
@@ -34163,6 +33759,7 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 	,fakeStrumAlpha: null
 	,fakeStrumDirection: null
 	,fakeStrumDownScroll: null
+	,fieldHintAlpha: null
 	,set_texture: function(value) {
 		if(value == null) {
 			value = "";
@@ -34191,6 +33788,12 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 		this.ID = this.noteData;
 	}
 	,update: function(elapsed) {
+		if(this.fieldHintAlpha > 0) {
+			this.fieldHintAlpha -= elapsed;
+			if(this.fieldHintAlpha <= 0) {
+				this.fieldHintAlpha = 0;
+			}
+		}
 		if(this.resetAnim > 0) {
 			this.resetAnim -= elapsed;
 			if(this.resetAnim <= 0) {
@@ -34337,7 +33940,7 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -34363,7 +33966,7 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 					dfr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -34393,7 +33996,7 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 						tmp = atlas;
 					} catch( _g ) {
 						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 						var this1 = dge_backend_CacheTools.cacheAtlas;
 						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
 						this1.h[key] = null;
@@ -34431,6 +34034,22 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 	,get_cameras: function() {
 		return this._cameras;
 	}
+	,draw: function() {
+		flixel_FlxSprite.prototype.draw.call(this);
+		if(this.fieldHintAlpha > 0) {
+			var alphaOri = this.alpha;
+			var colorOri = this.color;
+			this.set_alpha(this.fieldHintAlpha);
+			var colorTarget = -65536;
+			if(PlayState.instance != null) {
+				colorTarget = PlayState.instance.hintColorStrums;
+			}
+			this.set_color(colorTarget);
+			flixel_FlxSprite.prototype.draw.call(this);
+			this.set_alpha(alphaOri);
+			this.set_color(colorOri);
+		}
+	}
 	,__class__: StrumNote
 	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{set_texture:"set_texture"})
 });
@@ -34454,7 +34073,7 @@ var TankmenBG = function(x,y,facingRight) {
 			tmp = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + "tankmanKilled1" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + "tankmanKilled1" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key = Paths.currentModDirectory + "tankmanKilled1" + Paths.darkModeReturn();
 			this1.h[key] = null;
@@ -34625,7 +34244,7 @@ TitleState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "logoBumpin" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "logoBumpin" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "logoBumpin" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -34663,7 +34282,7 @@ TitleState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "gfDanceTitle" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "gfDanceTitle" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "gfDanceTitle" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -34698,7 +34317,7 @@ TitleState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "titleEnter" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "titleEnter" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "titleEnter" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -40278,6 +39897,7 @@ dge_DubEnderLoader.prototype = $extend(flixel_system_FlxBasePreloader.prototype,
 		this.loadingText.set_defaultTextFormat(new openfl_text_TextFormat("_sans",20 * ratio | 0,16777215,true));
 		this.loadingText.set_text("Loading...");
 		this.loadingText.set_width(this.stage.stageWidth);
+		this.loadingText.set_selectable(false);
 		this.loadingText.set_x(10);
 		this.loadingText.set_y(this.stage.stageHeight - (40 * ratio + this.loadingText.get_textHeight()));
 		this.addChild(this.loadingText);
@@ -41505,7 +41125,7 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 				fr = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + texture + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + texture + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + texture + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -41530,7 +41150,7 @@ dge_obj_game_ComboSpr.prototype = $extend(flixel_FlxSprite.prototype,{
 					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -41625,7 +41245,7 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 				fr = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + skin + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + skin + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + skin + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -41650,7 +41270,7 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "holdCover" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "holdCover" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "holdCover" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -43537,7 +43157,7 @@ var options_BaseOptionsMenu = function() {
 			fr = atlas;
 		} catch( _g ) {
 			haxe_NativeStackTrace.lastError = _g;
-			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+			haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 			var this1 = dge_backend_CacheTools.cacheAtlas;
 			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 			this1.h[key1] = null;
@@ -43562,7 +43182,7 @@ var options_BaseOptionsMenu = function() {
 				fr = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -44692,8 +44312,9 @@ dge_states_options_TypedValueSubState.prototype = $extend(MusicBeatSubstate.prot
 			this.nextAccept -= 1;
 		}
 		if(this.nextAccept <= 0) {
-			var _this = flixel_FlxG.keys.justPressed;
-			if(_this.keyManager.checkStatusUnsafe(27,_this.status)) {
+			var _this = dge_input_Controls.instance;
+			var state = dge_input_InputState.JP;
+			if(dge_input_device_KeyboardControls.checkKey("back",state) || dge_input_device_GamepadControls.checkButton("back",state)) {
 				flixel_FlxG.sound.play(Paths.sound("cancelMenu"));
 				this.close();
 			}
@@ -44954,7 +44575,7 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 				fr = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -44979,7 +44600,7 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 					fr = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -45376,7 +44997,7 @@ editors_CharacterEditorState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Packer Atlas of \"" + "weeb/weebTrees" + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+					haxe_Log.trace("Broken Packer Atlas of \"" + "weeb/weebTrees" + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 					var this1 = dge_backend_CacheTools.cachePackerAtlas;
 					var key = Paths.currentModDirectory + "weeb/weebTrees" + Paths.darkModeReturn();
 					this1.h[key] = null;
@@ -45913,7 +45534,7 @@ editors_CharacterEditorState.prototype = $extend(MusicBeatState.prototype,{
 					tmp1 = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 425, className : "Paths", methodName : "getPackerAtlas"});
+					haxe_Log.trace("Broken Packer Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 424, className : "Paths", methodName : "getPackerAtlas"});
 					var this1 = dge_backend_CacheTools.cachePackerAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -45942,7 +45563,7 @@ editors_CharacterEditorState.prototype = $extend(MusicBeatState.prototype,{
 					tmp1 = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this1.h[key1] = null;
@@ -46460,7 +46081,7 @@ var editors_ChartingState = function(TransIn,TransOut) {
 	this.CAM_OFFSET = 360 + (Math.max(20,ClientPrefs.chartEditorGridSize) | 0) * 4;
 	this.amountSteps = 0;
 	this.curSong = "Test";
-	this.eventStuff = [["","Nothing. Yep, that's right."],["Dadbattle Spotlight","Used in Dad Battle,\nValue 1: 0/1 = ON/OFF,\n2 = Target Dad\n3 = Target BF"],["Hey!","Plays the \"Hey!\" animation from Bopeebo,\nValue 1: BF = Only Boyfriend, GF = Only Girlfriend,\nSomething else = Both.\nValue 2: Custom animation duration,\nleave it blank for 0.6s"],["Set GF Speed","Sets GF head bopping speed,\nValue 1: 1 = Normal speed,\n2 = 1/2 speed, 4 = 1/4 speed etc.\nUsed on Fresh during the beatbox parts.\n\nWarning: Value must be integer!"],["Philly Glow","Exclusive to Week 3\nValue 1: 0/1/2 = OFF/ON/Reset Gradient\n \nNo, i won't add it to other weeks."],["Kill Henchmen","For Mom's songs, don't use this please, i love them :("],["Add Camera Zoom","Used on MILF on that one \"hard\" part\nValue 1: Camera zoom add (Default: 0.015)\nValue 2: UI zoom add (Default: 0.03)\nLeave the values blank if you want to use Default."],["BG Freaks Expression","Should be used only in \"school\" Stage!"],["Trigger BG Ghouls","Should be used only in \"schoolEvil\" Stage!"],["Play Animation","Plays an animation on a Character,\nonce the animation is completed,\nthe animation changes to Idle\n\nValue 1: Animation to play.\nValue 2: Character (Dad, BF, GF)"],["Camera Follow Pos","Value 1: X\nValue 2: Y\n\nThe camera won't change the follow point\nafter using this, for getting it back\nto normal, leave both values blank."],["Alt Idle Animation","Sets a specified suffix after the idle animation name.\nYou can use this to trigger 'idle-alt' if you set\nValue 2 to -alt\n\nValue 1: Character to set (Dad, BF or GF)\nValue 2: New suffix (Leave it blank to disable)"],["Screen Shake","Value 1: Camera shake\nValue 2: HUD shake\n\nEvery value works as the following example: \"1, 0.05\".\nThe first number (1) is the duration.\nThe second number (0.05) is the intensity."],["Change Character","Value 1: Character to change (Dad, BF, GF)\nValue 2: New character's name"],["Change Scroll Speed","Value 1: Scroll Speed Multiplier (1 is default)\nValue 2: Time it takes to change fully in seconds."],["Set Property","Value 1: Variable name\nValue 2: New value"],["Change Gamemode","Value 1: Name of gamemode to change.\nValue 2: transition(1 = true 0 = false)"],["Change Second Strums","Value 1: should use 2nd strums mode(1 = true 0 = false).\nValue 2: transition(1 is true 0 is false)\n\nexample: \"1, 0\". the first number(1) is a transition for\nplayer side. The second number(0) is a disable\nopponent strums transition"],["Alert","Value1: content of alert.\nValue2: title of alert."],["Freeze Note","Freeze the notes on the screen for a duration.\nValue 1: Duration in seconds(Default 1).\nValue 2: Should destroy after freeze (1 = true 0 = false)\n(default 1)."],["SV Modifier","Modified Scroll Velocity as touch `this` event.\nValue 1: Multiple speed to move."]];
+	this.eventStuff = [["","Nothing. Yep, that's right."],["Dadbattle Spotlight","Used in Dad Battle,\nValue 1: 0/1 = ON/OFF,\n2 = Target Dad\n3 = Target BF"],["Hey!","Plays the \"Hey!\" animation from Bopeebo,\nValue 1: BF = Only Boyfriend, GF = Only Girlfriend,\nSomething else = Both.\nValue 2: Custom animation duration,\nleave it blank for 0.6s"],["Set GF Speed","Sets GF head bopping speed,\nValue 1: 1 = Normal speed,\n2 = 1/2 speed, 4 = 1/4 speed etc.\nUsed on Fresh during the beatbox parts.\n\nWarning: Value must be integer!"],["Philly Glow","Exclusive to Week 3\nValue 1: 0/1/2 = OFF/ON/Reset Gradient\n \nNo, i won't add it to other weeks."],["Kill Henchmen","For Mom's songs, don't use this please, i love them :("],["Add Camera Zoom","Used on MILF on that one \"hard\" part\nValue 1: Camera zoom add (Default: 0.015)\nValue 2: UI zoom add (Default: 0.03)\nLeave the values blank if you want to use Default."],["BG Freaks Expression","Should be used only in \"school\" Stage!"],["Trigger BG Ghouls","Should be used only in \"schoolEvil\" Stage!"],["Play Animation","Plays an animation on a Character,\nonce the animation is completed,\nthe animation changes to Idle\n\nValue 1: Animation to play.\nValue 2: Character (Dad, BF, GF)"],["Camera Follow Pos","Value 1: X\nValue 2: Y\n\nThe camera won't change the follow point\nafter using this, for getting it back\nto normal, leave both values blank."],["Alt Idle Animation","Sets a specified suffix after the idle animation name.\nYou can use this to trigger 'idle-alt' if you set\nValue 2 to -alt\n\nValue 1: Character to set (Dad, BF or GF)\nValue 2: New suffix (Leave it blank to disable)"],["Screen Shake","Value 1: Camera shake\nValue 2: HUD shake\n\nEvery value works as the following example: \"1, 0.05\".\nThe first number (1) is the duration.\nThe second number (0.05) is the intensity."],["Change Character","Value 1: Character to change (Dad, BF, GF)\nValue 2: New character's name"],["Change Scroll Speed","Value 1: Scroll Speed Multiplier (1 is default)\nValue 2: Time it takes to change fully in seconds."],["Set Property","Value 1: Variable name\nValue 2: New value"],["Change Second Strums","Value 1: should use 2nd strums mode(1 = true 0 = false).\nValue 2: transition(1 is true 0 is false)\n\nexample: \"1, 0\". the first number(1) is a transition for\nplayer side. The second number(0) is a disable\nopponent strums transition"],["Alert","Value1: content of alert.\nValue2: title of alert."],["Freeze Note","Freeze the notes on the screen for a duration.\nValue 1: Duration in seconds(Default 1).\nValue 2: Should destroy after freeze (1 = true 0 = false)\n(default 1)."],["SV Modifier","Modified Scroll Velocity as touch `this` event.\nValue 1: Multiple speed to move."]];
 	this.redos = [];
 	this.undos = [];
 	this.ignoreWarnings = false;
@@ -46747,7 +46368,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/MintEnderDragon" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/MintEnderDragon" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "characters/MintEnderDragon" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -46790,7 +46411,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/DubEnderDragon" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "characters/DubEnderDragon" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "characters/DubEnderDragon" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -49256,6 +48877,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				gfType = true;
 			}
 		}
+		var dataNote = daNoteInfo % mc;
 		var note = new Note(daStrumTime,daNoteInfo % mc,null,null,true,playerType,gfType,noteType);
 		if(daSus != null) {
 			note.sustainLength = daSus;
@@ -49399,8 +49021,8 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 			}
 		}
 		var noteDataToCheck = actualNoteData;
-		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3697, className : "editors.ChartingState", methodName : "deleteNote"});
-		if(note.noteData > -1) {
+		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3696, className : "editors.ChartingState", methodName : "deleteNote"});
+		if(noteDataToCheck > -1) {
 			var _g = 0;
 			var _g1 = this._song.notes[editors_ChartingState.curSec].sectionNotes;
 			while(_g < _g1.length) {
@@ -49497,7 +49119,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				}
 			}
 		}
-		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3803, className : "editors.ChartingState", methodName : "addNote"});
+		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3802, className : "editors.ChartingState", methodName : "addNote"});
 		if(type != null) {
 			daType = type;
 		}
@@ -50049,7 +49671,7 @@ editors_DialogueCharacterEditorState.prototype = $extend(MusicBeatState.prototyp
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "speech_bubble" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -50351,7 +49973,7 @@ editors_DialogueCharacterEditorState.prototype = $extend(MusicBeatState.prototyp
 					tmp = atlas;
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this3 = dge_backend_CacheTools.cacheAtlas;
 					var key3 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this3.h[key3] = null;
@@ -50922,7 +50544,7 @@ editors_DialogueEditorState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "speech_bubble" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "speech_bubble" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -51056,7 +50678,7 @@ editors_DialogueEditorState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -51416,7 +51038,6 @@ var editors_EditorPlayState = function(startPos) {
 	this.startOffset = 0;
 	this.generatedMusic = false;
 	this.colorOrder = [-65281,-16711681,-16711936,-65536];
-	this.gamemode = "none";
 	this.unspawnNotes = [];
 	this.startPos = startPos;
 	Conductor.songPosition = startPos - this.startOffset;
@@ -51437,7 +51058,6 @@ editors_EditorPlayState.prototype = $extend(MusicBeatState.prototype,{
 	,grpNoteSplashes: null
 	,notes: null
 	,unspawnNotes: null
-	,gamemode: null
 	,colorOrder: null
 	,generatedMusic: null
 	,vocals: null
@@ -51469,7 +51089,6 @@ editors_EditorPlayState.prototype = $extend(MusicBeatState.prototype,{
 		bg.set_color(flixel_util_FlxColor.fromHSB(flixel_FlxG.random.int(0,359),flixel_FlxG.random.float(0,0.8),flixel_FlxG.random.float(0.3,1)));
 		CoolUtil.fitBackground(bg);
 		this.add(bg);
-		this.gamemode = Object.prototype.hasOwnProperty.call(ClientPrefs.gameplaySettings.h,"gamemode") ? ClientPrefs.gameplaySettings.h["gamemode"] : "none";
 		this.keysArray = dge_backend_EKUtil.getKeybind();
 		this.bindArray = dge_backend_EKUtil.getButtonbind();
 		this.strumLine = new flixel_FlxSprite(ClientPrefs.middleScroll ? PlayState.STRUM_X_MIDDLESCROLL : PlayState.STRUM_X,50).makeGraphic(flixel_FlxG.width,10);
@@ -52265,7 +51884,7 @@ editors_EditorPlayState.prototype = $extend(MusicBeatState.prototype,{
 				this1.h[key1] = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -52432,7 +52051,7 @@ editors_EditorPlayState.prototype = $extend(MusicBeatState.prototype,{
 			var _g1 = maniaCount;
 			while(_g < _g1) {
 				var i = _g++;
-				var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * 0.5 : flixel_FlxG.width * 0.25) - swagWidth * (maniaCount / 2) + swagWidth * i,this.strumLine.y,i,0);
+				var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * 0.5 : flixel_FlxG.width * 0.25) - swagWidth * (maniaCount / 2) + swagWidth * i,this.strumLine.y,i,0);
 				babyArrow.downScroll = ClientPrefs.downScroll;
 				if(PlayState.SONG.secOpt) {
 					babyArrow.set_y(babyArrow.y - Note.get_swagWidth() / 2);
@@ -52453,7 +52072,7 @@ editors_EditorPlayState.prototype = $extend(MusicBeatState.prototype,{
 				var _g1 = maniaCount;
 				while(_g < _g1) {
 					var i = _g++;
-					var babyArrow = new StrumNote((ClientPrefs.middleScroll || this.gamemode == "bothside" ? flixel_FlxG.width * 0.5 : flixel_FlxG.width * 0.25) - swagWidth * (maniaCount / 2) + swagWidth * i,this.strumLine.y,i,0,true);
+					var babyArrow = new StrumNote((ClientPrefs.middleScroll ? flixel_FlxG.width * 0.5 : flixel_FlxG.width * 0.25) - swagWidth * (maniaCount / 2) + swagWidth * i,this.strumLine.y,i,0,true);
 					babyArrow.downScroll = ClientPrefs.downScroll;
 					babyArrow.set_y(babyArrow.y + Note.get_swagWidth() / 2);
 					if(ClientPrefs.middleScroll) {
@@ -52913,7 +52532,7 @@ editors_MenuCharacterEditorState.prototype = $extend(MusicBeatState.prototype,{
 				tmp = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this1.h[key1] = null;
@@ -53200,7 +52819,7 @@ editors_WeekEditorState.prototype = $extend(MusicBeatState.prototype,{
 				ui_tex = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "campaign_menu_UI_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "campaign_menu_UI_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "campaign_menu_UI_assets" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -130561,7 +130180,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 342848;
+	this.version = 681315;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -180697,7 +180316,7 @@ options_NoteOffsetState.prototype = $extend(MusicBeatState.prototype,{
 				tmp1 = atlas;
 			} catch( _g ) {
 				haxe_NativeStackTrace.lastError = _g;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 				this1.h[key] = null;
@@ -180743,7 +180362,7 @@ options_NoteOffsetState.prototype = $extend(MusicBeatState.prototype,{
 					tmp = atlas;
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "comboAtlas" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this3 = dge_backend_CacheTools.cacheAtlas;
 					var key2 = Paths.currentModDirectory + "comboAtlas" + Paths.darkModeReturn();
 					this3.h[key2] = null;
@@ -181277,7 +180896,7 @@ var options_NotesSubState = function() {
 				tmp = atlas;
 			} catch( _g2 ) {
 				haxe_NativeStackTrace.lastError = _g2;
-				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 				var this3 = dge_backend_CacheTools.cacheAtlas;
 				var key3 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 				this3.h[key3] = null;
@@ -181726,7 +181345,7 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 					tmp = atlas;
 				} catch( _g2 ) {
 					haxe_NativeStackTrace.lastError = _g2;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 371, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this3 = dge_backend_CacheTools.cacheAtlas;
 					var key3 = Paths.currentModDirectory + key + Paths.darkModeReturn();
 					this3.h[key3] = null;
@@ -182893,7 +182512,6 @@ ClientPrefs.gameplaySettings = (function($this) {
 	_g.h["botplay"] = false;
 	_g.h["opponentplay"] = false;
 	_g.h["multNote"] = 1;
-	_g.h["gamemode"] = "none";
 	_g.h["modcharttype"] = "none";
 	_g.h["disableLuaSong"] = false;
 	_g.h["disableLuaScript"] = false;
