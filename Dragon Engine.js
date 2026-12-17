@@ -6612,7 +6612,7 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "428";
+	app.meta.h["build"] = "430";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
@@ -31704,13 +31704,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 							while(_g < _g1.length) {
 								var spr = _g1[_g];
 								++_g;
-								var oriColor = spr.color;
-								var oriAlpha = spr.alpha;
-								var Value = Math.round(oriAlpha * 255);
-								oriColor &= 16777215;
-								oriColor |= (Value > 255 ? 255 : Value < 0 ? 0 : Value) << 24;
-								spr.set_color(this.hintColorStrums);
-								flixel_tweens_FlxTween.color(spr,1,spr.color,oriColor,{ ease : flixel_tweens_FlxEase.quadOut});
+								spr.fieldHintAlpha = 1;
 							}
 						}
 					}
@@ -130180,7 +130174,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 681315;
+	this.version = 806816;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
