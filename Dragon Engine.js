@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "430";
+	app.meta.h["build"] = "431";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.2";
+	app.meta.h["version"] = "27.0.3";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -10058,6 +10058,83 @@ CheckboxThingie.prototype = $extend(flixel_FlxSprite.prototype,{
 	,__class__: CheckboxThingie
 	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{set_daValue:"set_daValue"})
 });
+var dge_backend_EKUtil = function() { };
+$hxClasses["dge.backend.EKUtil"] = dge_backend_EKUtil;
+dge_backend_EKUtil.__name__ = "dge.backend.EKUtil";
+dge_backend_EKUtil.__properties__ = {set_colArray:"set_colArray"};
+dge_backend_EKUtil.getNoteScale = function(noteKey,sizeChange,limit) {
+	if(limit == null) {
+		limit = true;
+	}
+	if(sizeChange == null) {
+		sizeChange = 5;
+	}
+	if(noteKey <= sizeChange) {
+		return 1;
+	}
+	var size = sizeChange / noteKey;
+	if(size < 0.28 && limit) {
+		size = 0.28;
+	}
+	return size;
+};
+dge_backend_EKUtil.getCurrentMania = function() {
+	if(PlayState.SONG != null && PlayState.SONG.mania != null) {
+		return Math.min(dge_backend_EKUtil.noteAnimIndex.length,Math.max(1,PlayState.SONG.mania)) | 0;
+	}
+	return 4;
+};
+dge_backend_EKUtil.getAnimArray = function() {
+	return dge_backend_EKUtil.animIndex[dge_backend_EKUtil.getCurrentMania() - 1 % dge_backend_EKUtil.animIndex.length];
+};
+dge_backend_EKUtil.getKeybind = function() {
+	var copyArray = [];
+	var _g = 0;
+	var _g1 = dge_backend_EKUtil.controlMap[dge_backend_EKUtil.getCurrentMania() - 1 % dge_backend_EKUtil.controlMap.length];
+	while(_g < _g1.length) {
+		var key = _g1[_g];
+		++_g;
+		copyArray.push(dge_input_device_KeyboardControls.getKeybind(key));
+	}
+	return copyArray;
+};
+dge_backend_EKUtil.getButtonbind = function() {
+	var copyArray = [];
+	var _g = 0;
+	var _g1 = dge_backend_EKUtil.controlMap[dge_backend_EKUtil.getCurrentMania() - 1];
+	while(_g < _g1.length) {
+		var key = _g1[_g];
+		++_g;
+		copyArray.push(dge_input_device_GamepadControls.getButtonbind(key));
+	}
+	return copyArray;
+};
+dge_backend_EKUtil.getColorIndex = function(data) {
+	var mania = dge_backend_EKUtil.getCurrentMania() - 1;
+	var getIndex = dge_backend_EKUtil.noteAnimIndex[mania];
+	var index = getIndex[data % getIndex.length];
+	return index;
+};
+dge_backend_EKUtil.set_colArray = function(value) {
+	if(dge_backend_EKUtil.colArray != value) {
+		if(value == null || value.length < 1) {
+			value = ["purple","blue","green","red","space","yellow","purplealt","redalt","bluealt"];
+		}
+		dge_backend_EKUtil.colArray = value;
+	}
+	return value;
+};
+dge_backend_EKUtil.makecontrol = function(k,dirs) {
+	var prefix = k == 4 ? "note_" : "note_" + k + "K_";
+	var _g = [];
+	var _g1 = 0;
+	while(_g1 < dirs.length) {
+		var d = dirs[_g1];
+		++_g1;
+		_g.push(prefix + d);
+	}
+	return _g;
+};
 var ClientPrefs = function() { };
 $hxClasses["ClientPrefs"] = ClientPrefs;
 ClientPrefs.__name__ = "ClientPrefs";
@@ -10338,7 +10415,7 @@ ClientPrefs.loadPrefs = function() {
 		ClientPrefs.noteOffset = flixel_FlxG.save.data.noteOffset;
 	}
 	if(flixel_FlxG.save.data.arrowHSVEK != null) {
-		ClientPrefs.arrowHSV = flixel_FlxG.save.data.arrowHSVEK;
+		ClientPrefs.arrowHSV = ClientPrefs.pyramidArray(flixel_FlxG.save.data.arrowHSVEK,dge_backend_EKUtil.noteAnimIndex.length);
 	}
 	if(flixel_FlxG.save.data.ghostTapping != null) {
 		ClientPrefs.ghostTapping = flixel_FlxG.save.data.ghostTapping;
@@ -10431,6 +10508,27 @@ ClientPrefs.copyKey = function(arrayToCopy) {
 		len = copiedArray.length;
 	}
 	return copiedArray;
+};
+ClientPrefs.pyramidArray = function(options,newRows) {
+	if(options == null) {
+		options = [];
+	}
+	if(options.length < newRows) {
+		var _g = options.length + 1;
+		var _g1 = newRows + 1;
+		while(_g < _g1) {
+			var i = _g++;
+			var group = [];
+			var _g2 = 0;
+			var _g3 = i;
+			while(_g2 < _g3) {
+				var _ = _g2++;
+				group.push([0,0,0]);
+			}
+			options.push(group);
+		}
+	}
+	return options;
 };
 var Conductor = function() {
 };
@@ -11010,6 +11108,19 @@ CoolUtil.stringToGamepadInputId = function(key) {
 	s = s.toUpperCase();
 	var inputIdEnum = Object.prototype.hasOwnProperty.call(flixel_input_gamepad_FlxGamepadInputID.fromStringMap.h,s) ? flixel_input_gamepad_FlxGamepadInputID.fromStringMap.h[s] : -1;
 	return inputIdEnum;
+};
+CoolUtil.clone2DArray = function(src) {
+	var out = [];
+	if(src == null) {
+		return out;
+	}
+	var _g = 0;
+	while(_g < src.length) {
+		var row = src[_g];
+		++_g;
+		out.push(row == null ? [] : row.slice());
+	}
+	return out;
 };
 var CreditsState = function(TransIn,TransOut) {
 	this.moveTween = null;
@@ -22095,114 +22206,128 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 		arraySkin[arraySkin.length - 1] = prefix + arraySkin[arraySkin.length - 1] + suffix;
 		var lastScaleY = this.scale.y;
 		var blahblah = arraySkin.join("/");
-		var keyCount = dge_backend_EKUtil.colArray.length;
-		if(PlayState.isPixelStage) {
-			if(this.isSustainNote) {
-				var returnAsset = Paths.returnGraphic("pixelUI/" + blahblah + "ENDS",null);
-				this.loadGraphic(returnAsset);
-				this.set_width(this.get_width() / keyCount);
-				this.set_height(this.get_height() / 2);
-				this.originalHeightForCalcs = this.get_height();
-				var returnAsset = Paths.returnGraphic("pixelUI/" + blahblah + "ENDS",null);
-				this.loadGraphic(returnAsset,true,Math.floor(this.get_width()),Math.floor(this.get_height()));
-			} else {
-				var returnAsset = Paths.returnGraphic("pixelUI/" + blahblah,null);
-				this.loadGraphic(returnAsset);
-				this.set_width(this.get_width() / keyCount);
-				this.set_height(this.get_height() / 5);
-				var returnAsset = Paths.returnGraphic("pixelUI/" + blahblah,null);
-				this.loadGraphic(returnAsset,true,Math.floor(this.get_width()),Math.floor(this.get_height()));
-			}
-			this.setGraphicSize(this.get_width() * PlayState.daPixelZoom * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
-			this.loadPixelNoteAnims();
-			this.set_antialiasing(false);
-		} else {
-			var library = null;
-			var fr;
-			var this1 = dge_backend_CacheTools.cacheAtlas;
-			var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
-			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
-				try {
-					var returnAsset = Paths.returnGraphic(blahblah,library);
-					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + blahblah + ".xml","TEXT",library));
-					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
-					this1.h[key] = atlas;
-					fr = atlas;
-				} catch( _g ) {
-					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + blahblah + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
-					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
-					this1.h[key] = null;
-					fr = null;
-				}
-			} else {
+		var defaultSkinString = ClientPrefs.dflnoteskin;
+		var pixelType = PlayState.isPixelStage;
+		if(pixelType) {
+			blahblah = "pixelUI/" + blahblah + "-pixel";
+			defaultSkinString = "pixelUI/" + defaultSkinString + "-pixel";
+		}
+		var library = null;
+		var fr;
+		var this1 = dge_backend_CacheTools.cacheAtlas;
+		var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
+		if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+			try {
+				var returnAsset = Paths.returnGraphic(blahblah,library);
+				var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + blahblah + ".xml","TEXT",library));
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
-				fr = this1.h[key];
+				this1.h[key] = atlas;
+				fr = atlas;
+			} catch( _g ) {
+				haxe_NativeStackTrace.lastError = _g;
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + blahblah + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
+				this1.h[key] = null;
+				fr = null;
 			}
-			var key = ClientPrefs.dflnoteskin;
-			var library = null;
-			var defaultSkin;
+		} else {
 			var this1 = dge_backend_CacheTools.cacheAtlas;
-			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-			if(!Object.prototype.hasOwnProperty.call(this1.h,key1)) {
+			var key = Paths.currentModDirectory + blahblah + Paths.darkModeReturn();
+			fr = this1.h[key];
+		}
+		var library = null;
+		var defaultSkin;
+		var this1 = dge_backend_CacheTools.cacheAtlas;
+		var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+		if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+			try {
+				var returnAsset = Paths.returnGraphic(defaultSkinString,library);
+				var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + defaultSkinString + ".xml","TEXT",library));
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+				this1.h[key] = atlas;
+				defaultSkin = atlas;
+			} catch( _g ) {
+				haxe_NativeStackTrace.lastError = _g;
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + defaultSkinString + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+				this1.h[key] = null;
+				defaultSkin = null;
+			}
+		} else {
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+			defaultSkin = this1.h[key];
+		}
+		if(fr != null) {
+			this.set_frames(fr);
+		} else if(defaultSkin != null) {
+			this.set_frames(defaultSkin);
+		} else if(pixelType) {
+			var library = null;
+			var tmp;
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
 				try {
-					var returnAsset = Paths.returnGraphic(key,library);
-					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + key + ".xml","TEXT",library));
+					var returnAsset = Paths.returnGraphic("pixelUI/NOTE_assets-pixel",library);
+					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "pixelUI/NOTE_assets-pixel" + ".xml","TEXT",library));
 					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-					this1.h[key1] = atlas;
-					defaultSkin = atlas;
+					var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+					this1.h[key] = atlas;
+					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "pixelUI/NOTE_assets-pixel" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-					this1.h[key1] = null;
-					defaultSkin = null;
+					var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+					this1.h[key] = null;
+					tmp = null;
 				}
 			} else {
 				var this1 = dge_backend_CacheTools.cacheAtlas;
-				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-				defaultSkin = this1.h[key1];
+				var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+				tmp = this1.h[key];
 			}
-			if(fr != null) {
-				this.set_frames(fr);
-			} else if(defaultSkin != null) {
-				this.set_frames(defaultSkin);
-			} else {
-				var library = null;
-				var tmp;
-				var this1 = dge_backend_CacheTools.cacheAtlas;
-				var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-				if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
-					try {
-						var returnAsset = Paths.returnGraphic("NOTE_assets",library);
-						var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "NOTE_assets" + ".xml","TEXT",library));
-						var this1 = dge_backend_CacheTools.cacheAtlas;
-						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-						this1.h[key] = atlas;
-						tmp = atlas;
-					} catch( _g ) {
-						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
-						var this1 = dge_backend_CacheTools.cacheAtlas;
-						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-						this1.h[key] = null;
-						tmp = null;
-					}
-				} else {
+			this.set_frames(tmp);
+		} else {
+			var library = null;
+			var tmp;
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+				try {
+					var returnAsset = Paths.returnGraphic("NOTE_assets",library);
+					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "NOTE_assets" + ".xml","TEXT",library));
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-					tmp = this1.h[key];
+					this1.h[key] = atlas;
+					tmp = atlas;
+				} catch( _g ) {
+					haxe_NativeStackTrace.lastError = _g;
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+					var this1 = dge_backend_CacheTools.cacheAtlas;
+					var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+					this1.h[key] = null;
+					tmp = null;
 				}
-				this.set_frames(tmp);
+			} else {
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+				tmp = this1.h[key];
 			}
-			this.loadNoteAnims();
+			this.set_frames(tmp);
+		}
+		this.loadNoteAnims();
+		if(!pixelType) {
 			this.setGraphicSize(this.get_width() * 0.7 * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
 			this.set_antialiasing(ClientPrefs.globalAntialiasing);
+		} else {
+			this.setGraphicSize(this.get_width() * PlayState.daPixelZoom * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
+			this.set_antialiasing(false);
 		}
 		if(this.isSustainNote) {
 			this.scale.set_y(lastScaleY);
@@ -22236,19 +22361,6 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 			} else {
 				specialAnim(this,colGet + "hold",colGet + " hold piece0",colorDef + " hold piece0");
 				specialAnim(this,colGet + "hold_down",colGet + " hold piece_DownScroll0",colorDef + " hold piece_DownScroll0");
-			}
-		}
-	}
-	,loadPixelNoteAnims: function() {
-		var keyCount = dge_backend_EKUtil.colArray.length;
-		if(this.noteData > -1) {
-			var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData) % keyCount;
-			if(!this.isSustainNote) {
-				this.animation.add(dge_backend_EKUtil.colArray[animIndex] + "Scroll",[animIndex + keyCount]);
-			} else if(this.sustainTail) {
-				this.animation.add(dge_backend_EKUtil.colArray[animIndex] + "holdend",[animIndex + keyCount]);
-			} else {
-				this.animation.add(dge_backend_EKUtil.colArray[animIndex] + "hold",[animIndex]);
 			}
 		}
 	}
@@ -22341,15 +22453,17 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 		return value;
 	}
 	,set_noteData: function(value) {
-		if(this.noteData != value && value >= 0) {
+		if(this.noteData != value) {
 			this.noteData = value;
-			this.reloadNoteSkin();
-			var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData) % dge_backend_EKUtil.colArray.length;
-			var animToPlay = dge_backend_EKUtil.colArray[animIndex];
-			if(!this.isSustainNote) {
-				this.animation.play(this.animationDownScrollHandle(animToPlay + "Scroll"));
-			} else {
-				this.animation.play(this.animationDownScrollHandle(animToPlay + (this.sustainTail ? "holdend" : "hold")));
+			if(value >= 0) {
+				this.reloadNoteSkin();
+				var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData) % dge_backend_EKUtil.colArray.length;
+				var animToPlay = dge_backend_EKUtil.colArray[animIndex];
+				if(!this.isSustainNote) {
+					this.animation.play(this.animationDownScrollHandle(animToPlay + "Scroll"));
+				} else {
+					this.animation.play(this.animationDownScrollHandle(animToPlay + (this.sustainTail ? "holdend" : "hold")));
+				}
 			}
 		}
 		return value;
@@ -22815,7 +22929,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
 					var e = haxe_Exception.caught(_g1).unwrap();
-					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1452, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1425, className : "Note", methodName : "setConfig"});
 				}
 			} else {
 				try {
@@ -22830,7 +22944,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g4 ) {
 					haxe_NativeStackTrace.lastError = _g4;
 					var e1 = haxe_Exception.caught(_g4).unwrap();
-					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1463, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1436, className : "Note", methodName : "setConfig"});
 					dge_backend_CacheTools.jsonParse.h[name] = { };
 				}
 			}
@@ -31677,7 +31791,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 									while(_g2 < _g3.length) {
 										var spr = _g3[_g2];
 										++_g2;
-										spr.fieldHintAlpha = 1;
+										spr.set_fieldHintAlpha(1);
 									}
 								}
 							} else {
@@ -31691,7 +31805,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 									while(_g4 < _g5.length) {
 										var spr1 = _g5[_g4];
 										++_g4;
-										spr1.fieldHintAlpha = 1;
+										spr1.set_fieldHintAlpha(1);
 									}
 								}
 							}
@@ -31704,7 +31818,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 							while(_g < _g1.length) {
 								var spr = _g1[_g];
 								++_g;
-								spr.fieldHintAlpha = 1;
+								spr.set_fieldHintAlpha(1);
 							}
 						}
 					}
@@ -33689,6 +33803,7 @@ var StrumNote = function(x,y,leData,player,gf) {
 	if(gf == null) {
 		gf = false;
 	}
+	this.fieldHintScale = 0.25;
 	this.fieldHintAlpha = 0;
 	this.fakeStrumDownScroll = null;
 	this.fakeStrumDirection = null;
@@ -33754,6 +33869,7 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 	,fakeStrumDirection: null
 	,fakeStrumDownScroll: null
 	,fieldHintAlpha: null
+	,fieldHintScale: null
 	,set_texture: function(value) {
 		if(value == null) {
 			value = "";
@@ -33783,9 +33899,9 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 	}
 	,update: function(elapsed) {
 		if(this.fieldHintAlpha > 0) {
-			this.fieldHintAlpha -= elapsed;
+			this.set_fieldHintAlpha(this.fieldHintAlpha - elapsed);
 			if(this.fieldHintAlpha <= 0) {
-				this.fieldHintAlpha = 0;
+				this.set_fieldHintAlpha(0);
 			}
 		}
 		if(this.resetAnim > 0) {
@@ -33898,132 +34014,149 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 			skin = ClientPrefs.dflnoteskin;
 		}
 		image = skin;
-		var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData) % dge_backend_EKUtil.direction.length;
-		var spriteCount = dge_backend_EKUtil.direction.length;
-		if(PlayState.isPixelStage) {
-			var returnAsset = Paths.returnGraphic("pixelUI/" + image,null);
-			this.loadGraphic(returnAsset);
-			this.set_width(this.get_width() / 9);
-			this.set_height(this.get_height() / 5);
-			var returnAsset = Paths.returnGraphic("pixelUI/" + image,null);
-			this.loadGraphic(returnAsset,true,Math.floor(this.get_width()),Math.floor(this.get_height()));
-			this.set_antialiasing(false);
-			this.setGraphicSize(this.get_width() * PlayState.daPixelZoom * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
-			var _g = 0;
-			var _g1 = spriteCount;
-			while(_g < _g1) {
-				var i = _g++;
-				this.animation.add(dge_backend_EKUtil.colArray[i],[i + spriteCount]);
-			}
-			this.animation.add("static",[animIndex]);
-			this.animation.add("pressed",[animIndex + spriteCount,animIndex + spriteCount * 2],ClientPrefs.fpsStrumAnim / 2,false);
-			this.animation.add("notes",[animIndex,spriteCount]);
-			this.animation.add("confirm",[animIndex + spriteCount * 2,animIndex + spriteCount * 3],ClientPrefs.fpsStrumAnim,false);
-		} else {
-			var library = null;
-			var fr;
-			var this1 = dge_backend_CacheTools.cacheAtlas;
-			var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
-			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
-				try {
-					var returnAsset = Paths.returnGraphic(image,library);
-					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + image + ".xml","TEXT",library));
-					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
-					this1.h[key] = atlas;
-					fr = atlas;
-				} catch( _g ) {
-					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
-					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
-					this1.h[key] = null;
-					fr = null;
-				}
-			} else {
+		var pxType = PlayState.isPixelStage;
+		var defaultSkinString = ClientPrefs.dflnoteskin;
+		if(pxType) {
+			image = "pixelUI/" + image + "-pixel";
+			defaultSkinString = "pixelUI/" + defaultSkinString + "-pixel";
+		}
+		var library = null;
+		var fr;
+		var this1 = dge_backend_CacheTools.cacheAtlas;
+		var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
+		if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+			try {
+				var returnAsset = Paths.returnGraphic(image,library);
+				var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + image + ".xml","TEXT",library));
 				var this1 = dge_backend_CacheTools.cacheAtlas;
 				var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
-				fr = this1.h[key];
+				this1.h[key] = atlas;
+				fr = atlas;
+			} catch( _g ) {
+				haxe_NativeStackTrace.lastError = _g;
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + image + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
+				this1.h[key] = null;
+				fr = null;
 			}
-			var key = ClientPrefs.dflnoteskin;
-			var library = null;
-			var dfr;
+		} else {
 			var this1 = dge_backend_CacheTools.cacheAtlas;
-			var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-			if(!Object.prototype.hasOwnProperty.call(this1.h,key1)) {
+			var key = Paths.currentModDirectory + image + Paths.darkModeReturn();
+			fr = this1.h[key];
+		}
+		var library = null;
+		var dfr;
+		var this1 = dge_backend_CacheTools.cacheAtlas;
+		var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+		if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+			try {
+				var returnAsset = Paths.returnGraphic(defaultSkinString,library);
+				var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + defaultSkinString + ".xml","TEXT",library));
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+				this1.h[key] = atlas;
+				dfr = atlas;
+			} catch( _g ) {
+				haxe_NativeStackTrace.lastError = _g;
+				haxe_Log.trace("Broken Sparrow Atlas of \"" + defaultSkinString + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+				this1.h[key] = null;
+				dfr = null;
+			}
+		} else {
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + defaultSkinString + Paths.darkModeReturn();
+			dfr = this1.h[key];
+		}
+		if(fr != null) {
+			this.set_frames(fr);
+		} else if(dfr != null) {
+			this.set_frames(dfr);
+		} else if(pxType) {
+			var library = null;
+			var tmp;
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
 				try {
-					var returnAsset = Paths.returnGraphic(key,library);
-					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + key + ".xml","TEXT",library));
+					var returnAsset = Paths.returnGraphic("pixelUI/NOTE_assets-pixel",library);
+					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "pixelUI/NOTE_assets-pixel" + ".xml","TEXT",library));
 					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-					this1.h[key1] = atlas;
-					dfr = atlas;
+					var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+					this1.h[key] = atlas;
+					tmp = atlas;
 				} catch( _g ) {
 					haxe_NativeStackTrace.lastError = _g;
-					haxe_Log.trace("Broken Sparrow Atlas of \"" + key + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "pixelUI/NOTE_assets-pixel" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
 					var this1 = dge_backend_CacheTools.cacheAtlas;
-					var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-					this1.h[key1] = null;
-					dfr = null;
+					var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+					this1.h[key] = null;
+					tmp = null;
 				}
 			} else {
 				var this1 = dge_backend_CacheTools.cacheAtlas;
-				var key1 = Paths.currentModDirectory + key + Paths.darkModeReturn();
-				dfr = this1.h[key1];
+				var key = Paths.currentModDirectory + "pixelUI/NOTE_assets-pixel" + Paths.darkModeReturn();
+				tmp = this1.h[key];
 			}
-			if(fr != null) {
-				this.set_frames(fr);
-			} else if(dfr != null) {
-				this.set_frames(dfr);
-			} else {
-				var library = null;
-				var tmp;
-				var this1 = dge_backend_CacheTools.cacheAtlas;
-				var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-				if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
-					try {
-						var returnAsset = Paths.returnGraphic("NOTE_assets",library);
-						var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "NOTE_assets" + ".xml","TEXT",library));
-						var this1 = dge_backend_CacheTools.cacheAtlas;
-						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-						this1.h[key] = atlas;
-						tmp = atlas;
-					} catch( _g ) {
-						haxe_NativeStackTrace.lastError = _g;
-						haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
-						var this1 = dge_backend_CacheTools.cacheAtlas;
-						var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-						this1.h[key] = null;
-						tmp = null;
-					}
-				} else {
+			this.set_frames(tmp);
+		} else {
+			var library = null;
+			var tmp;
+			var this1 = dge_backend_CacheTools.cacheAtlas;
+			var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+			if(!Object.prototype.hasOwnProperty.call(this1.h,key)) {
+				try {
+					var returnAsset = Paths.returnGraphic("NOTE_assets",library);
+					var atlas = flixel_graphics_frames_FlxAtlasFrames.fromSparrow(returnAsset,Paths.getPath("images/" + "NOTE_assets" + ".xml","TEXT",library));
 					var this1 = dge_backend_CacheTools.cacheAtlas;
 					var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
-					tmp = this1.h[key];
+					this1.h[key] = atlas;
+					tmp = atlas;
+				} catch( _g ) {
+					haxe_NativeStackTrace.lastError = _g;
+					haxe_Log.trace("Broken Sparrow Atlas of \"" + "NOTE_assets" + "\"",{ fileName : "source/Paths.hx", lineNumber : 370, className : "Paths", methodName : "getSparrowAtlas"});
+					var this1 = dge_backend_CacheTools.cacheAtlas;
+					var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+					this1.h[key] = null;
+					tmp = null;
 				}
-				this.set_frames(tmp);
+			} else {
+				var this1 = dge_backend_CacheTools.cacheAtlas;
+				var key = Paths.currentModDirectory + "NOTE_assets" + Paths.darkModeReturn();
+				tmp = this1.h[key];
 			}
+			this.set_frames(tmp);
+		}
+		this.loadAnims();
+		if(pxType) {
+			this.setGraphicSize(this.get_width() * PlayState.daPixelZoom * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
+			this.set_antialiasing(false);
+		} else {
 			this.setGraphicSize(this.get_width() * 0.7 * ClientPrefs.strumsize * dge_backend_EKUtil.getNoteScale(dge_backend_EKUtil.getCurrentMania()) | 0);
 			this.set_antialiasing(ClientPrefs.globalAntialiasing);
-			var direct = dge_backend_EKUtil.direction;
-			var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData);
-			var directName = direct[animIndex % direct.length].toLowerCase();
-			var xmlName = "arrow" + directName.toUpperCase();
-			var colorName = dge_backend_EKUtil.colArray[animIndex & dge_backend_EKUtil.colArray.length];
-			var addAnim = CoolUtil.addSpecialAnimation;
-			var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
-			var defaultDirection = dge_backend_EKUtil.defaultDirection.toLowerCase();
-			var staticXMLDef = "arrow" + defaultDirection;
-			addAnim(this,"static",xmlName + "0",staticXMLDef + "0");
-			addAnim(this,"pressed",directName + " press0",defaultDirection + " press0",false,ClientPrefs.fpsStrumAnim);
-			addAnim(this,"confirm",directName + " confirm0",defaultDirection + " confirm0",false,ClientPrefs.fpsStrumAnim);
-			addAnim(this,"notes",colorName + "0",defaultColor + "0",true,ClientPrefs.fpsStrumAnim);
-			addAnim(this,"static_down",xmlName + "_DownScroll0",staticXMLDef + "_DownScroll0");
-			addAnim(this,"pressed_down",directName + " press_DownScroll0",defaultDirection + " press_DownScroll0",false,ClientPrefs.fpsStrumAnim);
-			addAnim(this,"confirm_down",directName + " confirm_DownScroll0",defaultDirection + " confirm_DownScroll0",false,ClientPrefs.fpsStrumAnim);
-			addAnim(this,"notes_down",colorName + "_DownScroll0",defaultColor + "_DownScroll0",true,ClientPrefs.fpsStrumAnim);
 		}
 		this.updateHitbox();
+	}
+	,loadAnims: function() {
+		var direct = dge_backend_EKUtil.direction;
+		var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData);
+		var directName = direct[animIndex % direct.length].toLowerCase();
+		var xmlName = "arrow" + directName.toUpperCase();
+		var colorName = dge_backend_EKUtil.colArray[animIndex & dge_backend_EKUtil.colArray.length];
+		var addAnim = CoolUtil.addSpecialAnimation;
+		var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
+		var defaultDirection = dge_backend_EKUtil.defaultDirection.toLowerCase();
+		var staticXMLDef = "arrow" + defaultDirection;
+		addAnim(this,"static",xmlName + "0",staticXMLDef + "0");
+		addAnim(this,"pressed",directName + " press0",defaultDirection + " press0",false,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"confirm",directName + " confirm0",defaultDirection + " confirm0",false,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"notes",colorName + "0",defaultColor + "0",true,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"static_down",xmlName + "_DownScroll0",staticXMLDef + "_DownScroll0");
+		addAnim(this,"pressed_down",directName + " press_DownScroll0",defaultDirection + " press_DownScroll0",false,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"confirm_down",directName + " confirm_DownScroll0",defaultDirection + " confirm_DownScroll0",false,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"notes_down",colorName + "_DownScroll0",defaultColor + "_DownScroll0",true,ClientPrefs.fpsStrumAnim);
 	}
 	,get_cameras: function() {
 		return this._cameras;
@@ -34031,9 +34164,13 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 	,draw: function() {
 		flixel_FlxSprite.prototype.draw.call(this);
 		if(this.fieldHintAlpha > 0) {
+			var scaleXM = this.scaleMult.x;
+			var scaleYM = this.scaleMult.y;
 			var alphaOri = this.alpha;
 			var colorOri = this.color;
-			this.set_alpha(this.fieldHintAlpha);
+			var pop = this.fieldHintAlpha * this.fieldHintScale;
+			this.scaleMult.set(1 + pop,1 + pop);
+			this.set_alpha(this.fieldHintAlpha * alphaOri);
 			var colorTarget = -65536;
 			if(PlayState.instance != null) {
 				colorTarget = PlayState.instance.hintColorStrums;
@@ -34042,10 +34179,18 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 			flixel_FlxSprite.prototype.draw.call(this);
 			this.set_alpha(alphaOri);
 			this.set_color(colorOri);
+			this.scaleMult.set(scaleXM,scaleYM);
 		}
 	}
+	,set_fieldHintAlpha: function(value) {
+		if(this.fieldHintAlpha != value) {
+			value = Math.max(0,Math.min(1,value));
+			this.fieldHintAlpha = value;
+		}
+		return value;
+	}
 	,__class__: StrumNote
-	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{set_texture:"set_texture"})
+	,__properties__: $extend(flixel_FlxSprite.prototype.__properties__,{set_fieldHintAlpha:"set_fieldHintAlpha",set_texture:"set_texture"})
 });
 var TankmenBG = function(x,y,facingRight) {
 	this.tankSpeed = 0.7;
@@ -39984,69 +40129,6 @@ dge_backend_CacheTools.clearCache = function() {
 	dge_backend_CacheTools.cachePackerAtlas = new haxe_ds_StringMap();
 	dge_backend_CacheTools.cacheText = new haxe_ds_StringMap();
 };
-var dge_backend_EKUtil = function() { };
-$hxClasses["dge.backend.EKUtil"] = dge_backend_EKUtil;
-dge_backend_EKUtil.__name__ = "dge.backend.EKUtil";
-dge_backend_EKUtil.__properties__ = {set_colArray:"set_colArray"};
-dge_backend_EKUtil.getNoteScale = function(noteKey,sizeChange) {
-	if(sizeChange == null) {
-		sizeChange = 5;
-	}
-	if(noteKey <= sizeChange) {
-		return 1;
-	}
-	var size = sizeChange / noteKey;
-	if(size < 0.3) {
-		size = 0.3;
-	}
-	return size;
-};
-dge_backend_EKUtil.getCurrentMania = function() {
-	if(PlayState.SONG != null && PlayState.SONG.mania != null) {
-		return Math.min(dge_backend_EKUtil.noteAnimIndex.length,Math.max(1,PlayState.SONG.mania)) | 0;
-	}
-	return 4;
-};
-dge_backend_EKUtil.getAnimArray = function() {
-	return dge_backend_EKUtil.animIndex[dge_backend_EKUtil.getCurrentMania() - 1 % dge_backend_EKUtil.animIndex.length];
-};
-dge_backend_EKUtil.getKeybind = function() {
-	var copyArray = [];
-	var _g = 0;
-	var _g1 = dge_backend_EKUtil.controlMap[dge_backend_EKUtil.getCurrentMania() - 1 % dge_backend_EKUtil.controlMap.length];
-	while(_g < _g1.length) {
-		var key = _g1[_g];
-		++_g;
-		copyArray.push(dge_input_device_KeyboardControls.getKeybind(key));
-	}
-	return copyArray;
-};
-dge_backend_EKUtil.getButtonbind = function() {
-	var copyArray = [];
-	var _g = 0;
-	var _g1 = dge_backend_EKUtil.controlMap[dge_backend_EKUtil.getCurrentMania() - 1];
-	while(_g < _g1.length) {
-		var key = _g1[_g];
-		++_g;
-		copyArray.push(dge_input_device_GamepadControls.getButtonbind(key));
-	}
-	return copyArray;
-};
-dge_backend_EKUtil.getColorIndex = function(data) {
-	var mania = dge_backend_EKUtil.getCurrentMania() - 1;
-	var getIndex = dge_backend_EKUtil.noteAnimIndex[mania];
-	var index = getIndex[data % getIndex.length];
-	return index;
-};
-dge_backend_EKUtil.set_colArray = function(value) {
-	if(dge_backend_EKUtil.colArray != value) {
-		if(value == null || value.length < 1) {
-			value = ["purple","blue","green","red","space","yellow","purplealt","redalt","bluealt"];
-		}
-		dge_backend_EKUtil.colArray = value;
-	}
-	return value;
-};
 var dge_backend_PrivateData = function() {
 	this.stepCount = -1;
 	this.beatCount = -1;
@@ -42390,6 +42472,47 @@ dge_obj_ui_NinesliceSprite.prototype = $extend(flixel_group_FlxTypedSpriteGroup.
 	,__class__: dge_obj_ui_NinesliceSprite
 	,__properties__: $extend(flixel_group_FlxTypedSpriteGroup.prototype.__properties__,{set_texture:"set_texture"})
 });
+var dge_obj_ui_ScrollableSprite = function(x,y,disX,disY) {
+	this.targetY = 0;
+	this.targetX = 0;
+	this.changeY = true;
+	this.changeX = true;
+	flixel_FlxSprite.call(this,x,y);
+	this.startPosition = new flixel_math_FlxPoint(x,y);
+	this.distancePerItem = new flixel_math_FlxPoint(disX,disY);
+};
+$hxClasses["dge.obj.ui.ScrollableSprite"] = dge_obj_ui_ScrollableSprite;
+dge_obj_ui_ScrollableSprite.__name__ = "dge.obj.ui.ScrollableSprite";
+dge_obj_ui_ScrollableSprite.__super__ = flixel_FlxSprite;
+dge_obj_ui_ScrollableSprite.prototype = $extend(flixel_FlxSprite.prototype,{
+	changeX: null
+	,changeY: null
+	,targetX: null
+	,targetY: null
+	,distancePerItem: null
+	,startPosition: null
+	,update: function(elapsed) {
+		var lerpVal = Math.max(0,Math.min(1,elapsed * 9.6));
+		if(this.changeX) {
+			var a = this.x;
+			this.set_x(a + lerpVal * (this.startPosition.x + this.targetX * this.distancePerItem.x - a));
+		}
+		if(this.changeY) {
+			var a = this.y;
+			this.set_y(a + lerpVal * (this.startPosition.y + this.targetY * this.distancePerItem.y - a));
+		}
+		flixel_FlxSprite.prototype.update.call(this,elapsed);
+	}
+	,snapToPosition: function() {
+		if(this.changeX) {
+			this.set_x(this.startPosition.x + this.targetX * this.distancePerItem.x);
+		}
+		if(this.changeY) {
+			this.set_y(this.startPosition.y + this.targetY * this.distancePerItem.y);
+		}
+	}
+	,__class__: dge_obj_ui_ScrollableSprite
+});
 var dge_shaders_BlackAndWhite = function() {
 	this.shader = new dge_shaders_BlackAndWhiteShader();
 	this.set_mult(1);
@@ -43721,7 +43844,7 @@ var dge_states_options_GamepadControlsSubState = function() {
 	this.rebindingKey = false;
 	this.grpInputsAlt = [];
 	this.grpInputs = [];
-	this.optionShit = [["NOTES"],["4 KEY"],["Left","note_left"],["Down","note_down"],["Up","note_up"],["Right","note_right"],[""],["1 KEY"],["Center","note_1K_space"],[""],["2 KEY"],["Left","note_2K_left"],["Right","note_2K_right"],[""],["3 KEY"],["Left","note_3K_left"],["Center","note_3K_space"],["Right","note_3K_right"],[""],["5 KEY"],["Left","note_5K_left"],["Down","note_5K_down"],["Center","note_5K_space"],["Up","note_5K_up"],["Right","note_5K_right"],[""],["6 KEY"],["Left","note_6K_left"],["Up","note_6K_up"],["Right","note_6K_right"],["Left 2","note_6K_left2"],["Down","note_6K_down"],["Right 2","note_6K_right2"],[""],["7 KEY"],["Left","note_7K_left"],["Up","note_7K_down"],["Right","note_7K_right"],["Center","note_7K_space"],["Left 2","note_7K_left2"],["Down","note_7K_Down"],["Right 2","note_7K_right2"],[""],["8 KEY"],["Left","note_8K_left"],["Down","note_8K_down"],["Up","note_8K_up"],["Right","note_8K_right"],["Left 2","note_8K_left2"],["Down 2","note_8K_down2"],["Up 2","note_8K_up2"],["Right 2","note_8K_right2"],[""],["9 KEY"],["Left","note_9K_left"],["Down","note_9K_down"],["Up","note_9K_up"],["Right","note_9K_right"],["Center","note_9K_space"],["Left 2","note_9K_left2"],["Down 2","note_9K_down2"],["Up 2","note_9K_up2"],["Right 2","note_9K_right2"],[""],["UI"],["Left","ui_left"],["Down","ui_down"],["Up","ui_up"],["Right","ui_right"],[""],["Reset","reset"],["Accept","accept"],["Back","back"],["Pause","pause"],[""],["DEBUG"],["Key 1","debug_1"],["Key 2","debug_2"]];
+	this.optionShit = dge_const_GlobalVar.optionsControl.slice();
 	this.bindLength = 0;
 	MusicBeatSubstate.call(this);
 	var returnAsset = Paths.returnGraphic(dge_const_GlobalVar.menuBackground,null);
@@ -130174,7 +130297,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 806816;
+	this.version = 289880;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -179569,7 +179692,7 @@ var options_ControlsSubState = function() {
 	this.rebindingKey = false;
 	this.grpInputsAlt = [];
 	this.grpInputs = [];
-	this.optionShit = [["NOTES"],["4 KEY"],["Left","note_left"],["Down","note_down"],["Up","note_up"],["Right","note_right"],[""],["1 KEY"],["Center","note_1K_space"],[""],["2 KEY"],["Left","note_2K_left"],["Right","note_2K_right"],[""],["3 KEY"],["Left","note_3K_left"],["Center","note_3K_space"],["Right","note_3K_right"],[""],["5 KEY"],["Left","note_5K_left"],["Down","note_5K_down"],["Center","note_5K_space"],["Up","note_5K_up"],["Right","note_5K_right"],[""],["6 KEY"],["Left","note_6K_left"],["Up","note_6K_up"],["Right","note_6K_right"],["Left 2","note_6K_left2"],["Down","note_6K_down"],["Right 2","note_6K_right2"],[""],["7 KEY"],["Left","note_7K_left"],["Up","note_7K_up"],["Right","note_7K_right"],["Center","note_7K_space"],["Left 2","note_7K_left2"],["Down","note_7K_down"],["Right 2","note_7K_right2"],[""],["8 KEY"],["Left","note_8K_left"],["Down","note_8K_down"],["Up","note_8K_up"],["Right","note_8K_right"],["Left 2","note_8K_left2"],["Down 2","note_8K_down2"],["Up 2","note_8K_up2"],["Right 2","note_8K_right2"],[""],["9 KEY"],["Left","note_9K_left"],["Down","note_9K_down"],["Up","note_9K_up"],["Right","note_9K_right"],["Center","note_9K_space"],["Left 2","note_9K_left2"],["Down 2","note_9K_down2"],["Up 2","note_9K_up2"],["Right 2","note_9K_right2"],[""],["UI"],["Left","ui_left"],["Down","ui_down"],["Up","ui_up"],["Right","ui_right"],[""],["Reset","reset"],["Accept","accept"],["Back","back"],["Pause","pause"],[""],["VOLUME"],["Mute","volume_mute"],["Up","volume_up"],["Down","volume_down"],[""],["DEBUG"],["Key 1","debug_1"],["Key 2","debug_2"]];
+	this.optionShit = dge_const_GlobalVar.optionsControl.slice();
 	this.bindLength = 0;
 	MusicBeatSubstate.call(this);
 	var returnAsset = Paths.returnGraphic(dge_const_GlobalVar.menuBackground,null);
@@ -180835,6 +180958,7 @@ options_NoteOffsetState.prototype = $extend(MusicBeatState.prototype,{
 var options_NotesSubState = function() {
 	this.changingNote = false;
 	this.currentMania = 4;
+	this.yPos = 275;
 	this.posX = 230 + (flixel_FlxG.width - 1280) / 2;
 	this.nextAccept = 5;
 	this.holdTime = 0;
@@ -180842,7 +180966,6 @@ var options_NotesSubState = function() {
 	this.shaderArray = [];
 	MusicBeatSubstate.call(this);
 	var indexTarget = dge_backend_EKUtil.noteAnimIndex[this.currentMania - 1];
-	var scale = dge_backend_EKUtil.getNoteScale(this.currentMania,4);
 	var returnAsset = Paths.returnGraphic(dge_const_GlobalVar.menuBackground,null);
 	var gfx = returnAsset;
 	if(gfx == null) {
@@ -180854,27 +180977,41 @@ var options_NotesSubState = function() {
 	CoolUtil.fitBackground(bg);
 	bg.set_antialiasing(ClientPrefs.globalAntialiasing);
 	this.add(bg);
-	this.blackBG = new flixel_FlxSprite(this.posX - 25).makeGraphic(870,200 * scale | 0,-16777216);
+	this.blackBG = new flixel_FlxSprite(this.posX - 25,this.yPos - 25).makeGraphic(870,200,-16777216);
 	this.blackBG.set_alpha(0.4);
 	this.add(this.blackBG);
 	this.grpNotes = new flixel_group_FlxTypedGroup();
 	this.add(this.grpNotes);
 	this.grpNumbers = new flixel_group_FlxTypedGroup();
 	this.add(this.grpNumbers);
-	var animations = ["purple0","blue0","green0","red0","space0","yellow0","purplealt0","redalt0","bluealt0"];
+	var animations = dge_backend_EKUtil.colArray;
 	var _g = 0;
 	var _g1 = this.currentMania;
 	while(_g < _g1) {
 		var i = _g++;
 		var animIndex = indexTarget[i % indexTarget.length];
-		var yPos = 165 * scale * i + 35;
-		var optionText = new Alphabet(this.posX + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][0]),true);
+		var optionText = new Alphabet(this.posX + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][0]),true);
+		optionText.distancePerItem.set_y(165);
+		optionText.distancePerItem.set_x(0);
+		optionText.isMenuItem = true;
+		optionText.targetY = i - options_NotesSubState.curSelected;
+		optionText.snapToPosition();
 		this.grpNumbers.add(optionText);
-		var optionText1 = new Alphabet(this.posX + 225 + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][1]),true);
+		var optionText1 = new Alphabet(this.posX + 225 + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][1]),true);
+		optionText1.distancePerItem.set_y(165);
+		optionText1.distancePerItem.set_x(0);
+		optionText1.isMenuItem = true;
+		optionText1.targetY = i - options_NotesSubState.curSelected;
+		optionText1.snapToPosition();
 		this.grpNumbers.add(optionText1);
-		var optionText2 = new Alphabet(this.posX + 450 + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][2]),true);
+		var optionText2 = new Alphabet(this.posX + 450 + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania][i][2]),true);
+		optionText2.distancePerItem.set_y(165);
+		optionText2.distancePerItem.set_x(0);
+		optionText2.isMenuItem = true;
+		optionText2.targetY = i - options_NotesSubState.curSelected;
+		optionText2.snapToPosition();
 		this.grpNumbers.add(optionText2);
-		var note = new flixel_FlxSprite(this.posX,yPos);
+		var note = new dge_obj_ui_ScrollableSprite(this.posX,this.yPos - 5,0,165);
 		var key = ClientPrefs.dflnoteskin;
 		var library = null;
 		var tmp;
@@ -180902,11 +181039,12 @@ var options_NotesSubState = function() {
 			tmp = this4.h[key4];
 		}
 		note.set_frames(tmp);
-		note.animation.addByPrefix("idle",animations[animIndex]);
+		note.animation.addByPrefix("idle",animations[animIndex] + "0");
 		note.animation.play("idle");
 		note.set_antialiasing(ClientPrefs.globalAntialiasing);
-		note.scale.set(scale,scale);
 		note.updateHitbox();
+		note.targetY = i - options_NotesSubState.curSelected;
+		note.snapToPosition();
 		this.grpNotes.add(note);
 		var newShader = new dge_shaders_ColorSwap();
 		note.shader = newShader.shader;
@@ -180915,19 +181053,19 @@ var options_NotesSubState = function() {
 		newShader.set_brightness(ClientPrefs.arrowHSV[this.currentMania - 1][i][2] / 100);
 		this.shaderArray.push(newShader);
 	}
-	this.hsbText = new Alphabet(this.posX + 560,0,"Hue    Saturation  Brightness",false);
+	this.hsbText = new Alphabet(this.posX + 560,this.yPos + 25,"Hue    Saturation  Brightness",false);
 	this.hsbText.set_scaleX(0.6);
 	this.hsbText.set_scaleY(0.6);
 	this.add(this.hsbText);
 	var textBG = new flixel_FlxSprite(0,flixel_FlxG.height - 26).makeGraphic(flixel_FlxG.width,26,-16777216);
 	textBG.set_alpha(0.6);
 	this.add(textBG);
-	var leText = "Press X to change Key Count.";
+	var leText = "Press X to change Key Count.(Current: " + this.currentMania + ")";
 	var size = 18;
-	var text = new flixel_text_FlxText(textBG.x,textBG.y + 4,flixel_FlxG.width,leText,size);
-	text.setFormat("assets/fonts/" + "vcr.ttf",size,-1,"right");
-	text.scrollFactor.set();
-	this.add(text);
+	this.tipText = new flixel_text_FlxText(textBG.x,textBG.y + 4,flixel_FlxG.width,leText,size);
+	this.tipText.setFormat("assets/fonts/" + "vcr.ttf",size,-1,"right");
+	this.tipText.scrollFactor.set();
+	this.add(this.tipText);
 	this.changeSelection();
 };
 $hxClasses["options.NotesSubState"] = options_NotesSubState;
@@ -180943,7 +181081,9 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 	,blackBG: null
 	,hsbText: null
 	,posX: null
+	,yPos: null
 	,currentMania: null
+	,tipText: null
 	,changingNote: null
 	,update: function(elapsed) {
 		if(this.changingNote) {
@@ -181058,8 +181198,11 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 			}
 			if(tmp) {
 				this.currentMania += 1;
-				if(this.currentMania >= 10) {
+				if(this.currentMania > dge_backend_EKUtil.noteAnimIndex.length) {
 					this.currentMania = 1;
+				}
+				if(this.tipText != null) {
+					this.tipText.set_text("Press X to change Key Count.(Current: " + this.currentMania + ")");
 				}
 				this.reloadUI();
 			}
@@ -181166,6 +181309,7 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 		}
 		this.curValue = ClientPrefs.arrowHSV[this.currentMania - 1][options_NotesSubState.curSelected][options_NotesSubState.typeSelected];
 		this.updateValue();
+		var bsN = 0;
 		var _g = 0;
 		var _g1 = this.grpNumbers.length;
 		while(_g < _g1) {
@@ -181175,21 +181319,23 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 			if(options_NotesSubState.curSelected * 3 + options_NotesSubState.typeSelected == i) {
 				item.set_alpha(1);
 			}
+			item.targetY = Math.floor(bsN / 3) - options_NotesSubState.curSelected;
+			++bsN;
 		}
+		var bs = 0;
 		var _g = 0;
 		var _g1 = this.grpNotes.length;
 		while(_g < _g1) {
 			var i = _g++;
 			var item = this.grpNotes.members[i];
 			item.set_alpha(0.6);
-			var scale = dge_backend_EKUtil.getNoteScale(this.currentMania,4);
-			item.scale.set(0.75 * scale,0.75 * scale);
+			item.scale.set(0.75,0.75);
 			if(options_NotesSubState.curSelected == i) {
 				item.set_alpha(1);
-				item.scale.set(scale,scale);
-				this.hsbText.set_y(item.y - 85);
-				this.blackBG.set_y(item.y - 25 * scale);
+				item.scale.set(1,1);
 			}
+			item.targetY = bs - options_NotesSubState.curSelected;
+			++bs;
 		}
 		flixel_FlxG.sound.play(Paths.sound("scrollMenu"));
 	}
@@ -181290,10 +181436,6 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 		}
 	}
 	,reloadUI: function() {
-		if(this.blackBG != null) {
-			this.remove(this.blackBG);
-			this.blackBG.destroy();
-		}
 		while(this.grpNumbers.members.length > 0) {
 			var item = this.grpNumbers.members[0];
 			this.grpNumbers.remove(item,true);
@@ -181306,24 +181448,34 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 		}
 		this.shaderArray = [];
 		var indexTarget = dge_backend_EKUtil.noteAnimIndex[this.currentMania - 1];
-		var scale = dge_backend_EKUtil.getNoteScale(this.currentMania,4);
-		this.blackBG = new flixel_FlxSprite(this.posX - 25).makeGraphic(870,200 * scale | 0,-16777216);
-		this.blackBG.set_alpha(0.4);
-		this.add(this.blackBG);
-		var animations = ["purple0","blue0","green0","red0","space0","yellow0","purplealt0","redalt0","bluealt0"];
+		var animations = dge_backend_EKUtil.colArray;
 		var _g = 0;
 		var _g1 = this.currentMania;
 		while(_g < _g1) {
 			var i = _g++;
 			var animIndex = indexTarget[i % indexTarget.length];
-			var yPos = 165 * scale * i + 35;
-			var optionText = new Alphabet(this.posX + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][0]),true);
+			var optionText = new Alphabet(this.posX + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][0]),true);
+			optionText.distancePerItem.set_y(165);
+			optionText.distancePerItem.set_x(0);
+			optionText.isMenuItem = true;
+			optionText.targetY = i - options_NotesSubState.curSelected;
+			optionText.snapToPosition();
 			this.grpNumbers.add(optionText);
-			var optionText1 = new Alphabet(this.posX + 225 + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][1]),true);
+			var optionText1 = new Alphabet(this.posX + 225 + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][1]),true);
+			optionText1.distancePerItem.set_y(165);
+			optionText1.distancePerItem.set_x(0);
+			optionText1.isMenuItem = true;
+			optionText1.targetY = i - options_NotesSubState.curSelected;
+			optionText1.snapToPosition();
 			this.grpNumbers.add(optionText1);
-			var optionText2 = new Alphabet(this.posX + 450 + 250,yPos + 50 * scale,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][2]),true);
+			var optionText2 = new Alphabet(this.posX + 450 + 250,this.yPos + 45,Std.string(ClientPrefs.arrowHSV[this.currentMania - 1][i][2]),true);
+			optionText2.distancePerItem.set_y(165);
+			optionText2.distancePerItem.set_x(0);
+			optionText2.isMenuItem = true;
+			optionText2.targetY = i - options_NotesSubState.curSelected;
+			optionText2.snapToPosition();
 			this.grpNumbers.add(optionText2);
-			var note = new flixel_FlxSprite(this.posX,yPos);
+			var note = new dge_obj_ui_ScrollableSprite(this.posX,this.yPos - 5,0,165);
 			var key = ClientPrefs.dflnoteskin;
 			var library = null;
 			var tmp;
@@ -181351,11 +181503,12 @@ options_NotesSubState.prototype = $extend(MusicBeatSubstate.prototype,{
 				tmp = this4.h[key4];
 			}
 			note.set_frames(tmp);
-			note.animation.addByPrefix("idle",animations[animIndex]);
+			note.animation.addByPrefix("idle",animations[animIndex] + "0");
 			note.animation.play("idle");
 			note.set_antialiasing(ClientPrefs.globalAntialiasing);
-			note.scale.set(scale,scale);
 			note.updateHitbox();
+			note.targetY = i - options_NotesSubState.curSelected;
+			note.snapToPosition();
 			this.grpNotes.add(note);
 			var newShader = new dge_shaders_ColorSwap();
 			note.shader = newShader.shader;
@@ -182418,6 +182571,65 @@ openfl_display_DisplayObject.__tempStack = new lime_utils_ObjectPool(function() 
 	stack.set_length(0);
 });
 Character.DEFAULT_CHARACTER = "bf";
+dge_backend_EKUtil.colArray = ["purple","blue","green","red","space","yellow","purplealt","redalt","bluealt","purple2","blue2","green2","red2","space2","yellow2","purplealt2","redalt2","bluealt2","plus"];
+dge_backend_EKUtil.direction = ["left","down","up","right","space","leftalt","downalt","upalt","rightalt","left2","down2","up2","right2","space2","leftalt2","downalt2","upalt2","rightalt2","plus"];
+dge_backend_EKUtil.defaultCol = "green";
+dge_backend_EKUtil.defaultDirection = "up";
+dge_backend_EKUtil.L = 0;
+dge_backend_EKUtil.D = 1;
+dge_backend_EKUtil.U = 2;
+dge_backend_EKUtil.R = 3;
+dge_backend_EKUtil.C = 4;
+dge_backend_EKUtil.LA = 5;
+dge_backend_EKUtil.DA = 6;
+dge_backend_EKUtil.UA = 7;
+dge_backend_EKUtil.RA = 8;
+dge_backend_EKUtil.L2 = 9;
+dge_backend_EKUtil.D2 = 10;
+dge_backend_EKUtil.U2 = 11;
+dge_backend_EKUtil.R2 = 12;
+dge_backend_EKUtil.C2 = 13;
+dge_backend_EKUtil.LA2 = 14;
+dge_backend_EKUtil.DA2 = 15;
+dge_backend_EKUtil.UA2 = 16;
+dge_backend_EKUtil.RA2 = 17;
+dge_backend_EKUtil.P = 18;
+dge_backend_EKUtil.noteAnimIndex = [[dge_backend_EKUtil.C],[dge_backend_EKUtil.L,dge_backend_EKUtil.R],[dge_backend_EKUtil.L,dge_backend_EKUtil.C,dge_backend_EKUtil.R],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.C,dge_backend_EKUtil.U,dge_backend_EKUtil.R],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.C,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.C2,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.C,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.P,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.C2,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA,dge_backend_EKUtil.L2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.D2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA,dge_backend_EKUtil.P,dge_backend_EKUtil.L2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.D2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA,dge_backend_EKUtil.L2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.C2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.D2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.D,dge_backend_EKUtil.RA,dge_backend_EKUtil.P,dge_backend_EKUtil.L2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.C2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.D2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA,dge_backend_EKUtil.L2,dge_backend_EKUtil.D2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.DA2,dge_backend_EKUtil.UA2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA,dge_backend_EKUtil.P,dge_backend_EKUtil.L2,dge_backend_EKUtil.D2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.DA2,dge_backend_EKUtil.UA2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA,dge_backend_EKUtil.L2,dge_backend_EKUtil.D2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.C2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.DA2,dge_backend_EKUtil.UA2,dge_backend_EKUtil.RA2],[dge_backend_EKUtil.L,dge_backend_EKUtil.D,dge_backend_EKUtil.U,dge_backend_EKUtil.R,dge_backend_EKUtil.C,dge_backend_EKUtil.LA,dge_backend_EKUtil.DA,dge_backend_EKUtil.UA,dge_backend_EKUtil.RA,dge_backend_EKUtil.P,dge_backend_EKUtil.L2,dge_backend_EKUtil.D2,dge_backend_EKUtil.U2,dge_backend_EKUtil.R2,dge_backend_EKUtil.C2,dge_backend_EKUtil.LA2,dge_backend_EKUtil.DA2,dge_backend_EKUtil.UA2,dge_backend_EKUtil.RA2]];
+dge_backend_EKUtil.SL = "singLEFT";
+dge_backend_EKUtil.SD = "singDOWN";
+dge_backend_EKUtil.SU = "singUP";
+dge_backend_EKUtil.SR = "singRIGHT";
+dge_backend_EKUtil.animIndex = [[dge_backend_EKUtil.SL],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR],[dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR,dge_backend_EKUtil.SU,dge_backend_EKUtil.SL,dge_backend_EKUtil.SD,dge_backend_EKUtil.SU,dge_backend_EKUtil.SR]];
+dge_backend_EKUtil.KL = "left";
+dge_backend_EKUtil.KD = "down";
+dge_backend_EKUtil.KU = "up";
+dge_backend_EKUtil.KR = "right";
+dge_backend_EKUtil.KS = "space";
+dge_backend_EKUtil.KLA = "left2";
+dge_backend_EKUtil.KDA = "down2";
+dge_backend_EKUtil.KUA = "up2";
+dge_backend_EKUtil.KRA = "right2";
+dge_backend_EKUtil.KL2 = "left_2";
+dge_backend_EKUtil.KD2 = "down_2";
+dge_backend_EKUtil.KU2 = "up_2";
+dge_backend_EKUtil.KR2 = "right_2";
+dge_backend_EKUtil.KS2 = "space_2";
+dge_backend_EKUtil.KLA2 = "left2_2";
+dge_backend_EKUtil.KDA2 = "down2_2";
+dge_backend_EKUtil.KUA2 = "up2_2";
+dge_backend_EKUtil.KRA2 = "right2_2";
+dge_backend_EKUtil.KP = "plus";
+dge_backend_EKUtil.controlMap = [dge_backend_EKUtil.makecontrol(1,[dge_backend_EKUtil.KS]),dge_backend_EKUtil.makecontrol(2,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KR]),dge_backend_EKUtil.makecontrol(3,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KS,dge_backend_EKUtil.KR]),dge_backend_EKUtil.makecontrol(4,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR]),dge_backend_EKUtil.makecontrol(5,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KS,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR]),dge_backend_EKUtil.makecontrol(6,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(7,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(8,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(9,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(10,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KS,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(11,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KS,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KP,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA]),dge_backend_EKUtil.makecontrol(12,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(13,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KP,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(14,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(15,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KD,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KP,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(16,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KDA2,dge_backend_EKUtil.KUA2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(17,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KP,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KDA2,dge_backend_EKUtil.KUA2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(18,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KDA2,dge_backend_EKUtil.KUA2,dge_backend_EKUtil.KRA2]),dge_backend_EKUtil.makecontrol(19,[dge_backend_EKUtil.KL,dge_backend_EKUtil.KD,dge_backend_EKUtil.KU,dge_backend_EKUtil.KR,dge_backend_EKUtil.KS,dge_backend_EKUtil.KLA,dge_backend_EKUtil.KDA,dge_backend_EKUtil.KUA,dge_backend_EKUtil.KRA,dge_backend_EKUtil.KP,dge_backend_EKUtil.KL2,dge_backend_EKUtil.KD2,dge_backend_EKUtil.KU2,dge_backend_EKUtil.KR2,dge_backend_EKUtil.KS2,dge_backend_EKUtil.KLA2,dge_backend_EKUtil.KDA2,dge_backend_EKUtil.KUA2,dge_backend_EKUtil.KRA2])];
+dge_backend_EKUtil.COL_PURPLE = -65281;
+dge_backend_EKUtil.COL_BLUE = -16711681;
+dge_backend_EKUtil.COL_GREEN = -16711936;
+dge_backend_EKUtil.COL_RED = -65536;
+dge_backend_EKUtil.COL_SPACE = -3355444;
+dge_backend_EKUtil.COL_YELLOW = -256;
+dge_backend_EKUtil.COL_PURPLEA = -8388353;
+dge_backend_EKUtil.COL_BLUEA = -16776961;
+dge_backend_EKUtil.COL_PLUS = -16711808;
+dge_backend_EKUtil.keyPressColor = [[dge_backend_EKUtil.COL_SPACE],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_RED],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_RED],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_PLUS,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PLUS,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PLUS,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PLUS,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA],[dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA,dge_backend_EKUtil.COL_PLUS,dge_backend_EKUtil.COL_PURPLE,dge_backend_EKUtil.COL_BLUE,dge_backend_EKUtil.COL_GREEN,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_SPACE,dge_backend_EKUtil.COL_YELLOW,dge_backend_EKUtil.COL_PURPLEA,dge_backend_EKUtil.COL_RED,dge_backend_EKUtil.COL_BLUEA]];
 ClientPrefs.chartEditorGridSize = 40;
 ClientPrefs.hitboxHintAlpha = 0.75;
 ClientPrefs.fpsBGAlpha = 0.5;
@@ -182482,7 +182694,7 @@ ClientPrefs.violence = true;
 ClientPrefs.camZooms = true;
 ClientPrefs.hideHud = false;
 ClientPrefs.noteOffset = 0;
-ClientPrefs.arrowHSV = [[[0,0,0]],[[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]];
+ClientPrefs.arrowHSV = ClientPrefs.pyramidArray(null,dge_backend_EKUtil.noteAnimIndex.length);
 ClientPrefs.ghostTapping = true;
 ClientPrefs.timeBarType = "Time Left";
 ClientPrefs.scoreZoom = true;
@@ -182658,15 +182870,8 @@ dge_backend_CacheTools.cacheImage = new haxe_ds_StringMap();
 dge_backend_CacheTools.cacheAtlas = new haxe_ds_StringMap();
 dge_backend_CacheTools.cachePackerAtlas = new haxe_ds_StringMap();
 dge_backend_CacheTools.cacheText = new haxe_ds_StringMap();
-dge_backend_EKUtil.colArray = ["purple","blue","green","red","space","yellow","purplealt","redalt","bluealt"];
-dge_backend_EKUtil.direction = ["left","down","up","right","space","leftalt","downalt","upalt","rightalt"];
-dge_backend_EKUtil.defaultCol = "green";
-dge_backend_EKUtil.defaultDirection = "up";
-dge_backend_EKUtil.noteAnimIndex = [[4],[0,3],[0,4,3],[0,1,2,3],[0,1,4,2,3],[0,2,3,5,1,8],[0,2,3,4,5,1,8],[0,1,2,3,5,6,7,8],[0,1,2,3,4,5,6,7,8]];
-dge_backend_EKUtil.animIndex = [["singUP"],["singLEFT","singRIGHT"],["singLEFT","singUP","singRIGHT"],["singLEFT","singDOWN","singUP","singRIGHT"],["singLEFT","singDOWN","singUP","singUP","singRIGHT"],["singLEFT","singUP","singRIGHT","singLEFT","singDOWN","singRIGHT"],["singLEFT","singUP","singRIGHT","singUP","singLEFT","singDOWN","singRIGHT"],["singLEFT","singDOWN","singUP","singRIGHT","singLEFT","singDOWN","singUP","singRIGHT"],["singLEFT","singDOWN","singUP","singRIGHT","singUP","singLEFT","singDOWN","singUP","singRIGHT"]];
-dge_backend_EKUtil.controlMap = [["note_1K_space"],["note_2K_left","note_2K_right"],["note_3K_left","note_3K_space","note_3K_right"],["note_left","note_down","note_up","note_right"],["note_5K_left","note_5K_down","note_5K_space","note_5K_up","note_5K_right"],["note_6K_left","note_6K_up","note_6K_right","note_6K_left2","note_6K_down","note_6K_right2"],["note_7K_left","note_7K_up","note_7K_right","note_7K_space","note_7K_left2","note_7K_down","note_7K_right2"],["note_8K_left","note_8K_down","note_8K_up","note_8K_right","note_8K_left2","note_8K_down2","note_8K_up2","note_8K_right2"],["note_9K_left","note_9K_down","note_9K_up","note_9K_right","note_9K_space","note_9K_left2","note_9K_down2","note_9K_up2","note_9K_right2"]];
-dge_backend_EKUtil.keyPressColor = [[-3355444],[-65281,-65536],[-65281,-3355444,-65536],[-65281,-16711681,-16711936,-65536],[-65281,-16711681,-3355444,-16711936,-65536],[-65281,-16711936,-65536,-256,-16711681,-16776961],[-65281,-16711936,-65536,-3355444,-256,-16711681,-16776961],[-65281,-16711681,-16711936,-65536,-256,-8388353,-65536,-16776961],[-65281,-16711681,-16711936,-65536,-3355444,-256,-8388353,-65536,-16776961]];
 dge_const_GlobalVar.defaultStage = { directory : "", defaultZoom : 0.9, isPixelStage : false, boyfriend : [770,100], girlfriend : [400,130], opponent : [100,100], hide_girlfriend : false, camera_boyfriend : [0,0], camera_opponent : [0,0], camera_girlfriend : [0,0], camera_speed : 1};
+dge_const_GlobalVar.optionsControl = [["NOTES"],["4 KEY"],["Left","note_left"],["Down","note_down"],["Up","note_up"],["Right","note_right"],[],["1 KEY"],["Center","note_1K_space"],[],["2 KEY"],["Left","note_2K_left"],["Right","note_2K_right"],[],["3 KEY"],["Left","note_3K_left"],["Center","note_3K_space"],["Right","note_3K_right"],[],["5 KEY"],["Left","note_5K_left"],["Down","note_5K_down"],["Center","note_5K_space"],["Up","note_5K_up"],["Right","note_5K_right"],[],["6 KEY"],["Left","note_6K_left"],["Up","note_6K_up"],["Right","note_6K_right"],["Left 2","note_6K_left2"],["Down","note_6K_down"],["Right 2","note_6K_right2"],[],["7 KEY"],["Left","note_7K_left"],["Up","note_7K_up"],["Right","note_7K_right"],["Center","note_7K_space"],["Left 2","note_7K_left2"],["Down","note_7K_down"],["Right 2","note_7K_right2"],[],["8 KEY"],["Left","note_8K_left"],["Down","note_8K_down"],["Up","note_8K_up"],["Right","note_8K_right"],["Left 2","note_8K_left2"],["Down 2","note_8K_down2"],["Up 2","note_8K_up2"],["Right 2","note_8K_right2"],[],["9 KEY"],["Left","note_9K_left"],["Down","note_9K_down"],["Up","note_9K_up"],["Right","note_9K_right"],["Center","note_9K_space"],["Left 2","note_9K_left2"],["Down 2","note_9K_down2"],["Up 2","note_9K_up2"],["Right 2","note_9K_right2"],[],["10 KEY"],["Left","note_10K_left"],["Down","note_10K_down"],["Space","note_10K_space"],["Up","note_10K_up"],["Right","note_10K_right"],["Left 2","note_10K_left2"],["Down 2","note_10K_down2"],["Space 2","note_10K_space_2"],["Up 2","note_10K_up2"],["Right 2","note_10K_right2"],[],["11 KEY"],["Left","note_11K_left"],["Down","note_11K_down"],["Space","note_11K_space"],["Up","note_11K_up"],["Right","note_11K_right"],["Plus","note_11K_plus"],["Left 2","note_11K_left2"],["Down 2","note_11K_down2"],["Space 2","note_11K_space_2"],["Up 2","note_11K_up2"],["Right 2","note_11K_right2"],[],["12 KEY"],["Left","note_12K_left"],["Up","note_12K_up"],["Right","note_12K_right"],["Left 2","note_12K_left2"],["Down","note_12K_down"],["Right 2","note_12K_right2"],["Left 3","note_12K_left_2"],["Up 2","note_12K_up_2"],["Right 3","note_12K_right_2"],["Left 4","note_12K_left2_2"],["Down 2","note_12K_down_2"],["Right 4","note_12K_right2_2"],[],["13 KEY"],["Left","note_13K_left"],["Up","note_13K_up"],["Right","note_13K_right"],["Left 2","note_13K_left2"],["Down","note_13K_down"],["Right 2","note_13K_right2"],["Plus","note_13K_plus"],["Left 3","note_13K_left_2"],["Up 2","note_13K_up_2"],["Right 3","note_13K_right_2"],["Left 4","note_13K_left2_2"],["Down 2","note_13K_down_2"],["Right 4","note_13K_right2_2"],[],["14 KEY"],["Left","note_14K_left"],["Up","note_14K_up"],["Right","note_14K_right"],["Space","note_14K_space"],["Left 2","note_14K_left2"],["Down","note_14K_down"],["Right 2","note_14K_right2"],["Left 3","note_14K_left_2"],["Up 2","note_14K_up_2"],["Right 3","note_14K_right_2"],["Space 2","note_14K_space_2"],["Left 4","note_14K_left2_2"],["Down 2","note_14K_down_2"],["Right 4","note_14K_right2_2"],[],["15 KEY"],["Left","note_15K_left"],["Up","note_15K_up"],["Right","note_15K_right"],["Space","note_15K_space"],["Left 2","note_15K_left2"],["Down","note_15K_down"],["Right 2","note_15K_right2"],["Plus","note_15K_plus"],["Left 3","note_15K_left_2"],["Up 2","note_15K_up_2"],["Right 3","note_15K_right_2"],["Space 2","note_15K_space_2"],["Left 4","note_15K_left2_2"],["Down 2","note_15K_down_2"],["Right 4","note_15K_right2_2"],[],["16 KEY"],["Left","note_16K_left"],["Down","note_16K_down"],["Up","note_16K_up"],["Right","note_16K_right"],["Left 2","note_16K_left2"],["Down 2","note_16K_down2"],["Up 2","note_16K_up2"],["Right 2","note_16K_right2"],["Left 3","note_16K_left_2"],["Down 3","note_16K_down_2"],["Up 3","note_16K_up_2"],["Right 3","note_16K_right_2"],["Left 4","note_16K_left2_2"],["Down 4","note_16K_down2_2"],["Up 4","note_16K_up2_2"],["Right 4","note_16K_right2_2"],[],["17 KEY"],["Left","note_17K_left"],["Down","note_17K_down"],["Up","note_17K_up"],["Right","note_17K_right"],["Left 2","note_17K_left2"],["Down 2","note_17K_down2"],["Up 2","note_17K_up2"],["Right 2","note_17K_right2"],["Plus","note_17K_plus"],["Left 3","note_17K_left_2"],["Down 3","note_17K_down_2"],["Up 3","note_17K_up_2"],["Right 3","note_17K_right_2"],["Left 4","note_17K_left2_2"],["Down 4","note_17K_down2_2"],["Up 4","note_17K_up2_2"],["Right 4","note_17K_right2_2"],[],["18 KEY"],["Left","note_18K_left"],["Down","note_18K_down"],["Up","note_18K_up"],["Right","note_18K_right"],["Space","note_18K_space"],["Left 2","note_18K_left2"],["Down 2","note_18K_down2"],["Up 2","note_18K_up2"],["Right 2","note_18K_right2"],["Left 3","note_18K_left_2"],["Down 3","note_18K_down_2"],["Up 3","note_18K_up_2"],["Right 3","note_18K_right_2"],["Space 2","note_18K_space_2"],["Left 4","note_18K_left2_2"],["Down 4","note_18K_down2_2"],["Up 4","note_18K_up2_2"],["Right 4","note_18K_right2_2"],[],["19 KEY"],["Left","note_19K_left"],["Down","note_19K_down"],["Up","note_19K_up"],["Right","note_19K_right"],["Space","note_19K_space"],["Left 2","note_19K_left2"],["Down 2","note_19K_down2"],["Up 2","note_19K_up2"],["Right 2","note_19K_right2"],["Plus","note_19K_plus"],["Left 3","note_19K_left_2"],["Down 3","note_19K_down_2"],["Up 3","note_19K_up_2"],["Right 3","note_19K_right_2"],["Space 2","note_19K_space_2"],["Left 4","note_19K_left2_2"],["Down 4","note_19K_down2_2"],["Up 4","note_19K_up2_2"],["Right 4","note_19K_right2_2"],[],["UI"],["Left","ui_left"],["Down","ui_down"],["Up","ui_up"],["Right","ui_right"],[],["Reset","reset"],["Accept","accept"],["Back","back"],["Pause","pause"],[],["DEBUG"],["Key 1","debug_1"],["Key 2","debug_2"]];
 dge_const_GlobalVar.menuBackground = "menuDesat";
 dge_const_GlobalVar.menuBackground2 = "menuDesat";
 dge_const_GlobalVar.recolorableMenu = true;
@@ -182723,6 +182928,149 @@ dge_input_device_GamepadControls.buttonBinds = (function($this) {
 	_g.h["note_9K_down2"] = [0,-1];
 	_g.h["note_9K_up2"] = [3,-1];
 	_g.h["note_9K_right2"] = [1,-1];
+	_g.h["note_10K_left"] = [-1,-1];
+	_g.h["note_10K_down"] = [-1,-1];
+	_g.h["note_10K_space"] = [-1,-1];
+	_g.h["note_10K_up"] = [-1,-1];
+	_g.h["note_10K_right"] = [-1,-1];
+	_g.h["note_10K_left2"] = [-1,-1];
+	_g.h["note_10K_down2"] = [-1,-1];
+	_g.h["note_10K_space_2"] = [-1,-1];
+	_g.h["note_10K_up2"] = [-1,-1];
+	_g.h["note_10K_right2"] = [-1,-1];
+	_g.h["note_11K_left"] = [-1,-1];
+	_g.h["note_11K_down"] = [-1,-1];
+	_g.h["note_11K_space"] = [-1,-1];
+	_g.h["note_11K_up"] = [-1,-1];
+	_g.h["note_11K_right"] = [-1,-1];
+	_g.h["note_11K_plus"] = [-1,-1];
+	_g.h["note_11K_left2"] = [-1,-1];
+	_g.h["note_11K_down2"] = [-1,-1];
+	_g.h["note_11K_space_2"] = [-1,-1];
+	_g.h["note_11K_up2"] = [-1,-1];
+	_g.h["note_11K_right2"] = [-1,-1];
+	_g.h["note_12K_left"] = [-1,-1];
+	_g.h["note_12K_up"] = [-1,-1];
+	_g.h["note_12K_right"] = [-1,-1];
+	_g.h["note_12K_left2"] = [-1,-1];
+	_g.h["note_12K_down"] = [-1,-1];
+	_g.h["note_12K_right2"] = [-1,-1];
+	_g.h["note_12K_left_2"] = [-1,-1];
+	_g.h["note_12K_up_2"] = [-1,-1];
+	_g.h["note_12K_right_2"] = [-1,-1];
+	_g.h["note_12K_left2_2"] = [-1,-1];
+	_g.h["note_12K_down_2"] = [-1,-1];
+	_g.h["note_12K_right2_2"] = [-1,-1];
+	_g.h["note_13K_left"] = [-1,-1];
+	_g.h["note_13K_up"] = [-1,-1];
+	_g.h["note_13K_right"] = [-1,-1];
+	_g.h["note_13K_left2"] = [-1,-1];
+	_g.h["note_13K_down"] = [-1,-1];
+	_g.h["note_13K_right2"] = [-1,-1];
+	_g.h["note_13K_plus"] = [-1,-1];
+	_g.h["note_13K_left_2"] = [-1,-1];
+	_g.h["note_13K_up_2"] = [-1,-1];
+	_g.h["note_13K_right_2"] = [-1,-1];
+	_g.h["note_13K_left2_2"] = [-1,-1];
+	_g.h["note_13K_down_2"] = [-1,-1];
+	_g.h["note_13K_right2_2"] = [-1,-1];
+	_g.h["note_14K_left"] = [-1,-1];
+	_g.h["note_14K_up"] = [-1,-1];
+	_g.h["note_14K_right"] = [-1,-1];
+	_g.h["note_14K_space"] = [-1,-1];
+	_g.h["note_14K_left2"] = [-1,-1];
+	_g.h["note_14K_down"] = [-1,-1];
+	_g.h["note_14K_right2"] = [-1,-1];
+	_g.h["note_14K_left_2"] = [-1,-1];
+	_g.h["note_14K_up_2"] = [-1,-1];
+	_g.h["note_14K_right_2"] = [-1,-1];
+	_g.h["note_14K_space_2"] = [-1,-1];
+	_g.h["note_14K_left2_2"] = [-1,-1];
+	_g.h["note_14K_down_2"] = [-1,-1];
+	_g.h["note_14K_right2_2"] = [-1,-1];
+	_g.h["note_15K_left"] = [-1,-1];
+	_g.h["note_15K_up"] = [-1,-1];
+	_g.h["note_15K_right"] = [-1,-1];
+	_g.h["note_15K_space"] = [-1,-1];
+	_g.h["note_15K_left2"] = [-1,-1];
+	_g.h["note_15K_down"] = [-1,-1];
+	_g.h["note_15K_right2"] = [-1,-1];
+	_g.h["note_15K_plus"] = [-1,-1];
+	_g.h["note_15K_left_2"] = [-1,-1];
+	_g.h["note_15K_up_2"] = [-1,-1];
+	_g.h["note_15K_right_2"] = [-1,-1];
+	_g.h["note_15K_space_2"] = [-1,-1];
+	_g.h["note_15K_left2_2"] = [-1,-1];
+	_g.h["note_15K_down_2"] = [-1,-1];
+	_g.h["note_15K_right2_2"] = [-1,-1];
+	_g.h["note_16K_left"] = [-1,-1];
+	_g.h["note_16K_down"] = [-1,-1];
+	_g.h["note_16K_up"] = [-1,-1];
+	_g.h["note_16K_right"] = [-1,-1];
+	_g.h["note_16K_left2"] = [-1,-1];
+	_g.h["note_16K_down2"] = [-1,-1];
+	_g.h["note_16K_up2"] = [-1,-1];
+	_g.h["note_16K_right2"] = [-1,-1];
+	_g.h["note_16K_left_2"] = [-1,-1];
+	_g.h["note_16K_down_2"] = [-1,-1];
+	_g.h["note_16K_up_2"] = [-1,-1];
+	_g.h["note_16K_right_2"] = [-1,-1];
+	_g.h["note_16K_left2_2"] = [-1,-1];
+	_g.h["note_16K_down2_2"] = [-1,-1];
+	_g.h["note_16K_up2_2"] = [-1,-1];
+	_g.h["note_16K_right2_2"] = [-1,-1];
+	_g.h["note_17K_left"] = [-1,-1];
+	_g.h["note_17K_down"] = [-1,-1];
+	_g.h["note_17K_up"] = [-1,-1];
+	_g.h["note_17K_right"] = [-1,-1];
+	_g.h["note_17K_left2"] = [-1,-1];
+	_g.h["note_17K_down2"] = [-1,-1];
+	_g.h["note_17K_up2"] = [-1,-1];
+	_g.h["note_17K_right2"] = [-1,-1];
+	_g.h["note_17K_plus"] = [-1,-1];
+	_g.h["note_17K_left_2"] = [-1,-1];
+	_g.h["note_17K_down_2"] = [-1,-1];
+	_g.h["note_17K_up_2"] = [-1,-1];
+	_g.h["note_17K_right_2"] = [-1,-1];
+	_g.h["note_17K_left2_2"] = [-1,-1];
+	_g.h["note_17K_down2_2"] = [-1,-1];
+	_g.h["note_17K_up2_2"] = [-1,-1];
+	_g.h["note_17K_right2_2"] = [-1,-1];
+	_g.h["note_18K_left"] = [-1,-1];
+	_g.h["note_18K_down"] = [-1,-1];
+	_g.h["note_18K_up"] = [-1,-1];
+	_g.h["note_18K_right"] = [-1,-1];
+	_g.h["note_18K_space"] = [-1,-1];
+	_g.h["note_18K_left2"] = [-1,-1];
+	_g.h["note_18K_down2"] = [-1,-1];
+	_g.h["note_18K_up2"] = [-1,-1];
+	_g.h["note_18K_right2"] = [-1,-1];
+	_g.h["note_18K_left_2"] = [-1,-1];
+	_g.h["note_18K_down_2"] = [-1,-1];
+	_g.h["note_18K_up_2"] = [-1,-1];
+	_g.h["note_18K_right_2"] = [-1,-1];
+	_g.h["note_18K_left2_2"] = [-1,-1];
+	_g.h["note_18K_down2_2"] = [-1,-1];
+	_g.h["note_18K_up2_2"] = [-1,-1];
+	_g.h["note_18K_right2_2"] = [-1,-1];
+	_g.h["note_19K_left"] = [-1,-1];
+	_g.h["note_19K_down"] = [-1,-1];
+	_g.h["note_19K_up"] = [-1,-1];
+	_g.h["note_19K_right"] = [-1,-1];
+	_g.h["note_19K_space"] = [-1,-1];
+	_g.h["note_19K_left2"] = [-1,-1];
+	_g.h["note_19K_down2"] = [-1,-1];
+	_g.h["note_19K_up2"] = [-1,-1];
+	_g.h["note_19K_right2"] = [-1,-1];
+	_g.h["note_19K_plus"] = [-1,-1];
+	_g.h["note_19K_left_2"] = [-1,-1];
+	_g.h["note_19K_down_2"] = [-1,-1];
+	_g.h["note_19K_up_2"] = [-1,-1];
+	_g.h["note_19K_right_2"] = [-1,-1];
+	_g.h["note_19K_left2_2"] = [-1,-1];
+	_g.h["note_19K_down2_2"] = [-1,-1];
+	_g.h["note_19K_up2_2"] = [-1,-1];
+	_g.h["note_19K_right2_2"] = [-1,-1];
 	_g.h["ui_left"] = [13,37];
 	_g.h["ui_down"] = [12,36];
 	_g.h["ui_up"] = [11,34];
@@ -182785,6 +183133,151 @@ dge_input_device_KeyboardControls.keyBinds = (function($this) {
 	_g.h["note_9K_down2"] = [74,-1];
 	_g.h["note_9K_up2"] = [75,-1];
 	_g.h["note_9K_right2"] = [76,-1];
+	_g.h["note_10K_left"] = [65,-1];
+	_g.h["note_10K_down"] = [83,-1];
+	_g.h["note_10K_space"] = [68,-1];
+	_g.h["note_10K_up"] = [70,-1];
+	_g.h["note_10K_right"] = [71,-1];
+	_g.h["note_10K_left2"] = [72,-1];
+	_g.h["note_10K_down2"] = [74,-1];
+	_g.h["note_10K_space_2"] = [75,-1];
+	_g.h["note_10K_up2"] = [76,-1];
+	_g.h["note_10K_right2"] = [186,-1];
+	_g.h["note_11K_left"] = [65,-1];
+	_g.h["note_11K_down"] = [83,-1];
+	_g.h["note_11K_space"] = [68,-1];
+	_g.h["note_11K_up"] = [70,-1];
+	_g.h["note_11K_right"] = [71,-1];
+	_g.h["note_11K_plus"] = [32,-1];
+	_g.h["note_11K_left2"] = [72,-1];
+	_g.h["note_11K_down2"] = [74,-1];
+	_g.h["note_11K_space_2"] = [75,-1];
+	_g.h["note_11K_up2"] = [76,-1];
+	_g.h["note_11K_right2"] = [186,-1];
+	_g.h["note_12K_left"] = [65,-1];
+	_g.h["note_12K_up"] = [83,-1];
+	_g.h["note_12K_right"] = [68,-1];
+	_g.h["note_12K_left2"] = [70,-1];
+	_g.h["note_12K_down"] = [71,-1];
+	_g.h["note_12K_right2"] = [72,-1];
+	_g.h["note_12K_left_2"] = [66,-1];
+	_g.h["note_12K_up_2"] = [78,-1];
+	_g.h["note_12K_right_2"] = [77,-1];
+	_g.h["note_12K_left2_2"] = [188,-1];
+	_g.h["note_12K_down_2"] = [190,-1];
+	_g.h["note_12K_right2_2"] = [191,-1];
+	_g.h["note_13K_left"] = [65,-1];
+	_g.h["note_13K_up"] = [83,-1];
+	_g.h["note_13K_right"] = [68,-1];
+	_g.h["note_13K_left2"] = [70,-1];
+	_g.h["note_13K_down"] = [71,-1];
+	_g.h["note_13K_right2"] = [72,-1];
+	_g.h["note_13K_plus"] = [32,-1];
+	_g.h["note_13K_left_2"] = [66,-1];
+	_g.h["note_13K_up_2"] = [78,-1];
+	_g.h["note_13K_right_2"] = [77,-1];
+	_g.h["note_13K_left2_2"] = [188,-1];
+	_g.h["note_13K_down_2"] = [190,-1];
+	_g.h["note_13K_right2_2"] = [191,-1];
+	_g.h["note_14K_left"] = [65,-1];
+	_g.h["note_14K_up"] = [83,-1];
+	_g.h["note_14K_right"] = [68,-1];
+	_g.h["note_14K_space"] = [70,-1];
+	_g.h["note_14K_left2"] = [71,-1];
+	_g.h["note_14K_down"] = [72,-1];
+	_g.h["note_14K_right2"] = [74,-1];
+	_g.h["note_14K_left_2"] = [86,-1];
+	_g.h["note_14K_up_2"] = [66,-1];
+	_g.h["note_14K_right_2"] = [78,-1];
+	_g.h["note_14K_space_2"] = [77,-1];
+	_g.h["note_14K_left2_2"] = [188,-1];
+	_g.h["note_14K_down_2"] = [190,-1];
+	_g.h["note_14K_right2_2"] = [191,-1];
+	_g.h["note_15K_left"] = [65,-1];
+	_g.h["note_15K_up"] = [83,-1];
+	_g.h["note_15K_right"] = [68,-1];
+	_g.h["note_15K_space"] = [70,-1];
+	_g.h["note_15K_left2"] = [71,-1];
+	_g.h["note_15K_down"] = [72,-1];
+	_g.h["note_15K_right2"] = [74,-1];
+	_g.h["note_15K_plus"] = [32,-1];
+	_g.h["note_15K_left_2"] = [86,-1];
+	_g.h["note_15K_up_2"] = [66,-1];
+	_g.h["note_15K_right_2"] = [78,-1];
+	_g.h["note_15K_space_2"] = [77,-1];
+	_g.h["note_15K_left2_2"] = [188,-1];
+	_g.h["note_15K_down_2"] = [190,-1];
+	_g.h["note_15K_right2_2"] = [191,-1];
+	_g.h["note_16K_left"] = [65,-1];
+	_g.h["note_16K_down"] = [83,-1];
+	_g.h["note_16K_up"] = [68,-1];
+	_g.h["note_16K_right"] = [70,-1];
+	_g.h["note_16K_left2"] = [71,-1];
+	_g.h["note_16K_down2"] = [72,-1];
+	_g.h["note_16K_up2"] = [74,-1];
+	_g.h["note_16K_right2"] = [75,-1];
+	_g.h["note_16K_left_2"] = [67,-1];
+	_g.h["note_16K_down_2"] = [86,-1];
+	_g.h["note_16K_up_2"] = [66,-1];
+	_g.h["note_16K_right_2"] = [78,-1];
+	_g.h["note_16K_left2_2"] = [77,-1];
+	_g.h["note_16K_down2_2"] = [188,-1];
+	_g.h["note_16K_up2_2"] = [190,-1];
+	_g.h["note_16K_right2_2"] = [191,-1];
+	_g.h["note_17K_left"] = [65,-1];
+	_g.h["note_17K_down"] = [83,-1];
+	_g.h["note_17K_up"] = [68,-1];
+	_g.h["note_17K_right"] = [70,-1];
+	_g.h["note_17K_left2"] = [71,-1];
+	_g.h["note_17K_down2"] = [72,-1];
+	_g.h["note_17K_up2"] = [74,-1];
+	_g.h["note_17K_right2"] = [75,-1];
+	_g.h["note_17K_plus"] = [32,-1];
+	_g.h["note_17K_left_2"] = [67,-1];
+	_g.h["note_17K_down_2"] = [86,-1];
+	_g.h["note_17K_up_2"] = [66,-1];
+	_g.h["note_17K_right_2"] = [78,-1];
+	_g.h["note_17K_left2_2"] = [77,-1];
+	_g.h["note_17K_down2_2"] = [188,-1];
+	_g.h["note_17K_up2_2"] = [190,-1];
+	_g.h["note_17K_right2_2"] = [191,-1];
+	_g.h["note_18K_left"] = [65,-1];
+	_g.h["note_18K_down"] = [83,-1];
+	_g.h["note_18K_up"] = [68,-1];
+	_g.h["note_18K_right"] = [70,-1];
+	_g.h["note_18K_space"] = [71,-1];
+	_g.h["note_18K_left2"] = [72,-1];
+	_g.h["note_18K_down2"] = [74,-1];
+	_g.h["note_18K_up2"] = [75,-1];
+	_g.h["note_18K_right2"] = [76,-1];
+	_g.h["note_18K_left_2"] = [88,-1];
+	_g.h["note_18K_down_2"] = [67,-1];
+	_g.h["note_18K_up_2"] = [86,-1];
+	_g.h["note_18K_right_2"] = [66,-1];
+	_g.h["note_18K_space_2"] = [78,-1];
+	_g.h["note_18K_left2_2"] = [77,-1];
+	_g.h["note_18K_down2_2"] = [188,-1];
+	_g.h["note_18K_up2_2"] = [190,-1];
+	_g.h["note_18K_right2_2"] = [191,-1];
+	_g.h["note_19K_left"] = [65,-1];
+	_g.h["note_19K_down"] = [83,-1];
+	_g.h["note_19K_up"] = [68,-1];
+	_g.h["note_19K_right"] = [70,-1];
+	_g.h["note_19K_space"] = [71,-1];
+	_g.h["note_19K_left2"] = [72,-1];
+	_g.h["note_19K_down2"] = [74,-1];
+	_g.h["note_19K_up2"] = [75,-1];
+	_g.h["note_19K_right2"] = [76,-1];
+	_g.h["note_19K_plus"] = [32,-1];
+	_g.h["note_19K_left_2"] = [88,-1];
+	_g.h["note_19K_down_2"] = [67,-1];
+	_g.h["note_19K_up_2"] = [86,-1];
+	_g.h["note_19K_right_2"] = [66,-1];
+	_g.h["note_19K_space_2"] = [78,-1];
+	_g.h["note_19K_left2_2"] = [77,-1];
+	_g.h["note_19K_down2_2"] = [188,-1];
+	_g.h["note_19K_up2_2"] = [190,-1];
+	_g.h["note_19K_right2_2"] = [191,-1];
 	_g.h["ui_left"] = [65,37];
 	_g.h["ui_down"] = [83,40];
 	_g.h["ui_up"] = [87,38];
