@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "431";
+	app.meta.h["build"] = "432";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.3";
+	app.meta.h["version"] = "27.0.4";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -10135,6 +10135,20 @@ dge_backend_EKUtil.makecontrol = function(k,dirs) {
 	}
 	return _g;
 };
+dge_backend_EKUtil.convertTo4K = function(index) {
+	switch(index) {
+	case dge_backend_EKUtil.D2:case dge_backend_EKUtil.DA:case dge_backend_EKUtil.DA2:
+		return dge_backend_EKUtil.D;
+	case dge_backend_EKUtil.L2:case dge_backend_EKUtil.LA:case dge_backend_EKUtil.LA2:
+		return dge_backend_EKUtil.L;
+	case dge_backend_EKUtil.C:case dge_backend_EKUtil.C2:case dge_backend_EKUtil.P:case dge_backend_EKUtil.U2:case dge_backend_EKUtil.UA:case dge_backend_EKUtil.UA2:
+		return dge_backend_EKUtil.U;
+	case dge_backend_EKUtil.R2:case dge_backend_EKUtil.RA:case dge_backend_EKUtil.RA2:
+		return dge_backend_EKUtil.R;
+	default:
+		return index & 4;
+	}
+};
 var ClientPrefs = function() { };
 $hxClasses["ClientPrefs"] = ClientPrefs;
 ClientPrefs.__name__ = "ClientPrefs";
@@ -10186,7 +10200,6 @@ ClientPrefs.saveSettings = function() {
 	flixel_FlxG.save.data.clsstrum = ClientPrefs.clsstrum;
 	flixel_FlxG.save.data.longNoteAlpha = ClientPrefs.longNoteAlpha;
 	flixel_FlxG.save.data.noteSplashAlpha = ClientPrefs.noteSplashAlpha;
-	flixel_FlxG.save.data.fpsStrumAnim = ClientPrefs.fpsStrumAnim;
 	flixel_FlxG.save.data.downScroll = ClientPrefs.downScroll;
 	flixel_FlxG.save.data.middleScroll = ClientPrefs.middleScroll;
 	flixel_FlxG.save.data.opponentStrums = ClientPrefs.opponentStrums;
@@ -10361,9 +10374,6 @@ ClientPrefs.loadPrefs = function() {
 	}
 	if(flixel_FlxG.save.data.noteSplashAlpha != null) {
 		ClientPrefs.noteSplashAlpha = flixel_FlxG.save.data.noteSplashAlpha;
-	}
-	if(flixel_FlxG.save.data.fpsStrumAnim != null) {
-		ClientPrefs.fpsStrumAnim = flixel_FlxG.save.data.fpsStrumAnim;
 	}
 	if(flixel_FlxG.save.data.middleScroll != null) {
 		ClientPrefs.middleScroll = flixel_FlxG.save.data.middleScroll;
@@ -11029,15 +11039,13 @@ CoolUtil.addSpecialAnimation = function(sprite,anim,xmlName,defaultXmlName,loop,
 	if(loop == null) {
 		loop = true;
 	}
-	var hasAnim = true;
 	if(sprite != null && sprite.animation != null && anim.length > 0 && xmlName.length > 0 && defaultXmlName.length > 0) {
 		sprite.animation.addByPrefix(anim,xmlName,framerate,loop);
-		if(!sprite.animation.exists(anim)) {
-			hasAnim = false;
+		if(xmlName != defaultXmlName && !sprite.animation.exists(anim)) {
 			sprite.animation.addByPrefix(anim,defaultXmlName,framerate,loop);
 		}
 	}
-	return hasAnim;
+	return sprite.animation.exists(anim);
 };
 CoolUtil.alignItem = function(key,obj,alignType) {
 	if(alignType == null) {
@@ -22343,21 +22351,27 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 	}
 	,loadNoteAnims: function() {
 		var specialAnim = CoolUtil.addSpecialAnimation;
-		var keyCount = dge_backend_EKUtil.colArray.length;
+		var ekColor = dge_backend_EKUtil.colArray;
+		var keyCount = ekColor.length;
 		if(this.noteData > -1) {
 			var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData) % keyCount;
-			var colorDef = dge_backend_EKUtil.defaultCol.toLowerCase();
-			var colGet = dge_backend_EKUtil.colArray[animIndex];
+			var colGet = ekColor[animIndex];
+			var indexDef = dge_backend_EKUtil.convertTo4K(animIndex);
+			var colorDef = ekColor[indexDef % keyCount].toLowerCase();
 			if(!this.isSustainNote) {
 				specialAnim(this,colGet + "Scroll",colGet + "0",colorDef + "0");
 				specialAnim(this,colGet + "Scroll_down",colGet + "_DownScroll0",colorDef + "_DownScroll0");
 			} else if(this.sustainTail) {
-				if(colGet.toLowerCase() == "purple") {
-					specialAnim(this,"purpleholdend","pruple end hold0",colorDef + " hold end0");
-					specialAnim(this,"purpleholdend_down","pruple end hold_DownScroll0",colorDef + " hold end_DownScroll0");
-				}
 				specialAnim(this,colGet + "holdend",colGet + " hold end0",colorDef + " hold end0");
 				specialAnim(this,colGet + "holdend_down",colGet + " hold end_DownScroll0",colorDef + " hold end_DownScroll0");
+				if(colorDef == "purple" || colGet.toLowerCase() == "purple") {
+					if(!this.animation.exists(colGet + "holdend")) {
+						this.animation.addByPrefix(colGet + "holdend","pruple end hold0",24);
+					}
+					if(!this.animation.exists(colGet + "holdend_down")) {
+						this.animation.addByPrefix(colGet + "holdend","pruple end hold_DownScroll0",24);
+					}
+				}
 			} else {
 				specialAnim(this,colGet + "hold",colGet + " hold piece0",colorDef + " hold piece0");
 				specialAnim(this,colGet + "hold_down",colGet + " hold piece_DownScroll0",colorDef + " hold piece_DownScroll0");
@@ -22929,7 +22943,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
 					var e = haxe_Exception.caught(_g1).unwrap();
-					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1425, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1427, className : "Note", methodName : "setConfig"});
 				}
 			} else {
 				try {
@@ -22944,7 +22958,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g4 ) {
 					haxe_NativeStackTrace.lastError = _g4;
 					var e1 = haxe_Exception.caught(_g4).unwrap();
-					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1436, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1438, className : "Note", methodName : "setConfig"});
 					dge_backend_CacheTools.jsonParse.h[name] = { };
 				}
 			}
@@ -23340,20 +23354,24 @@ NoteSplash.prototype = $extend(flixel_FlxSprite.prototype,{
 		var animIndex = dge_backend_EKUtil.getColorIndex(data) % col.length;
 		var colorAnim = col[animIndex];
 		if(this.note != null && this.note.getActualDownscroll()) {
-			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1 + "_DownScroll","note splash " + colorAnim + " " + 1,false,ClientPrefs.fpsStrumAnim);
+			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1 + "_DownScroll","note splash " + colorAnim + " " + 1,false,24);
 		} else {
-			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1,ClientPrefs.fpsStrumAnim,false);
+			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + colorAnim + " " + 1,24,false);
 		}
-		if(this.animation != null && !this.animation.exists("note" + animIndex + "-" + 1)) {
-			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 1,ClientPrefs.fpsStrumAnim,false);
+		if(!this.animation.exists("note" + animIndex + "-" + 1)) {
+			var defIndex = dge_backend_EKUtil.convertTo4K(animIndex);
+			var defaultAnim = col[defIndex % col.length].toLowerCase();
+			this.animation.addByPrefix("note" + animIndex + "-" + 1,"note splash " + defaultAnim + " " + 1,24,false);
 		}
 		if(this.note != null && this.note.getActualDownscroll()) {
-			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2 + "_DownScroll","note splash " + colorAnim + " " + 2,false,ClientPrefs.fpsStrumAnim);
+			CoolUtil.addSpecialAnimation(this,"note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2 + "_DownScroll","note splash " + colorAnim + " " + 2,false,24);
 		} else {
-			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2,ClientPrefs.fpsStrumAnim,false);
+			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + colorAnim + " " + 2,24,false);
 		}
-		if(this.animation != null && !this.animation.exists("note" + animIndex + "-" + 2)) {
-			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + dge_backend_EKUtil.defaultCol.toLowerCase() + " " + 2,ClientPrefs.fpsStrumAnim,false);
+		if(!this.animation.exists("note" + animIndex + "-" + 2)) {
+			var defIndex = dge_backend_EKUtil.convertTo4K(animIndex);
+			var defaultAnim = col[defIndex % col.length].toLowerCase();
+			this.animation.addByPrefix("note" + animIndex + "-" + 2,"note splash " + defaultAnim + " " + 2,24,false);
 		}
 	}
 	,update: function(elapsed) {
@@ -34144,19 +34162,21 @@ StrumNote.prototype = $extend(flixel_FlxSprite.prototype,{
 		var animIndex = dge_backend_EKUtil.getColorIndex(this.noteData);
 		var directName = direct[animIndex % direct.length].toLowerCase();
 		var xmlName = "arrow" + directName.toUpperCase();
-		var colorName = dge_backend_EKUtil.colArray[animIndex & dge_backend_EKUtil.colArray.length];
+		var colArray = dge_backend_EKUtil.colArray;
+		var colorName = colArray[animIndex & colArray.length];
 		var addAnim = CoolUtil.addSpecialAnimation;
-		var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
-		var defaultDirection = dge_backend_EKUtil.defaultDirection.toLowerCase();
-		var staticXMLDef = "arrow" + defaultDirection;
+		var indexDef = dge_backend_EKUtil.convertTo4K(animIndex);
+		var defaultColor = colArray[indexDef % colArray.length].toLowerCase();
+		var defaultDirection = direct[indexDef % direct.length].toLowerCase();
+		var staticXMLDef = "arrow" + defaultDirection.toUpperCase();
 		addAnim(this,"static",xmlName + "0",staticXMLDef + "0");
-		addAnim(this,"pressed",directName + " press0",defaultDirection + " press0",false,ClientPrefs.fpsStrumAnim);
-		addAnim(this,"confirm",directName + " confirm0",defaultDirection + " confirm0",false,ClientPrefs.fpsStrumAnim);
-		addAnim(this,"notes",colorName + "0",defaultColor + "0",true,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"pressed",directName + " press0",defaultDirection + " press0",false,24);
+		addAnim(this,"confirm",directName + " confirm0",defaultDirection + " confirm0",false,24);
+		addAnim(this,"notes",colorName + "0",defaultColor + "0",true,24);
 		addAnim(this,"static_down",xmlName + "_DownScroll0",staticXMLDef + "_DownScroll0");
-		addAnim(this,"pressed_down",directName + " press_DownScroll0",defaultDirection + " press_DownScroll0",false,ClientPrefs.fpsStrumAnim);
-		addAnim(this,"confirm_down",directName + " confirm_DownScroll0",defaultDirection + " confirm_DownScroll0",false,ClientPrefs.fpsStrumAnim);
-		addAnim(this,"notes_down",colorName + "_DownScroll0",defaultColor + "_DownScroll0",true,ClientPrefs.fpsStrumAnim);
+		addAnim(this,"pressed_down",directName + " press_DownScroll0",defaultDirection + " press_DownScroll0",false,24);
+		addAnim(this,"confirm_down",directName + " confirm_DownScroll0",defaultDirection + " confirm_DownScroll0",false,24);
+		addAnim(this,"notes_down",colorName + "_DownScroll0",defaultColor + "_DownScroll0",true,24);
 	}
 	,get_cameras: function() {
 		return this._cameras;
@@ -41363,16 +41383,20 @@ dge_obj_game_HoldCover.prototype = $extend(flixel_FlxSprite.prototype,{
 		var animIndex = dge_backend_EKUtil.getColorIndex(data) % colors.length;
 		var nameColor = colors[animIndex];
 		var specialAnim = CoolUtil.addSpecialAnimation;
-		var defaultColor = dge_backend_EKUtil.defaultCol.toLowerCase();
+		var indexDef = dge_backend_EKUtil.convertTo4K(animIndex);
+		var defaultColor = colors[indexDef % colors.length].toLowerCase();
 		if(this.note != null && this.note.getActualDownscroll()) {
-			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "_DownScroll0","hold cover " + nameColor + "0",false,ClientPrefs.fpsStrumAnim);
-			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end_DownScroll0","hold cover " + nameColor + " end0",false,ClientPrefs.fpsStrumAnim);
-			if(this.animation != null && !this.animation.exists("hold")) {
-				this.animation.addByPrefix("hold","hold cover " + defaultColor + "0",ClientPrefs.fpsStrumAnim);
-			}
+			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "_DownScroll0","hold cover " + nameColor + "0",false,24);
+			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end_DownScroll0","hold cover " + nameColor + " end0",false,24);
 		} else {
-			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "0","hold cover " + defaultColor + "0",false,ClientPrefs.fpsStrumAnim);
-			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end0","hold cover " + defaultColor + " end0",false,ClientPrefs.fpsStrumAnim);
+			specialAnim(this,"hold" + animIndex,"hold cover " + nameColor + "0","hold cover " + defaultColor + "0",false,24);
+			specialAnim(this,"end" + animIndex,"hold cover " + nameColor + " end0","hold cover " + defaultColor + " end0",false,24);
+		}
+		if(!this.animation.exists("hold")) {
+			this.animation.addByPrefix("hold","hold cover " + defaultColor + "0",24);
+		}
+		if(!this.animation.exists("end")) {
+			this.animation.addByPrefix("end","hold cover " + defaultColor + " end0",24);
 		}
 	}
 	,setupThis: function(x,y,noteData,strum,note) {
@@ -43319,8 +43343,8 @@ var options_BaseOptionsMenu = function() {
 		note.scale.set(0.7,0.7);
 		this.add(note);
 		note.set_visible(false);
-		note.animation.addByPrefix("idle","arrow" + this.arrowDir[i].toUpperCase(),ClientPrefs.fpsStrumAnim,true);
-		note.animation.addByPrefix("confirm",this.arrowDir[i].toLowerCase() + " confirm",ClientPrefs.fpsStrumAnim,true);
+		note.animation.addByPrefix("idle","arrow" + this.arrowDir[i].toUpperCase(),24,true);
+		note.animation.addByPrefix("confirm",this.arrowDir[i].toLowerCase() + " confirm",24,true);
 		note.animation.play("idle");
 		this.spriteNote.push(note);
 	}
@@ -43329,7 +43353,7 @@ var options_BaseOptionsMenu = function() {
 	note_c.scale.set(0.7,0.7);
 	this.add(note_c);
 	note_c.set_visible(false);
-	note_c.animation.addByPrefix("idle",this.noteColor[0].toLowerCase() + "0",ClientPrefs.fpsStrumAnim,true);
+	note_c.animation.addByPrefix("idle",this.noteColor[0].toLowerCase() + "0",24,true);
 	note_c.animation.play("idle");
 	this.spriteNote_c.push(note_c);
 	var note_c = new flixel_FlxSprite(862,0);
@@ -43337,7 +43361,7 @@ var options_BaseOptionsMenu = function() {
 	note_c.scale.set(0.7,0.7);
 	this.add(note_c);
 	note_c.set_visible(false);
-	note_c.animation.addByPrefix("idle",this.noteColor[1].toLowerCase() + "0",ClientPrefs.fpsStrumAnim,true);
+	note_c.animation.addByPrefix("idle",this.noteColor[1].toLowerCase() + "0",24,true);
 	note_c.animation.play("idle");
 	this.spriteNote_c.push(note_c);
 	var note_c = new flixel_FlxSprite(974,0);
@@ -43345,7 +43369,7 @@ var options_BaseOptionsMenu = function() {
 	note_c.scale.set(0.7,0.7);
 	this.add(note_c);
 	note_c.set_visible(false);
-	note_c.animation.addByPrefix("idle",this.noteColor[2].toLowerCase() + "0",ClientPrefs.fpsStrumAnim,true);
+	note_c.animation.addByPrefix("idle",this.noteColor[2].toLowerCase() + "0",24,true);
 	note_c.animation.play("idle");
 	this.spriteNote_c.push(note_c);
 	var note_c = new flixel_FlxSprite(1086,0);
@@ -43353,7 +43377,7 @@ var options_BaseOptionsMenu = function() {
 	note_c.scale.set(0.7,0.7);
 	this.add(note_c);
 	note_c.set_visible(false);
-	note_c.animation.addByPrefix("idle",this.noteColor[3].toLowerCase() + "0",ClientPrefs.fpsStrumAnim,true);
+	note_c.animation.addByPrefix("idle",this.noteColor[3].toLowerCase() + "0",24,true);
 	note_c.animation.play("idle");
 	this.spriteNote_c.push(note_c);
 	var _g = 0;
@@ -44554,10 +44578,6 @@ var dge_states_options_VisualUISubState = function() {
 	option.changeValue = 0.01;
 	option.decimals = 2;
 	this.addOption(option);
-	var option = new options_Option("Strum FPS","How Much FPS To Strum Animation(Affected Notesplash Too).","fpsStrumAnim","int",24);
-	option.minValue = 5;
-	option.scrollSpeed = 10;
-	this.addOption(option);
 	var option = new options_Option("Note Size","How Much Note Size Be(No Pixel Note).","strumsize","float",0.7);
 	option.minValue = 0.25;
 	option.maxValue = 5;
@@ -44734,8 +44754,8 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 		while(_g < _g1) {
 			var i = _g++;
 			this.spriteNote[i].set_frames(fr);
-			this.spriteNote[i].animation.addByPrefix("idle","arrow" + this.arrowDir[i].toUpperCase(),ClientPrefs.fpsStrumAnim,true);
-			this.spriteNote[i].animation.addByPrefix("confirm",this.arrowDir[i].toLowerCase() + " confirm",ClientPrefs.fpsStrumAnim,true);
+			this.spriteNote[i].animation.addByPrefix("idle","arrow" + this.arrowDir[i].toUpperCase(),24,true);
+			this.spriteNote[i].animation.addByPrefix("confirm",this.arrowDir[i].toLowerCase() + " confirm",24,true);
 			this.spriteNote[i].animation.play("idle");
 			var _this = this.spriteNote[i];
 			_this.origin.set(_this.frameWidth * 0.5,_this.frameHeight * 0.5);
@@ -44746,7 +44766,7 @@ dge_states_options_VisualUISubState.prototype = $extend(options_BaseOptionsMenu.
 		while(_g < _g1) {
 			var i = _g++;
 			this.spriteNote_c[i].set_frames(fr);
-			this.spriteNote_c[i].animation.addByPrefix("idle",this.noteColor[i].toLowerCase() + "0",ClientPrefs.fpsStrumAnim,true);
+			this.spriteNote_c[i].animation.addByPrefix("idle",this.noteColor[i].toLowerCase() + "0",24,true);
 			this.spriteNote_c[i].animation.play("idle");
 		}
 	}
@@ -47529,6 +47549,9 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 		var _g1 = mc * 3;
 		while(_g < _g1) {
 			var i = _g++;
+			if(i >= this.strumLineNotes.length) {
+				break;
+			}
 			this.strumLineNotes.members[i].set_y(this.strumLine.y);
 		}
 		flixel_FlxG.mouse.set_visible(true);
@@ -48024,6 +48047,9 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 		var _g1 = mc * 3;
 		while(_g < _g1) {
 			var i = _g++;
+			if(i >= this.strumLineNotes.length) {
+				break;
+			}
 			this.strumLineNotes.members[i].set_y(this.strumLine.y);
 			this.strumLineNotes.members[i].set_alpha(flixel_FlxG.sound.music._channel != null ? 1 : 0.35);
 		}
@@ -49138,7 +49164,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 			}
 		}
 		var noteDataToCheck = actualNoteData;
-		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3696, className : "editors.ChartingState", methodName : "deleteNote"});
+		haxe_Log.trace(noteDataToCheck,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3698, className : "editors.ChartingState", methodName : "deleteNote"});
 		if(noteDataToCheck > -1) {
 			var _g = 0;
 			var _g1 = this._song.notes[editors_ChartingState.curSec].sectionNotes;
@@ -49236,7 +49262,7 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 				}
 			}
 		}
-		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3802, className : "editors.ChartingState", methodName : "addNote"});
+		haxe_Log.trace(noteData,{ fileName : "source/editors/ChartingState.hx", lineNumber : 3804, className : "editors.ChartingState", methodName : "addNote"});
 		if(type != null) {
 			daType = type;
 		}
@@ -130297,7 +130323,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 289880;
+	this.version = 372643;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -182573,8 +182599,6 @@ openfl_display_DisplayObject.__tempStack = new lime_utils_ObjectPool(function() 
 Character.DEFAULT_CHARACTER = "bf";
 dge_backend_EKUtil.colArray = ["purple","blue","green","red","space","yellow","purplealt","redalt","bluealt","purple2","blue2","green2","red2","space2","yellow2","purplealt2","redalt2","bluealt2","plus"];
 dge_backend_EKUtil.direction = ["left","down","up","right","space","leftalt","downalt","upalt","rightalt","left2","down2","up2","right2","space2","leftalt2","downalt2","upalt2","rightalt2","plus"];
-dge_backend_EKUtil.defaultCol = "green";
-dge_backend_EKUtil.defaultDirection = "up";
 dge_backend_EKUtil.L = 0;
 dge_backend_EKUtil.D = 1;
 dge_backend_EKUtil.U = 2;
@@ -182667,7 +182691,6 @@ ClientPrefs.dflnoteskin = "NOTE_assets";
 ClientPrefs.longNoteAlpha = 0.6;
 ClientPrefs.strumsize = 1;
 ClientPrefs.clsstrum = false;
-ClientPrefs.fpsStrumAnim = 24;
 ClientPrefs.noteSplashAlpha = 0.6;
 ClientPrefs.noteSplashesOpt = true;
 ClientPrefs.virtualButtonAlpha = 0.75;
