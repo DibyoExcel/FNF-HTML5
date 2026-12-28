@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "432";
+	app.meta.h["build"] = "434";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.4";
+	app.meta.h["version"] = "27.0.5";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -21767,7 +21767,6 @@ var Note = function(strumTime,noteData,prevNote,sustainNote,inEditor,mustPress,g
 	this.alignSustainNote = "center";
 	this.sustainTail = false;
 	this.fieldTarget = "";
-	this.customField = false;
 	this.animConfirm = "";
 	this.playStrumAnim = true;
 	this.ignoreTextureChange = false;
@@ -21956,7 +21955,6 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 	,ignoreTextureChange: null
 	,playStrumAnim: null
 	,animConfirm: null
-	,customField: null
 	,fieldTarget: null
 	,sustainTail: null
 	,alignSustainNote: null
@@ -22943,7 +22941,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g1 ) {
 					haxe_NativeStackTrace.lastError = _g1;
 					var e = haxe_Exception.caught(_g1).unwrap();
-					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1427, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e,{ fileName : "source/Note.hx", lineNumber : 1426, className : "Note", methodName : "setConfig"});
 				}
 			} else {
 				try {
@@ -22958,7 +22956,7 @@ Note.prototype = $extend(flixel_FlxSprite.prototype,{
 				} catch( _g4 ) {
 					haxe_NativeStackTrace.lastError = _g4;
 					var e1 = haxe_Exception.caught(_g4).unwrap();
-					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1438, className : "Note", methodName : "setConfig"});
+					haxe_Log.trace(e1,{ fileName : "source/Note.hx", lineNumber : 1437, className : "Note", methodName : "setConfig"});
 					dge_backend_CacheTools.jsonParse.h[name] = { };
 				}
 			}
@@ -24408,6 +24406,9 @@ var PlayState = function(TransIn,TransOut) {
 	this.boyfriendIdled = false;
 	this.boyfriendIdleTime = 0.0;
 	this.keysPressed = [];
+	this.fieldPlyAffectHealth = true;
+	this.fieldOptAffectHealth = true;
+	this.fieldPlayerBotList = [""];
 	this.countdownTexturePixel = ["pixelUI/ready-pixel","pixelUI/set-pixel","pixelUI/date-pixel"];
 	this.countdownTexture = ["ready","set","go"];
 	this.numTexture = "comboAtlas";
@@ -24425,7 +24426,7 @@ var PlayState = function(TransIn,TransOut) {
 	this.camGameMult = Math.max(flixel_FlxG.width / 1280,flixel_FlxG.height / 720);
 	this.hintColorStrums = -65536;
 	this.showHintPlayableField = true;
-	this.playableField = [];
+	this.playableField = [""];
 	this.oldTransitionNotes = false;
 	this.mergeHealthColor = false;
 	this.colorOrder = [];
@@ -24722,6 +24723,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,numTexture: null
 	,countdownTexture: null
 	,countdownTexturePixel: null
+	,fieldPlayerBotList: null
+	,fieldOptAffectHealth: null
+	,fieldPlyAffectHealth: null
 	,keysPressed: null
 	,boyfriendIdleTime: null
 	,boyfriendIdled: null
@@ -25877,7 +25881,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		this.playbackRate = value;
 		flixel_animation_FlxAnimationController.globalSpeed = value;
-		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1748, className : "PlayState", methodName : "set_playbackRate"});
+		haxe_Log.trace("Anim speed: " + flixel_animation_FlxAnimationController.globalSpeed,{ fileName : "source/PlayState.hx", lineNumber : 1752, className : "PlayState", methodName : "set_playbackRate"});
 		Conductor.safeZoneOffset = ClientPrefs.safeFrames / 60 * 1000 * value;
 		this.setOnLuas("playbackRate",this.playbackRate);
 		return value;
@@ -28156,7 +28160,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		if(tmp && this.canReset && !this.inCutscene && this.startedCountdown && !this.endingSong) {
 			this.health = 0;
-			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3754, className : "PlayState", methodName : "update"});
+			haxe_Log.trace("RESET = True",{ fileName : "source/PlayState.hx", lineNumber : 3758, className : "PlayState", methodName : "update"});
 		}
 		this.doDeathCheck();
 		var noteCount = this.unspawnNotes.length;
@@ -28260,20 +28264,17 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					var strumGroup = _gthis.playerStrums;
 					var actualStrum;
 					var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-					if(noteField.length > 0) {
+					if(daNote.get_isCustomField()) {
 						if(Object.prototype.hasOwnProperty.call(_gthis.strumGroupMap.h,noteField) && Object.prototype.hasOwnProperty.call(_gthis.notesGroupMap.h,noteField)) {
 							strumGroup = _gthis.strumGroupMap.h[noteField];
 						} else {
 							daNote.fieldTarget = "";
 						}
-					} else {
-						daNote.fieldTarget = "";
-						if(!daNote.mustPress) {
-							if((daNote.gfNote || daNote.secondOpponent) && _gthis.isSecOpt) {
-								strumGroup = _gthis.gfStrums;
-							} else {
-								strumGroup = _gthis.opponentStrums;
-							}
+					} else if(!daNote.mustPress) {
+						if((daNote.gfNote || daNote.secondOpponent) && _gthis.isSecOpt) {
+							strumGroup = _gthis.gfStrums;
+						} else {
+							strumGroup = _gthis.opponentStrums;
 						}
 					}
 					if(strumGroup != null && daNote.noteData < strumGroup.length && daNote.noteData >= 0 && daNote.attachStrum) {
@@ -28452,7 +28453,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 					if(daNote != null) {
 						var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-						if(noteField.length > 0 && Object.prototype.hasOwnProperty.call(_gthis.notesGroupMap.h,noteField)) {
+						if(daNote.get_isCustomField() && Object.prototype.hasOwnProperty.call(_gthis.notesGroupMap.h,noteField)) {
 							var specialGroup = [_gthis.opponentNotes,_gthis.playerNotes,_gthis.gfNotes];
 							var _g = 0;
 							while(_g < specialGroup.length) {
@@ -28505,16 +28506,19 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 					var botCanHit = (daNote.isSustainNote && daNote.strumTime + daNote.offsetStrumTime < Conductor.songPosition + Conductor.safeZoneOffset * daNote.earlyHitMult || !daNote.isSustainNote && daNote.strumTime + daNote.offsetStrumTime <= Conductor.songPosition) && (daNote.strumNote != null && !daNote.strumNote.isLocked || daNote.strumNote == null);
 					var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-					var fieldCheck = noteField.length > 0 ? _gthis.playableField.length > 0 && _gthis.playableField.indexOf(noteField) != -1 : daNote.mustPress;
-					var blockHitField = noteField.length > 0 ? !daNote.blockHit : true;
+					var fieldCheck = daNote.get_isCustomField() ? _gthis.playableField.indexOf(noteField) != -1 : daNote.mustPress;
+					var blockHitField = daNote.get_isCustomField() ? !daNote.blockHit : true;
 					var botP = fieldCheck && !daNote.blockHit;
 					var botO = !fieldCheck && blockHitField;
 					var botplayHit = botP && (_gthis.cpuControlled || daNote.autoPress);
 					if(!daNote.ignoreNote && !daNote.canFreeze && botCanHit) {
 						if(botO) {
-							_gthis.opponentNoteHit(daNote);
-						}
-						if(botplayHit) {
+							if(daNote.get_isCustomField() && _gthis.fieldPlayerBotList.indexOf(noteField) != -1) {
+								_gthis.goodNoteHit(daNote);
+							} else {
+								_gthis.opponentNoteHit(daNote);
+							}
+						} else if(botplayHit) {
 							_gthis.goodNoteHit(daNote);
 						}
 					}
@@ -29643,12 +29647,12 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					PlayState.changedDifficulty = false;
 				} else {
 					var difficulty = CoolUtil.getDifficultyFilePath();
-					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 4849, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace("LOADING NEXT SONG",{ fileName : "source/PlayState.hx", lineNumber : 4855, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.storyPlaylist[0];
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
 					var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
-					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 4850, className : "PlayState", methodName : "endSong"});
+					haxe_Log.trace(hideChars.split(path1).join("").toLowerCase() + difficulty,{ fileName : "source/PlayState.hx", lineNumber : 4856, className : "PlayState", methodName : "endSong"});
 					var path = PlayState.SONG.song;
 					var invalidChars = new EReg("[~&\\\\;:<>#]","");
 					var hideChars = new EReg("[.,'\"%?!]","");
@@ -29684,7 +29688,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 						if(Chance == null) {
 							Chance = 50;
 						}
-						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 4883, className : "PlayState", methodName : "endSong"});
+						haxe_Log.trace("SOMETHING WENT WRONG LOADING NEXT SONG IN STORY MODE. RETURNING TO STORY MENU." + (flixel_FlxG.random.float(0,100) < Chance ? " ALSO YOU GET A RANDOM EASTER EGG BECAUSE WHY NOT, LOL" : ""),{ fileName : "source/PlayState.hx", lineNumber : 4889, className : "PlayState", methodName : "endSong"});
 						if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 							CustomFadeTransition.nextCamera = null;
 						}
@@ -29695,7 +29699,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 				}
 			} else {
-				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 4894, className : "PlayState", methodName : "endSong"});
+				haxe_Log.trace("WENT BACK TO FREEPLAY??",{ fileName : "source/PlayState.hx", lineNumber : 4900, className : "PlayState", methodName : "endSong"});
 				PlayState.cancelMusicFadeTween();
 				if(flixel_addons_transition_FlxTransitionableState.skipNextTransIn) {
 					CustomFadeTransition.nextCamera = null;
@@ -29718,7 +29722,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		this.achievementObj = new AchievementObject(achieve,this.camOther);
 		this.achievementObj.onFinish = $bind(this,this.achievementEnd);
 		this.add(this.achievementObj);
-		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 4918, className : "PlayState", methodName : "startAchievement"});
+		haxe_Log.trace("Giving achievement " + achieve,{ fileName : "source/PlayState.hx", lineNumber : 4924, className : "PlayState", methodName : "startAchievement"});
 	}
 	,achievementEnd: function() {
 		this.achievementObj = null;
@@ -29953,7 +29957,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		var score = 350;
 		var daRating = Conductor.judgeNote(note,noteDiff / this.playbackRate);
 		var noteField = note.fieldTarget != null ? note.fieldTarget : "";
-		var isPlayer = !note.autoPress && (this.playableField.length > 0 || noteField.length > 0 ? this.playableField.indexOf(noteField) != -1 : true);
+		var isPlayer = !note.autoPress && (note.get_isCustomField() ? this.playableField.indexOf(noteField) != -1 : true);
 		note.ratingMod = daRating.ratingMod;
 		if(!note.ratingDisabled && isPlayer && !this.cpuControlled) {
 			daRating.increase();
@@ -29996,28 +30000,20 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		var _gthis = this;
 		if(!this.cpuControlled && this.startedCountdown && !this.paused && key > -1 && (keyCheck || ClientPrefs.controllerMode)) {
 			if(!this.boyfriend.stunned && this.generatedMusic && !this.endingSong) {
-				if(this.playableField.length < 1) {
-					var spr = this.playerStrums.members[key % this.playerStrums.length];
+				var _g = 0;
+				var _g1 = this.playableField;
+				while(_g < _g1.length) {
+					var field = _g1[_g];
+					++_g;
+					var spr = null;
+					if(field == "") {
+						spr = this.playerStrums.members[key % this.playerStrums.length];
+					} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
+						spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
+					}
 					if(spr != null && !spr.isLocked) {
 						spr.playAnim("pressed");
 						spr.resetAnim = 0;
-					}
-				} else {
-					var _g = 0;
-					var _g1 = this.playableField;
-					while(_g < _g1.length) {
-						var field = _g1[_g];
-						++_g;
-						var spr = null;
-						if(field == "") {
-							spr = this.playerStrums.members[key % this.playerStrums.length];
-						} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
-							spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
-						}
-						if(spr != null && !spr.isLocked) {
-							spr.playAnim("pressed");
-							spr.resetAnim = 0;
-						}
 					}
 				}
 				var lastTime = Conductor.songPosition;
@@ -30079,28 +30075,20 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	}
 	,keyReleaseHandler: function(key) {
 		if(!this.cpuControlled && this.startedCountdown && !this.paused && key > -1) {
-			if(this.playableField.length < 1) {
-				var spr = this.playerStrums.members[key % this.playerStrums.length];
+			var _g = 0;
+			var _g1 = this.playableField;
+			while(_g < _g1.length) {
+				var field = _g1[_g];
+				++_g;
+				var spr = null;
+				if(field == "") {
+					spr = this.playerStrums.members[key % this.playerStrums.length];
+				} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
+					spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
+				}
 				if(spr != null && !spr.isLocked) {
 					spr.playAnim("static");
 					spr.resetAnim = 0;
-				}
-			} else {
-				var _g = 0;
-				var _g1 = this.playableField;
-				while(_g < _g1.length) {
-					var field = _g1[_g];
-					++_g;
-					var spr = null;
-					if(field == "") {
-						spr = this.playerStrums.members[key % this.playerStrums.length];
-					} else if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
-						spr = this.strumGroupMap.h[field].members[key % this.strumGroupMap.h[field].length];
-					}
-					if(spr != null && !spr.isLocked) {
-						spr.playAnim("static");
-						spr.resetAnim = 0;
-					}
 				}
 			}
 			this.callOnLuas("onKeyRelease",[key]);
@@ -30116,9 +30104,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			return false;
 		}
 		var noteField = daNote.fieldTarget != null ? daNote.fieldTarget : "";
-		var fieldCheck = noteField.length > 0 ? this.playableField.length > 0 && this.playableField.indexOf(noteField) != -1 : daNote.mustPress;
+		var fieldCheck = daNote.get_isCustomField() ? this.playableField.indexOf(noteField) != -1 : daNote.mustPress;
 		var allowedPress = fieldCheck && !daNote.blockHit;
-		if(!daNote.mustPress && noteField.length < 1) {
+		if(!daNote.mustPress && !daNote.get_isCustomField()) {
 			allowedPress = fieldCheck && !daNote.ignoreNote;
 		}
 		var basicChecks = daNote.canBeHit && !daNote.tooLate && !daNote.wasGoodHit && allowedPress && !daNote.canFreeze && !daNote.autoPress;
@@ -30394,7 +30382,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	}
 	,opponentNoteHit: function(note) {
 		if(!note.hitByOpponent && !note.wasGoodHit) {
-			if(this.healthdrain) {
+			if(this.healthdrain && (note.get_isCustomField() && this.fieldOptAffectHealth || !note.get_isCustomField())) {
 				if(this.health > note.hitHealth * this.healthDrainMult) {
 					this.health -= note.hitHealth * this.healthDrainMult;
 				} else {
@@ -30470,8 +30458,8 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(note.playStrumAnim && !note.fakeNoHit && !ClientPrefs.clsstrum) {
 				this.StrumPlayAnim(time,note);
 			}
-			var noteField = note.fieldTarget != null ? note.fieldTarget : "";
-			if(noteField.length > 0) {
+			if(note.get_isCustomField()) {
+				var noteField = note.fieldTarget != null ? note.fieldTarget : "";
 				this.callOnLuas("fieldNoteHit",[noteField,this.notes.members.indexOf(note),Math.abs(note.noteData),note.noteType,note.isSustainNote]);
 			} else {
 				this.callOnLuas("opponentNoteHit",[this.notes.members.indexOf(note),Math.abs(note.noteData),note.noteType,note.isSustainNote]);
@@ -30496,7 +30484,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(!note.isSustainNote && (note.sustainLength + (note.strumTime + note.offsetStrumTime - Conductor.songPosition)) / 1000 + note.holdCoverDelaySplash > 0 && (note.tail != null && note.tail.length > 0)) {
 				var groupTarget = this.grpHoldCover;
 				var noteField = note.fieldTarget != null ? note.fieldTarget : "";
-				if(noteField.length > 0 && Object.prototype.hasOwnProperty.call(this.holdCoverGroupMap.h,noteField)) {
+				if(note.get_isCustomField() && Object.prototype.hasOwnProperty.call(this.holdCoverGroupMap.h,noteField)) {
 					groupTarget = this.holdCoverGroupMap.h[noteField];
 				} else if(!note.mustPress) {
 					groupTarget = this.grpHoldCoverOpt;
@@ -30527,7 +30515,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 	,goodNoteHit: function(note) {
 		if(!note.wasGoodHit) {
 			var noteField = note.fieldTarget != null ? note.fieldTarget : "";
-			if((this.cpuControlled || note.autoPress || (this.playableField.length < 1 ? noteField.length > 0 : this.playableField.indexOf(noteField) == -1)) && (note.ignoreNote || note.canFreeze || note.hitCausesMiss)) {
+			if((this.cpuControlled || note.autoPress || note.get_isCustomField() && this.playableField.indexOf(noteField) == -1) && (note.ignoreNote || note.canFreeze || note.hitCausesMiss)) {
 				return;
 			}
 			if(ClientPrefs.hitsoundVolume > 0 && !note.hitsoundDisabled || note.forceHitsound) {
@@ -30560,7 +30548,9 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			if(!note.isSustainNote && !note.ratingDisabled) {
 				this.popUpScore(note);
 			}
-			this.health += note.hitHealth * this.healthGain;
+			if(note.get_isCustomField() && this.fieldPlyAffectHealth || !note.get_isCustomField()) {
+				this.health += note.hitHealth * this.healthGain;
+			}
 			if(!note.noAnimation) {
 				var animToPlay = this.singAnimations[Math.abs(note.noteData) | 0];
 				if(note.gfNote) {
@@ -30585,7 +30575,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					}
 				}
 			}
-			if(this.cpuControlled) {
+			if(this.cpuControlled || note.autoPress || note.get_isCustomField() && this.playableField.indexOf(noteField) == -1) {
 				var time = 0.2;
 				if(note.strumNote != null) {
 					time = note.strumNote.resetTime;
@@ -30594,27 +30584,6 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 					time = note.resetTimeStrumAnim;
 				}
 				if(note.isSustainNote && note.animation._curAnim != null && !(StringTools.endsWith(note.animation._curAnim.name,"end") || StringTools.endsWith(note.animation._curAnim.name,"end_down"))) {
-					var timeAdd = 0.2;
-					if(note.strumNote != null) {
-						timeAdd = note.strumNote.resetTime;
-					}
-					if(note.resetTimeStrumAnim > 0) {
-						timeAdd = note.resetTimeStrumAnim;
-					}
-					time += timeAdd;
-				}
-				if(note.playStrumAnim && !note.fakeNoHit && !ClientPrefs.clsstrum) {
-					this.StrumPlayAnim(time,note);
-				}
-			} else if(note.autoPress || (this.playableField.length < 1 ? noteField.length > 0 : this.playableField.indexOf(noteField) == -1)) {
-				var time = 0.2;
-				if(note.strumNote != null) {
-					time = note.strumNote.resetTime;
-				}
-				if(note.resetTimeStrumAnim > 0) {
-					time = note.resetTimeStrumAnim;
-				}
-				if(note.isSustainNote && !StringTools.endsWith(note.animation._curAnim.name,"end")) {
 					var timeAdd = 0.2;
 					if(note.strumNote != null) {
 						timeAdd = note.strumNote.resetTime;
@@ -30638,7 +30607,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 			var isSus = note.isSustainNote;
 			var leData = Math.round(Math.abs(note.noteData));
 			var leType = note.noteType;
-			if(noteField.length > 0) {
+			if(note.get_isCustomField()) {
 				this.callOnLuas("fieldNoteHit",[noteField,this.notes.members.indexOf(note),leData,leType,isSus]);
 			} else {
 				this.callOnLuas("goodNoteHit",[this.notes.members.indexOf(note),leData,leType,isSus]);
@@ -30694,7 +30663,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		if(note != null) {
 			var noteField = note.fieldTarget != null ? note.fieldTarget : "";
 			var groupTarget = this.grpNoteSplashes;
-			if(noteField.length > 0 && Object.prototype.hasOwnProperty.call(this.noteSplashGroupMap.h,noteField)) {
+			if(note.get_isCustomField() && Object.prototype.hasOwnProperty.call(this.noteSplashGroupMap.h,noteField)) {
 				groupTarget = this.noteSplashGroupMap.h[noteField];
 			} else if(!note.mustPress) {
 				groupTarget = this.grpNoteSplashesOpt;
@@ -31600,7 +31569,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				this.customCameraZoomMap.h[name] = zoom;
 			}
 		} else {
-			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 6739, className : "PlayState", methodName : "addCamera"});
+			haxe_Log.trace("error. unable to create camera(" + name + "). Does tag of \"" + name + "\" exists?if yes use other name or remove it",{ fileName : "source/PlayState.hx", lineNumber : 6704, className : "PlayState", methodName : "addCamera"});
 		}
 	}
 	,remCamera: function(name) {
@@ -31626,7 +31595,7 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 				delete(_this.h[name]);
 			}
 		} else {
-			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 6752, className : "PlayState", methodName : "remCamera"});
+			haxe_Log.trace("error. unable to remove camera(" + name + "). Does \"" + name + "\" Exists?",{ fileName : "source/PlayState.hx", lineNumber : 6717, className : "PlayState", methodName : "remCamera"});
 		}
 	}
 	,set_privateData: function(value) {
@@ -31787,56 +31756,43 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		var ret = this.callOnLuas("onFieldHint",[value],false);
 		if(ret != FunkinLua.Function_Stop) {
 			if(this.playableField != value) {
-				if(value == null) {
+				if(value == null || value.length < 1) {
 					value = [""];
 				}
 				this.playableField = value;
 				if(this.showHintPlayableField) {
-					if(this.playableField.length > 0) {
-						var _g = 0;
-						var _g1 = this.playableField;
-						while(_g < _g1.length) {
-							var field = _g1[_g];
-							++_g;
-							if(field == null) {
-								continue;
-							}
-							if(field == "") {
-								var strumTarget = this.playerStrums;
-								if(strumTarget != null) {
-									var _g2 = 0;
-									var _g3 = strumTarget.members;
-									while(_g2 < _g3.length) {
-										var spr = _g3[_g2];
-										++_g2;
-										spr.set_fieldHintAlpha(1);
-									}
-								}
-							} else {
-								var strumTarget1 = null;
-								if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
-									strumTarget1 = this.strumGroupMap.h[field];
-								}
-								if(strumTarget1 != null) {
-									var _g4 = 0;
-									var _g5 = strumTarget1.members;
-									while(_g4 < _g5.length) {
-										var spr1 = _g5[_g4];
-										++_g4;
-										spr1.set_fieldHintAlpha(1);
-									}
-								}
-							}
+					var _g = 0;
+					var _g1 = this.playableField;
+					while(_g < _g1.length) {
+						var field = _g1[_g];
+						++_g;
+						if(field == null) {
+							continue;
 						}
-					} else {
-						var strumTarget = this.playerStrums;
-						if(strumTarget != null) {
-							var _g = 0;
-							var _g1 = strumTarget.members;
-							while(_g < _g1.length) {
-								var spr = _g1[_g];
-								++_g;
-								spr.set_fieldHintAlpha(1);
+						if(field == "") {
+							var strumTarget = this.playerStrums;
+							if(strumTarget != null) {
+								var _g2 = 0;
+								var _g3 = strumTarget.members;
+								while(_g2 < _g3.length) {
+									var spr = _g3[_g2];
+									++_g2;
+									spr.set_fieldHintAlpha(1);
+								}
+							}
+						} else {
+							var strumTarget1 = null;
+							if(Object.prototype.hasOwnProperty.call(this.strumGroupMap.h,field)) {
+								strumTarget1 = this.strumGroupMap.h[field];
+							}
+							if(strumTarget1 != null) {
+								var _g4 = 0;
+								var _g5 = strumTarget1.members;
+								while(_g4 < _g5.length) {
+									var spr1 = _g5[_g4];
+									++_g4;
+									spr1.set_fieldHintAlpha(1);
+								}
 							}
 						}
 					}
@@ -32157,8 +32113,17 @@ PlayState.prototype = $extend(MusicBeatState.prototype,{
 		}
 		return name;
 	}
+	,set_fieldPlayerBotList: function(value) {
+		if(value != this.fieldPlayerBotList) {
+			if(value.length <= 0 || value == null) {
+				value = [""];
+			}
+			this.fieldPlayerBotList = value;
+		}
+		return value;
+	}
 	,__class__: PlayState
-	,__properties__: $extend(MusicBeatState.prototype.__properties__,{set_playableField:"set_playableField",set_fieldNameAsPlayer:"set_fieldNameAsPlayer",get_fieldNameAsPlayer:"get_fieldNameAsPlayer",set_mergeHealthColor:"set_mergeHealthColor",set_playbackRate:"set_playbackRate",set_songSpeed:"set_songSpeed",set_privateData:"set_privateData"})
+	,__properties__: $extend(MusicBeatState.prototype.__properties__,{set_fieldPlayerBotList:"set_fieldPlayerBotList",set_playableField:"set_playableField",set_fieldNameAsPlayer:"set_fieldNameAsPlayer",get_fieldNameAsPlayer:"get_fieldNameAsPlayer",set_mergeHealthColor:"set_mergeHealthColor",set_playbackRate:"set_playbackRate",set_songSpeed:"set_songSpeed",set_privateData:"set_privateData"})
 });
 var Prompt = function(promptText,defaultSelected,okCallback,cancelCallback,acceptOnDefault,option1,option2) {
 	if(acceptOnDefault == null) {
@@ -80085,14 +80050,16 @@ flixel_animation_FlxAnimationController.prototype = {
 		if(FrameRate == null) {
 			FrameRate = 30;
 		}
-		if(this._sprite.frames != null) {
-			var indices = [];
-			this.byNamesHelper(indices,FrameNames);
-			if(indices.length > 0) {
-				var anim = new flixel_animation_FlxAnimation(this,Name,indices,FrameRate,Looped,FlipX,FlipY);
-				this._animations.h[Name] = anim;
-			}
+		if(this._sprite.frames == null) {
+			return;
 		}
+		var indices = [];
+		this.byNamesHelper(indices,FrameNames);
+		if(indices.length <= 0) {
+			return;
+		}
+		var anim = new flixel_animation_FlxAnimation(this,Name,indices,FrameRate,Looped,FlipX,FlipY);
+		this._animations.h[Name] = anim;
 	}
 	,appendByNames: function(Name,FrameNames) {
 		var anim = this._animations.h[Name];
@@ -80116,14 +80083,16 @@ flixel_animation_FlxAnimationController.prototype = {
 		if(FrameRate == null) {
 			FrameRate = 30;
 		}
-		if(this._sprite.frames != null) {
-			var frameIndices = [];
-			this.byStringIndicesHelper(frameIndices,Prefix,Indices,Postfix);
-			if(frameIndices.length > 0) {
-				var anim = new flixel_animation_FlxAnimation(this,Name,frameIndices,FrameRate,Looped,FlipX,FlipY);
-				this._animations.h[Name] = anim;
-			}
+		if(this._sprite.frames == null) {
+			return;
 		}
+		var frameIndices = [];
+		this.byStringIndicesHelper(frameIndices,Prefix,Indices,Postfix);
+		if(frameIndices.length <= 0) {
+			return;
+		}
+		var anim = new flixel_animation_FlxAnimation(this,Name,frameIndices,FrameRate,Looped,FlipX,FlipY);
+		this._animations.h[Name] = anim;
 	}
 	,appendByStringIndices: function(Name,Prefix,Indices,Postfix) {
 		var anim = this._animations.h[Name];
@@ -80147,14 +80116,16 @@ flixel_animation_FlxAnimationController.prototype = {
 		if(FrameRate == null) {
 			FrameRate = 30;
 		}
-		if(this._sprite.frames != null) {
-			var frameIndices = [];
-			this.byIndicesHelper(frameIndices,Prefix,Indices,Postfix);
-			if(frameIndices.length > 0) {
-				var anim = new flixel_animation_FlxAnimation(this,Name,frameIndices,FrameRate,Looped,FlipX,FlipY);
-				this._animations.h[Name] = anim;
-			}
+		if(this._sprite.frames == null) {
+			return;
 		}
+		var frameIndices = [];
+		this.byIndicesHelper(frameIndices,Prefix,Indices,Postfix);
+		if(frameIndices.length <= 0) {
+			return;
+		}
+		var anim = new flixel_animation_FlxAnimation(this,Name,frameIndices,FrameRate,Looped,FlipX,FlipY);
+		this._animations.h[Name] = anim;
 	}
 	,appendByIndices: function(Name,Prefix,Indices,Postfix) {
 		var anim = this._animations.h[Name];
@@ -80200,12 +80171,12 @@ flixel_animation_FlxAnimationController.prototype = {
 		}
 		var animFrames = [];
 		this.findByPrefix(animFrames,Prefix);
-		if(animFrames.length == 0) {
+		if(animFrames.length <= 0) {
 			return;
 		}
 		var frameIndices = [];
 		this.byPrefixHelper(frameIndices,animFrames,Prefix);
-		if(frameIndices.length == 0) {
+		if(frameIndices.length <= 0) {
 			return;
 		}
 		var anim = new flixel_animation_FlxAnimation(this,Name,frameIndices,FrameRate,Looped,FlipX,FlipY);
@@ -80234,14 +80205,14 @@ flixel_animation_FlxAnimationController.prototype = {
 		if(Force == null) {
 			Force = false;
 		}
+		if(AnimName == null || this._animations.h[AnimName] == null) {
+			return;
+		}
 		if(AnimName == null) {
 			if(this._curAnim != null) {
 				this._curAnim.stop();
 			}
 			this._curAnim = null;
-		}
-		if(AnimName == null || this._animations.h[AnimName] == null) {
-			return;
 		}
 		var oldFlipX = false;
 		var oldFlipY = false;
@@ -130323,7 +130294,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 372643;
+	this.version = 691870;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
