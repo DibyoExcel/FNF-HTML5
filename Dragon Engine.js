@@ -6612,12 +6612,12 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "434";
+	app.meta.h["build"] = "438";
 	app.meta.h["company"] = "DubEnderDragon";
 	app.meta.h["file"] = "Dragon Engine";
 	app.meta.h["name"] = "Friday Night Funkin': Dragon Engine";
 	app.meta.h["packageName"] = "id.dubenderdragon.dge";
-	app.meta.h["version"] = "27.0.5";
+	app.meta.h["version"] = "27.0.6";
 	var attributes = { allowHighDPI : true, alwaysOnTop : false, borderless : false, element : null, frameRate : 60, height : 720, hidden : false, maximized : false, minimized : false, parameters : { }, resizable : true, title : "Friday Night Funkin': Dragon Engine", width : 1280, x : null, y : null};
 	attributes.context = { antialiasing : 0, background : -16777216, colorDepth : 32, depth : true, hardware : true, stencil : true, type : null, vsync : false};
 	if(app.__window == null) {
@@ -10700,7 +10700,7 @@ $hxClasses["CoolUtil"] = CoolUtil;
 CoolUtil.__name__ = "CoolUtil";
 CoolUtil.quantize = function(f,snap) {
 	var m = Math.round(f * snap);
-	haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+	haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 	return m / snap;
 };
 CoolUtil.getDifficultyFilePath = function(num) {
@@ -10997,20 +10997,25 @@ CoolUtil.makeCheckerboardGraphic = function(width,height,size,color1,color2) {
 	if(width == null) {
 		width = 100;
 	}
-	var bitmapData = new openfl_display_BitmapData(width,height,false);
-	var _g = 0;
-	var _g1 = height;
-	while(_g < _g1) {
-		var y = _g++;
-		var _g2 = 0;
-		var _g3 = width;
-		while(_g2 < _g3) {
-			var x = _g2++;
-			var isColor1 = ((x / size | 0) + (y / size | 0)) % 2 == 0;
-			bitmapData.setPixel(x,y,isColor1 ? color1 : color2);
+	if(!Object.prototype.hasOwnProperty.call(dge_backend_CacheTools.errorTex.h,width + "x" + height + "x" + size + "x" + color1 + "x" + color2)) {
+		var bitmapData = new openfl_display_BitmapData(width,height,false);
+		var _g = 0;
+		var _g1 = height;
+		while(_g < _g1) {
+			var y = _g++;
+			var _g2 = 0;
+			var _g3 = width;
+			while(_g2 < _g3) {
+				var x = _g2++;
+				var isColor1 = ((x / size | 0) + (y / size | 0)) % 2 == 0;
+				bitmapData.setPixel(x,y,isColor1 ? color1 : color2);
+			}
 		}
+		var this1 = dge_backend_CacheTools.errorTex;
+		var value = flixel_graphics_FlxGraphic.fromBitmapData(bitmapData);
+		this1.h[width + "x" + height + "x" + size + "x" + color1 + "x" + color2] = value;
 	}
-	return flixel_graphics_FlxGraphic.fromBitmapData(bitmapData);
+	return dge_backend_CacheTools.errorTex.h[width + "x" + height + "x" + size + "x" + color1 + "x" + color2];
 };
 CoolUtil.hexStringToColor = function(hex) {
 	if(hex == null) {
@@ -14013,13 +14018,13 @@ FreeplayState.prototype = $extend(MusicBeatState.prototype,{
 			var path1 = invalidChars.split(StringTools.replace(path," ","-")).join("-");
 			var songLowercase = hideChars.split(path1).join("").toLowerCase();
 			var poop = Highscore.formatSong(songLowercase,this.curDifficulty);
-			haxe_Log.trace(poop,{ fileName : "source/FreeplayState.hx", lineNumber : 447, className : "FreeplayState", methodName : "update"});
+			haxe_Log.trace(poop,{ fileName : "source/FreeplayState.hx", lineNumber : 425, className : "FreeplayState", methodName : "update"});
 			var songData = Song.loadFromJson(poop,songLowercase);
 			if(songData != null) {
 				PlayState.SONG = songData;
 				PlayState.isStoryMode = false;
 				PlayState.storyDifficulty = this.curDifficulty;
-				haxe_Log.trace("CURRENT WEEK: " + WeekData.getWeekFileName(),{ fileName : "source/FreeplayState.hx", lineNumber : 454, className : "FreeplayState", methodName : "update"});
+				haxe_Log.trace("CURRENT WEEK: " + WeekData.getWeekFileName(),{ fileName : "source/FreeplayState.hx", lineNumber : 432, className : "FreeplayState", methodName : "update"});
 				if(this.colorTween != null) {
 					this.colorTween.cancel();
 				}
@@ -40113,6 +40118,7 @@ dge_backend_CacheTools.clearCache = function() {
 	dge_backend_CacheTools.cacheAtlas = new haxe_ds_StringMap();
 	dge_backend_CacheTools.cachePackerAtlas = new haxe_ds_StringMap();
 	dge_backend_CacheTools.cacheText = new haxe_ds_StringMap();
+	dge_backend_CacheTools.errorTex = new haxe_ds_StringMap();
 };
 var dge_backend_PrivateData = function() {
 	this.stepCount = -1;
@@ -42203,13 +42209,12 @@ var dge_obj_ui_MenuItem = function(x,y,title,icon,texture) {
 	this.add(this.iconPanel);
 	this.songPanel = new dge_obj_ui_NinesliceSprite(this.iconPanel.x + this.iconPanel.get_width() + 25,0,870 * (flixel_FlxG.width / 1280) | 0,150,texture);
 	this.add(this.songPanel);
-	if(icon != null || icon.length > 0) {
-		this.icon = new dge_obj_ui_HealthIcon(icon);
-		this.icon.setGraphicSize(105,105);
-		this.icon.updateHitboxNoOffset();
-		CoolUtil.alignItem(this.iconPanel,this.icon);
-		this.add(this.icon);
-	}
+	this.icon = new dge_obj_ui_HealthIcon(icon);
+	this.icon.setGraphicSize(105,105);
+	this.icon.updateHitboxNoOffset();
+	CoolUtil.alignItem(this.iconPanel,this.icon);
+	this.icon.set_visible(icon != null && icon.length > 0);
+	this.add(this.icon);
 	this.songName = new flixel_text_FlxText(0,0,0,title.toUpperCase(),60);
 	this.songName.setFormat("assets/fonts/" + "vcr.ttf",60,ClientPrefs.darkmode ? -1 : -16777216,"left");
 	this.cutText(this.songName,title.toUpperCase(),this.songPanel.get_width() - 40);
@@ -42269,13 +42274,11 @@ dge_obj_ui_MenuItem.prototype = $extend(flixel_group_FlxTypedSpriteGroup.prototy
 		this.set_y(this.targetY * this.distancePerItem.y + this.startPoint.y);
 	}
 	,changeIcon: function(char) {
-		if(this.icon == null) {
-			return;
-		}
 		this.icon.changeIcon(char);
 		this.icon.setGraphicSize(105,105);
 		this.icon.updateHitboxNoOffset();
 		CoolUtil.alignItem(this.iconPanel,this.icon);
+		this.icon.set_visible(char != null && char.length > 0);
 	}
 	,changeTexture: function(tex) {
 		if(this.iconPanel != null) {
@@ -42297,13 +42300,11 @@ var dge_obj_ui_NinesliceSprite = function(x,y,width,height,texture) {
 	if(width == null) {
 		width = 100;
 	}
+	this.checkImage = ["top_left","top_middle","top_right","middle_left","center","middle_right","bottom_left","bottom_middle","bottom_right"];
 	this.texture = null;
 	this.CORNER_WIDTH = 45;
 	flixel_group_FlxTypedSpriteGroup.call(this,x,y);
-	if(texture == null || texture.length < 1) {
-		texture = "ui/nineslice";
-	}
-	while(StringTools.endsWith(texture,"/")) texture = HxOverrides.substr(texture,0,texture.length - 1);
+	this.set_texture(texture);
 	if(width < this.CORNER_WIDTH * 2) {
 		width = this.CORNER_WIDTH * 2;
 	}
@@ -42311,56 +42312,56 @@ var dge_obj_ui_NinesliceSprite = function(x,y,width,height,texture) {
 		height = this.CORNER_WIDTH * 2;
 	}
 	var tmp = new flixel_FlxSprite(0,0);
-	var returnAsset = Paths.returnGraphic(texture + "/top_left",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/top_left",null);
 	this.TL = tmp.loadGraphic(returnAsset);
 	this.TL.setGraphicSize(this.CORNER_WIDTH,this.CORNER_WIDTH);
 	this.TL.updateHitbox();
 	this.add(this.TL);
 	var subCorner = this.CORNER_WIDTH * 2;
 	var tmp = new flixel_FlxSprite(this.TL.x + this.CORNER_WIDTH,this.TL.y);
-	var returnAsset = Paths.returnGraphic(texture + "/top_middle",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/top_middle",null);
 	this.TM = tmp.loadGraphic(returnAsset);
 	this.TM.setGraphicSize(width - subCorner,this.CORNER_WIDTH);
 	this.TM.updateHitbox();
 	this.add(this.TM);
 	var tmp = new flixel_FlxSprite(this.TL.x + width - this.CORNER_WIDTH,this.TL.y);
-	var returnAsset = Paths.returnGraphic(texture + "/top_right",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/top_right",null);
 	this.TR = tmp.loadGraphic(returnAsset);
 	this.TR.setGraphicSize(this.CORNER_WIDTH,this.CORNER_WIDTH);
 	this.TR.updateHitbox();
 	this.add(this.TR);
 	var tmp = new flixel_FlxSprite(this.TL.x,this.TL.y + this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/middle_left",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/middle_left",null);
 	this.ML = tmp.loadGraphic(returnAsset);
 	this.ML.setGraphicSize(this.CORNER_WIDTH,height - subCorner);
 	this.ML.updateHitbox();
 	this.add(this.ML);
 	var tmp = new flixel_FlxSprite(this.TL.x + this.CORNER_WIDTH,this.TL.y + this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/center",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/center",null);
 	this.C = tmp.loadGraphic(returnAsset);
 	this.C.setGraphicSize(width - subCorner,height - subCorner);
 	this.C.updateHitbox();
 	this.add(this.C);
 	var tmp = new flixel_FlxSprite(this.TL.x + width - this.CORNER_WIDTH,this.TL.y + this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/middle_right",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/middle_right",null);
 	this.MR = tmp.loadGraphic(returnAsset);
 	this.MR.setGraphicSize(this.CORNER_WIDTH,height - subCorner);
 	this.MR.updateHitbox();
 	this.add(this.MR);
 	var tmp = new flixel_FlxSprite(this.TL.x,this.TL.y + height - this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/bottom_left",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/bottom_left",null);
 	this.BL = tmp.loadGraphic(returnAsset);
 	this.BL.setGraphicSize(this.CORNER_WIDTH,this.CORNER_WIDTH);
 	this.BL.updateHitbox();
 	this.add(this.BL);
 	var tmp = new flixel_FlxSprite(this.TL.x + this.CORNER_WIDTH,this.TL.y + height - this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/bottom_middle",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/bottom_middle",null);
 	this.BM = tmp.loadGraphic(returnAsset);
 	this.BM.setGraphicSize(width - subCorner,this.CORNER_WIDTH);
 	this.BM.updateHitbox();
 	this.add(this.BM);
 	var tmp = new flixel_FlxSprite(this.TL.x + width - this.CORNER_WIDTH,this.TL.y + height - this.CORNER_WIDTH);
-	var returnAsset = Paths.returnGraphic(texture + "/bottom_right",null);
+	var returnAsset = Paths.returnGraphic(this.texture + "/bottom_right",null);
 	this.BR = tmp.loadGraphic(returnAsset);
 	this.BR.setGraphicSize(this.CORNER_WIDTH,this.CORNER_WIDTH);
 	this.BR.updateHitbox();
@@ -42382,6 +42383,7 @@ dge_obj_ui_NinesliceSprite.prototype = $extend(flixel_group_FlxTypedSpriteGroup.
 	,BR: null
 	,CORNER_WIDTH: null
 	,texture: null
+	,checkImage: null
 	,resize: function(width,height) {
 		if(width < this.CORNER_WIDTH * 2) {
 			width = this.CORNER_WIDTH * 2;
@@ -42424,36 +42426,65 @@ dge_obj_ui_NinesliceSprite.prototype = $extend(flixel_group_FlxTypedSpriteGroup.
 				value = "ui/nineslice";
 			}
 			while(StringTools.endsWith(value,"/")) value = HxOverrides.substr(value,0,value.length - 1);
+			var _g = 0;
+			var _g1 = this.checkImage;
+			while(_g < _g1.length) {
+				var i = _g1[_g];
+				++_g;
+				var returnAsset = Paths.returnGraphic(value + "/" + i,null);
+				if(returnAsset == null) {
+					value = "ui/nineslice";
+					break;
+				}
+			}
+			this.texture = value;
 			var size_0 = this.get_width() | 0;
 			var size_1 = this.get_height() | 0;
-			this.texture = value;
-			var tmp = this.TL;
-			var returnAsset = Paths.returnGraphic(this.texture + "/top_left",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.TM;
-			var returnAsset = Paths.returnGraphic(this.texture + "/top_middle",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.TR;
-			var returnAsset = Paths.returnGraphic(this.texture + "/top_right",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.ML;
-			var returnAsset = Paths.returnGraphic(this.texture + "/middle_left",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.C;
-			var returnAsset = Paths.returnGraphic(this.texture + "/center",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.MR;
-			var returnAsset = Paths.returnGraphic(this.texture + "/middle_right",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.BL;
-			var returnAsset = Paths.returnGraphic(this.texture + "/bottom_left",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.BM;
-			var returnAsset = Paths.returnGraphic(this.texture + "/bottom_middle",null);
-			tmp.loadGraphic(returnAsset);
-			var tmp = this.BR;
-			var returnAsset = Paths.returnGraphic(this.texture + "/bottom_right",null);
-			tmp.loadGraphic(returnAsset);
+			if(this.TL != null) {
+				var tmp = this.TL;
+				var returnAsset = Paths.returnGraphic(this.texture + "/top_left",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.TM != null) {
+				var tmp = this.TM;
+				var returnAsset = Paths.returnGraphic(this.texture + "/top_middle",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.TR != null) {
+				var tmp = this.TR;
+				var returnAsset = Paths.returnGraphic(this.texture + "/top_right",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.ML != null) {
+				var tmp = this.ML;
+				var returnAsset = Paths.returnGraphic(this.texture + "/middle_left",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.C != null) {
+				var tmp = this.C;
+				var returnAsset = Paths.returnGraphic(this.texture + "/center",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.MR != null) {
+				var tmp = this.MR;
+				var returnAsset = Paths.returnGraphic(this.texture + "/middle_right",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.BL != null) {
+				var tmp = this.BL;
+				var returnAsset = Paths.returnGraphic(this.texture + "/bottom_left",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.BM != null) {
+				var tmp = this.BM;
+				var returnAsset = Paths.returnGraphic(this.texture + "/bottom_middle",null);
+				tmp.loadGraphic(returnAsset);
+			}
+			if(this.BR != null) {
+				var tmp = this.BR;
+				var returnAsset = Paths.returnGraphic(this.texture + "/bottom_right",null);
+				tmp.loadGraphic(returnAsset);
+			}
 			this.resize(size_0,size_1);
 		}
 		return value;
@@ -47760,12 +47791,12 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 					var increase = 1 / snap;
 					if(flixel_FlxG.mouse.wheel > 0) {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap - increase;
 						flixel_FlxG.sound.music.set_time(Conductor.beatToSeconds(fuck));
 					} else {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap + increase;
 						flixel_FlxG.sound.music.set_time(Conductor.beatToSeconds(fuck));
 					}
@@ -47828,12 +47859,12 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 					var _this = flixel_FlxG.keys.pressed;
 					if(_this.keyManager.checkStatusUnsafe(38,_this.status)) {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap - increase;
 						flixel_FlxG.sound.music.set_time(Conductor.beatToSeconds(fuck));
 					} else {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap + increase;
 						flixel_FlxG.sound.music.set_time(Conductor.beatToSeconds(fuck));
 					}
@@ -47910,12 +47941,12 @@ editors_ChartingState.prototype = $extend(MusicBeatState.prototype,{
 					var _this = flixel_FlxG.keys.pressed;
 					if(_this.keyManager.checkStatusUnsafe(38,_this.status)) {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap - increase;
 						feces = Conductor.beatToSeconds(fuck);
 					} else {
 						var m = Math.round(beat * snap);
-						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 50, className : "CoolUtil", methodName : "quantize"});
+						haxe_Log.trace(snap,{ fileName : "source/CoolUtil.hx", lineNumber : 51, className : "CoolUtil", methodName : "quantize"});
 						var fuck = m / snap + increase;
 						feces = Conductor.beatToSeconds(fuck);
 					}
@@ -130294,7 +130325,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 691870;
+	this.version = 806242;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -182864,6 +182895,7 @@ dge_backend_CacheTools.cacheImage = new haxe_ds_StringMap();
 dge_backend_CacheTools.cacheAtlas = new haxe_ds_StringMap();
 dge_backend_CacheTools.cachePackerAtlas = new haxe_ds_StringMap();
 dge_backend_CacheTools.cacheText = new haxe_ds_StringMap();
+dge_backend_CacheTools.errorTex = new haxe_ds_StringMap();
 dge_const_GlobalVar.defaultStage = { directory : "", defaultZoom : 0.9, isPixelStage : false, boyfriend : [770,100], girlfriend : [400,130], opponent : [100,100], hide_girlfriend : false, camera_boyfriend : [0,0], camera_opponent : [0,0], camera_girlfriend : [0,0], camera_speed : 1};
 dge_const_GlobalVar.optionsControl = [["NOTES"],["4 KEY"],["Left","note_left"],["Down","note_down"],["Up","note_up"],["Right","note_right"],[],["1 KEY"],["Center","note_1K_space"],[],["2 KEY"],["Left","note_2K_left"],["Right","note_2K_right"],[],["3 KEY"],["Left","note_3K_left"],["Center","note_3K_space"],["Right","note_3K_right"],[],["5 KEY"],["Left","note_5K_left"],["Down","note_5K_down"],["Center","note_5K_space"],["Up","note_5K_up"],["Right","note_5K_right"],[],["6 KEY"],["Left","note_6K_left"],["Up","note_6K_up"],["Right","note_6K_right"],["Left 2","note_6K_left2"],["Down","note_6K_down"],["Right 2","note_6K_right2"],[],["7 KEY"],["Left","note_7K_left"],["Up","note_7K_up"],["Right","note_7K_right"],["Center","note_7K_space"],["Left 2","note_7K_left2"],["Down","note_7K_down"],["Right 2","note_7K_right2"],[],["8 KEY"],["Left","note_8K_left"],["Down","note_8K_down"],["Up","note_8K_up"],["Right","note_8K_right"],["Left 2","note_8K_left2"],["Down 2","note_8K_down2"],["Up 2","note_8K_up2"],["Right 2","note_8K_right2"],[],["9 KEY"],["Left","note_9K_left"],["Down","note_9K_down"],["Up","note_9K_up"],["Right","note_9K_right"],["Center","note_9K_space"],["Left 2","note_9K_left2"],["Down 2","note_9K_down2"],["Up 2","note_9K_up2"],["Right 2","note_9K_right2"],[],["10 KEY"],["Left","note_10K_left"],["Down","note_10K_down"],["Space","note_10K_space"],["Up","note_10K_up"],["Right","note_10K_right"],["Left 2","note_10K_left2"],["Down 2","note_10K_down2"],["Space 2","note_10K_space_2"],["Up 2","note_10K_up2"],["Right 2","note_10K_right2"],[],["11 KEY"],["Left","note_11K_left"],["Down","note_11K_down"],["Space","note_11K_space"],["Up","note_11K_up"],["Right","note_11K_right"],["Plus","note_11K_plus"],["Left 2","note_11K_left2"],["Down 2","note_11K_down2"],["Space 2","note_11K_space_2"],["Up 2","note_11K_up2"],["Right 2","note_11K_right2"],[],["12 KEY"],["Left","note_12K_left"],["Up","note_12K_up"],["Right","note_12K_right"],["Left 2","note_12K_left2"],["Down","note_12K_down"],["Right 2","note_12K_right2"],["Left 3","note_12K_left_2"],["Up 2","note_12K_up_2"],["Right 3","note_12K_right_2"],["Left 4","note_12K_left2_2"],["Down 2","note_12K_down_2"],["Right 4","note_12K_right2_2"],[],["13 KEY"],["Left","note_13K_left"],["Up","note_13K_up"],["Right","note_13K_right"],["Left 2","note_13K_left2"],["Down","note_13K_down"],["Right 2","note_13K_right2"],["Plus","note_13K_plus"],["Left 3","note_13K_left_2"],["Up 2","note_13K_up_2"],["Right 3","note_13K_right_2"],["Left 4","note_13K_left2_2"],["Down 2","note_13K_down_2"],["Right 4","note_13K_right2_2"],[],["14 KEY"],["Left","note_14K_left"],["Up","note_14K_up"],["Right","note_14K_right"],["Space","note_14K_space"],["Left 2","note_14K_left2"],["Down","note_14K_down"],["Right 2","note_14K_right2"],["Left 3","note_14K_left_2"],["Up 2","note_14K_up_2"],["Right 3","note_14K_right_2"],["Space 2","note_14K_space_2"],["Left 4","note_14K_left2_2"],["Down 2","note_14K_down_2"],["Right 4","note_14K_right2_2"],[],["15 KEY"],["Left","note_15K_left"],["Up","note_15K_up"],["Right","note_15K_right"],["Space","note_15K_space"],["Left 2","note_15K_left2"],["Down","note_15K_down"],["Right 2","note_15K_right2"],["Plus","note_15K_plus"],["Left 3","note_15K_left_2"],["Up 2","note_15K_up_2"],["Right 3","note_15K_right_2"],["Space 2","note_15K_space_2"],["Left 4","note_15K_left2_2"],["Down 2","note_15K_down_2"],["Right 4","note_15K_right2_2"],[],["16 KEY"],["Left","note_16K_left"],["Down","note_16K_down"],["Up","note_16K_up"],["Right","note_16K_right"],["Left 2","note_16K_left2"],["Down 2","note_16K_down2"],["Up 2","note_16K_up2"],["Right 2","note_16K_right2"],["Left 3","note_16K_left_2"],["Down 3","note_16K_down_2"],["Up 3","note_16K_up_2"],["Right 3","note_16K_right_2"],["Left 4","note_16K_left2_2"],["Down 4","note_16K_down2_2"],["Up 4","note_16K_up2_2"],["Right 4","note_16K_right2_2"],[],["17 KEY"],["Left","note_17K_left"],["Down","note_17K_down"],["Up","note_17K_up"],["Right","note_17K_right"],["Left 2","note_17K_left2"],["Down 2","note_17K_down2"],["Up 2","note_17K_up2"],["Right 2","note_17K_right2"],["Plus","note_17K_plus"],["Left 3","note_17K_left_2"],["Down 3","note_17K_down_2"],["Up 3","note_17K_up_2"],["Right 3","note_17K_right_2"],["Left 4","note_17K_left2_2"],["Down 4","note_17K_down2_2"],["Up 4","note_17K_up2_2"],["Right 4","note_17K_right2_2"],[],["18 KEY"],["Left","note_18K_left"],["Down","note_18K_down"],["Up","note_18K_up"],["Right","note_18K_right"],["Space","note_18K_space"],["Left 2","note_18K_left2"],["Down 2","note_18K_down2"],["Up 2","note_18K_up2"],["Right 2","note_18K_right2"],["Left 3","note_18K_left_2"],["Down 3","note_18K_down_2"],["Up 3","note_18K_up_2"],["Right 3","note_18K_right_2"],["Space 2","note_18K_space_2"],["Left 4","note_18K_left2_2"],["Down 4","note_18K_down2_2"],["Up 4","note_18K_up2_2"],["Right 4","note_18K_right2_2"],[],["19 KEY"],["Left","note_19K_left"],["Down","note_19K_down"],["Up","note_19K_up"],["Right","note_19K_right"],["Space","note_19K_space"],["Left 2","note_19K_left2"],["Down 2","note_19K_down2"],["Up 2","note_19K_up2"],["Right 2","note_19K_right2"],["Plus","note_19K_plus"],["Left 3","note_19K_left_2"],["Down 3","note_19K_down_2"],["Up 3","note_19K_up_2"],["Right 3","note_19K_right_2"],["Space 2","note_19K_space_2"],["Left 4","note_19K_left2_2"],["Down 4","note_19K_down2_2"],["Up 4","note_19K_up2_2"],["Right 4","note_19K_right2_2"],[],["UI"],["Left","ui_left"],["Down","ui_down"],["Up","ui_up"],["Right","ui_right"],[],["Reset","reset"],["Accept","accept"],["Back","back"],["Pause","pause"],[],["DEBUG"],["Key 1","debug_1"],["Key 2","debug_2"]];
 dge_const_GlobalVar.menuBackground = "menuDesat";
